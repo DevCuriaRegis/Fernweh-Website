@@ -1,0 +1,40 @@
+
+(fernweh_headers) {
+	header {
+		-Server
+		Content-Security-Policy "default-src 'none'; img-src 'self'; font-src 'self'; style-src 'self'; script-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+		X-Content-Type-Options nosniff
+		X-Frame-Options DENY
+		Referrer-Policy no-referrer
+		Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
+		Strict-Transport-Security "max-age=86400"
+		Cross-Origin-Resource-Policy same-origin
+	}
+}
+
+http://realm.example {
+	header -Server
+	redir https://realm.example{uri} 308
+}
+
+https://realm.example {
+	tls {
+		issuer acme https://acme-v02.api.letsencrypt.org/directory
+	}
+	root * /srv/fernweh/current
+	import fernweh_headers
+	header Cache-Control "public, max-age=0, must-revalidate"
+	@unsupported not method GET HEAD
+	respond @unsupported 405
+	encode zstd gzip
+	file_server
+	handle_errors {
+		import fernweh_headers
+		header Cache-Control "no-store"
+		@serverError expression {err.status_code} >= 500
+		rewrite @serverError /500.html
+		@other expression {err.status_code} <500
+		rewrite @other /404.html
+		file_server
+	}
+}
