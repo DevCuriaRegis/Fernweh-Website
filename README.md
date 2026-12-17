@@ -2,6 +2,20 @@
 
 # Fernweh Realms · Website
 
+## v0.2.0 · Fernweh Realms — The Living Armory
+
+Review the [release notes and isolated trial](docs/release-v0.2.0.md) and [restricted staging plan](docs/restricted-staging.md). This is a source candidate. Installing it does not enable realm discovery.
+
+The [public directory](docs/public-directory.md) discovers eligible saved characters automatically, including identified PlayerBots. Its separate exporter, transfer validator and WSGI application use version 2 snapshots. No per-character approval file is used. The [database proposal](deployment/directory-review.sql.in) is for DBA review only. Keep the directory offline until the player notice, exclusions, permissions and deployment checks are complete.
+
+## Phase II · Private validation and offline demonstration
+
+This development branch adds character search, saved equipment and talent inspection to the opening website. The optional realm reader runs beside CMaNGOS TBC. The web application reads a signed, time-limited projection and has no database login.
+
+For a local demonstration, run `python3 -IB armory/app.py --demo` from this checkout and visit [the Armory](http://127.0.0.1:18765/armory/). Search for **Vaelor** to inspect two synthetic builds or **Valea** for an empty profile. The miniature training trees are invented. Only the original private validation mode uses a per-character consent roster.
+
+See the [architecture and operator guide](docs/living-armory.md) and [verification steps](docs/armory-acceptance.md). The connected service is for isolated staging pending realm and owner verification. The original offline build below still reproduces the opening edition.
+
 [Visit Fernweh](https://fernweh.curiaregis.dev/) · [Self-hosting](docs/self-hosting.md) · [Contributing](CONTRIBUTING.md) · [Licensing](LICENSING.md) · [Preservation charter](PROJECT-CHARTER.md)
 
 Fernweh began with a wish to share a favorite era of online gaming with the next generation. The Chronicle records the decisions behind a small family realm. The field guide and Armory let readers explore that world without an account.

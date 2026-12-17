@@ -1,0 +1,21 @@
+-- REVIEW ONLY for an existing II-B schema. Never run automatically.
+-- Stop unless policy_control has exactly one row with id=1 and ready=0.
+-- Require reviewed II-B definitions, a protected backup and a stopped exporter.
+-- MariaDB DDL can commit partially. Verify definitions and grants before resuming.
+USE fernweh_directory;
+ALTER TABLE account_policy MODIFY COLUMN kind enum('internal','fixture','playerbot','ordinary') NOT NULL;
+ALTER DEFINER='fw_dir_views'@'localhost' SQL SECURITY DEFINER VIEW policy_ready AS
+ SELECT ready FROM policy_control WHERE id=1 AND ready=1
+ AND LENGTH(bot_prefix) BETWEEN 1 AND 32 AND bot_prefix NOT REGEXP '[^A-Za-z0-9]';
+ALTER DEFINER='fw_dir_views'@'localhost' SQL SECURITY DEFINER VIEW eligible AS
+ SELECT c.guid,CASE WHEN a.username LIKE CONCAT(pc.bot_prefix,'%')
+   AND (ap.kind IS NULL OR ap.kind<>'ordinary') THEN 1 ELSE 0 END AS bot_account
+ FROM characters.characters c
+ JOIN policy_control pc ON pc.id=1
+ JOIN realmd.account a ON a.id=c.account AND a.gmlevel=0
+ JOIN policy_ready ok ON ok.ready=1
+ LEFT JOIN account_policy ap ON ap.realm_account=c.account
+ LEFT JOIN character_policy cp ON cp.guid=c.guid
+ WHERE c.deleteDate IS NULL AND c.name<>'' AND c.level BETWEEN 1 AND 70
+ AND (ap.kind IS NULL OR ap.kind IN ('playerbot','ordinary'))
+ AND (cp.kind IS NULL OR cp.kind='playerbot');

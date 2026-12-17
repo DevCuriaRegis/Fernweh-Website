@@ -1,0 +1,29 @@
+# Restricted Armory staging
+
+This is a deployment plan. No host, account, tunnel, timer or DNS record is created by the release. Obtain separate host authorization. The first rehearsal accepts synthetic data only. Never copy private validation files, ticket records, a database backup or real realm credentials to staging.
+
+## Prepare a closed service
+
+1. Record the existing site and proxy checksums and baseline HTTP tests. Leave them in service. Create a separate isolated host or container with its own network namespace and no path to the realm database. Use dedicated non-login receiver and web users, a separate transfer account and an approved reviewer identity. Deny inbound traffic except restricted SSH from approved sources. Block unsolicited egress. Keep production DNS and routes unchanged.
+2. Verify the web ZIP digest through an independent channel. Extract it read-only under a versioned release directory. Set FERNWEH_PUBLIC_STATE to a separate protected absolute directory. Serve public_wsgi:application with a maintained WSGI server bound to 127.0.0.1:18765 inside the staging boundary. Disable debug output and access logs with addresses, profiles or queries. Record aggregate status, latency, last accepted timestamp and error category only.
+3. Put the [loopback proxy](../deployment/restricted-loopback.caddy) in a dedicated proxy instance with admin API disabled. Do not merge it into the production proxy. Allow reviewers only via an authenticated tunnel to its loopback port, with local forwarding restricted to that destination. For example, after verifying the host key separately, an authorized reviewer can use the following with a configured SSH alias.
+
+```sh
+ssh -N -o StrictHostKeyChecking=yes -o ExitOnForwardFailure=yes -L 127.0.0.1:18989:127.0.0.1:18989 armory-review
+```
+
+Visit http://127.0.0.1:18989/armory/ locally. The HTTP hop stays on loopback at each end. Local users on either host can reach a loopback listener, so require dedicated trusted hosts or additional access controls. Tunnel users share one source address. Do a separate restricted TLS and rate-limit rehearsal before considering a public route. Confirm from outside that neither HTTP port nor MariaDB accepts connections. Verify the staging firewall and host bindings directly.
+
+## Encrypted transfer
+
+- Pin the independently verified SSH server key in a dedicated known-hosts file. Use batch SFTP with strict host checking, a dedicated key, no agent forwarding and failed transfer alerts. A changed host key stops transfers pending independent verification. See [OpenSSH client settings](https://man.openbsd.org/ssh_config).
+- Restrict the upload identity to a root-owned chroot with one writable incoming directory, key authentication, forced internal-sftp, DisableForwarding and no terminal. Limit requests to those required for upload and rename. Verify on the installed version that reads, listing, links, deletion, shell access and forwarding fail. An ordinary writable SFTP directory alone is insufficient. See [server settings](https://man.openbsd.org/sshd_config) and [request filtering](https://man.openbsd.org/sftp-server).
+- Give staging its own independent identity and HMAC keys. Deliver the HMAC secret to both ends through the approved secrets store. Keep the identity key and database password on the source host only. No key travels with an upload. On the receiver initialize minimum.txt to zero once and create excluded.txt before first use. Keep suppression lists under separate operator control.
+- After each successful export, send only the signed v2 snapshot under a unique temporary name. Rename to a unique ready name within the same filesystem on success. Enforce disk quota and a 32 MiB per-file limit. A trusted supervisor must claim completed files into a separate non-writable inbox, reject non-regular files and links, bound input and serialize imports. Run [receive.py](../armory/receive.py) per the [operating guide](public-directory.md). Reject failed imports without lowering the timestamp floor. Purge transfers after processing. Do not retry an old file after a newer generation.
+- The receiver publishes owner-only files. Use a supervisor to restore read-only web access to both replaced files following every import. Verify that the web user cannot write state, the uploader cannot touch it and neither can read the exporter secrets. Treat any temporary 503 as a monitoring event. Test this permission transition under load. Keep staging entirely synthetic until this works.
+
+## Acceptance and reversal
+
+Require two operators to verify the target environment, private network boundary, secret separation and lack of production routes. Test a missing first snapshot, three fresh arrivals, corrupted and replayed uploads, interrupted upload and import, clock skew, sender outage, 120-second delay, 300-second expiry, restart, immediate removal during outage, two subsequent clean generations and host reboot. Compare search and all profile fields with the authorized source and a game client. Check proxy header replacement, request limits, mobile and desktop layouts and locally authorized media. Verify that no real credentials or records enter diagnostics. Stop on any exposure or unexplained difference.
+
+To revert, close the tunnel and staging listener first. Stop the transfer trigger, exporter and receiver. Revoke the staging key and quarantine the inbox. Keep exclusions, the high-water mark and protected audit evidence. Restore the previous reviewed application only with compatible policy state and a newer signed generation. Otherwise keep the Armory closed. Verify that the baseline production site remains unchanged. A later public cutover requires a separate change window, owner approval, tested static rollback and completed player notification.

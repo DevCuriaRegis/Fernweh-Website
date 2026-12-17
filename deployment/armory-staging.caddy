@@ -1,0 +1,16 @@
+# Staging reference only. The upstream must be a production-grade WSGI server.
+# Replace this placeholder with your own private staging hostname.
+realm.example {
+    header {
+        -Server
+        X-Frame-Options DENY
+        Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
+    }
+    @unsupported not method GET HEAD
+    respond @unsupported 405
+    reverse_proxy 127.0.0.1:18765 {
+        header_up X-Armory-Peer {remote_host}
+        header_up -Cookie
+        header_up -Authorization
+    }
+}

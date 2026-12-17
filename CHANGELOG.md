@@ -1,6 +1,13 @@
 # Fernweh Realms releases
 
-## Unreleased
+## v0.2.0 · The Living Armory (proposed)
+
+- Added the automatic public directory, searchable saved profiles, guild ranks, PlayerBot labels, honor and arena results, signed v2 imports, removal controls and a separate web package.
+- Added collision handling for reserved bot prefixes, an existing-schema review script and a disposable MariaDB integration trial.
+
+## Earlier development
+
+- Added an isolated Armory demo, a read-only CMaNGOS TBC reader, signed snapshots, profile search, equipment and talent inspection. Public deployment requires separate review.
 
 - Adopted MPL-2.0 for software and CC BY-SA 4.0 for original documentation, editorial text and eligible artwork. Documented font notices, reserved identity permissions and the preservation charter.
 - Added an optional independent branding configuration, credits and image integrity checks. The unmodified opening archive retains its recorded digest.

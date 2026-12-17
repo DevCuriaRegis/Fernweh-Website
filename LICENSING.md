@@ -4,7 +4,7 @@ Curia Regis and the contributors grant the permissions below for the material th
 
 | Material | Terms |
 | --- | --- |
-| Software in `src/`, `tools/`, `tests/`, `deployment/`, CSS, templates, build configuration and other original software | [Mozilla Public License 2.0](LICENSE) |
+| Software in `src/`, `armory/`, `tools/`, `tests/`, `deployment/`, CSS, templates, build configuration and other original software | [Mozilla Public License 2.0](LICENSE) |
 | Original Markdown documentation, including README prose, tutorials, guidelines and charter | [CC BY-SA 4.0](LICENSES/CC-BY-SA-4.0.txt) |
 | Original stories, guides, dossiers, captions, fictional profiles and editorial page text, including prose embedded in Python and rendered HTML | [CC BY-SA 4.0](LICENSES/CC-BY-SA-4.0.txt) |
 | Six decorative WebPs, the paper texture and generic SVG pictograms | [Artwork terms](assets/ARTWORK-LICENSE.md) · CC BY-SA 4.0 |

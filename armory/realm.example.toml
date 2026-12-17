@@ -1,0 +1,21 @@
+# Copy as realm.toml into a private directory outside the checkout.
+# Use a dedicated local SELECT-only identity and verify actual schema names.
+user = "armory_reader"
+port = 3306
+characters = "characters"
+world = "world"
+dbc = "dbc"
+stats = false
+dualspec = false
+playerbots = true
+include_bot = false
+include_test = false
+
+# No one is visible by default. Add a separate block per approved character.
+# [[roster]]
+# guid = 1
+# name = "Example"
+# key = "replace-with-a-random-32-digit-lowercase-hex-value"
+# kind = "player"
+# consent = false
+# guild = false

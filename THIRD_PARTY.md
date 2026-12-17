@@ -1,5 +1,11 @@
 # Credits and redistribution
 
+## Living Armory staging
+
+The optional database reader depends on [PyMySQL](https://github.com/PyMySQL/PyMySQL) under MIT. The driver, MariaDB and CMaNGOS are not bundled. The demonstration reuses the existing site illustrations and SVG symbols. Its characters, training trees and item text are synthetic. No client icons, extracted tables, screenshots from the game or live records accompany the source.
+
+Operators must separately review permission to use and display game names, talent descriptions, equipment metadata, extracted art and uploaded portraits. Local possession alone does not establish redistribution rights. A signed snapshot may contain game text and personal character information. Keep it private and outside release artifacts. Record origin, permission, author, digest and any changes for each locally supplied image. The repository licenses cover only the applicable original work.
+
 ## Typefaces
 
 The site serves two unmodified WOFF2 files locally. Each is accompanied by its copyright and SIL Open Font License 1.1 notice in both source and generated output.

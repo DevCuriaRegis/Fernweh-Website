@@ -1,0 +1,88 @@
+-- REVIEW ONLY. Dedicated NEW database and accounts, no changes to game rows.
+-- Substitute the two existing schema names if needed. Stop on any collision.
+-- A DBA must create fw_directory@127.0.0.1 separately with a fresh protected
+-- password, no roles and no existing privileges. No secrets belong here.
+-- No implicit approval to execute these statements.
+CREATE DATABASE fernweh_directory CHARACTER SET utf8mb4;
+USE fernweh_directory;
+CREATE USER 'fw_dir_views'@'localhost' ACCOUNT LOCK;
+CREATE TABLE policy_control (id tinyint PRIMARY KEY,ready tinyint NOT NULL,bot_prefix varchar(32) DEFAULT NULL);
+INSERT INTO policy_control (id,ready) VALUES (1,0);
+CREATE TABLE account_policy (realm_account int unsigned PRIMARY KEY,
+    kind enum('internal','fixture','playerbot','ordinary') NOT NULL);
+CREATE TABLE character_policy (guid int unsigned PRIMARY KEY,
+    kind enum('internal','fixture','removed','playerbot') NOT NULL);
+-- Populate exceptions before enabling. No ordinary player needs a row.
+GRANT SELECT (id,gmlevel,username) ON realmd.account TO 'fw_dir_views'@'localhost';
+GRANT SELECT (guid,account,name,level,race,class,health,gender,deleteDate,totalHonorPoints,arenaPoints,totalKills,todayKills,yesterdayKills) ON characters.characters TO 'fw_dir_views'@'localhost';
+GRANT SELECT (guid,guildid,`rank`) ON characters.guild_member TO 'fw_dir_views'@'localhost';
+GRANT SELECT (guildid,name) ON characters.guild TO 'fw_dir_views'@'localhost';
+GRANT SELECT (guildid,rid,rname) ON characters.guild_rank TO 'fw_dir_views'@'localhost';
+GRANT SELECT (bot,owner,event,value,`time`,validIn) ON characters.ai_playerbot_random_bots TO 'fw_dir_views'@'localhost';
+GRANT SELECT (guid,spell,disabled) ON characters.character_spell TO 'fw_dir_views'@'localhost';
+GRANT SELECT (guid,bag,slot,item,item_template) ON characters.character_inventory TO 'fw_dir_views'@'localhost';
+GRANT SELECT (guid,owner_guid,itemEntry,enchantments,randomPropertyId) ON characters.item_instance TO 'fw_dir_views'@'localhost';
+GRANT SELECT (guid,maxhealth,maxpower1,strength,agility,stamina,intellect,spirit,armor,attackPower,spellPower) ON characters.character_stats TO 'fw_dir_views'@'localhost';
+GRANT SELECT (guid,arenateamid,personal_rating,played_season,wons_season) ON characters.arena_team_member TO 'fw_dir_views'@'localhost';
+GRANT SELECT (arenateamid,type) ON characters.arena_team TO 'fw_dir_views'@'localhost';
+GRANT SELECT (arenateamid,rating) ON characters.arena_team_stats TO 'fw_dir_views'@'localhost';
+GRANT SELECT ON fernweh_directory.policy_control TO 'fw_dir_views'@'localhost';
+GRANT SELECT ON fernweh_directory.account_policy TO 'fw_dir_views'@'localhost';
+GRANT SELECT ON fernweh_directory.character_policy TO 'fw_dir_views'@'localhost';
+
+CREATE DEFINER='fw_dir_views'@'localhost' SQL SECURITY DEFINER VIEW policy_ready AS
+ SELECT ready FROM policy_control WHERE id=1 AND ready=1
+ AND LENGTH(bot_prefix) BETWEEN 1 AND 32 AND bot_prefix NOT REGEXP '[^A-Za-z0-9]';
+GRANT SELECT ON fernweh_directory.policy_ready TO 'fw_dir_views'@'localhost';
+CREATE DEFINER='fw_dir_views'@'localhost' SQL SECURITY DEFINER VIEW eligible AS
+ SELECT c.guid,CASE WHEN a.username LIKE CONCAT(pc.bot_prefix,'%')
+   AND (ap.kind IS NULL OR ap.kind<>'ordinary') THEN 1 ELSE 0 END AS bot_account
+ FROM characters.characters c
+ JOIN policy_control pc ON pc.id=1
+ JOIN realmd.account a ON a.id=c.account AND a.gmlevel=0
+ JOIN policy_ready ok ON ok.ready=1
+ LEFT JOIN account_policy ap ON ap.realm_account=c.account
+ LEFT JOIN character_policy cp ON cp.guid=c.guid
+ WHERE c.deleteDate IS NULL AND c.name<>'' AND c.level BETWEEN 1 AND 70
+ AND (ap.kind IS NULL OR ap.kind IN ('playerbot','ordinary'))
+ AND (cp.kind IS NULL OR cp.kind='playerbot');
+GRANT SELECT ON fernweh_directory.eligible TO 'fw_dir_views'@'localhost';
+
+CREATE DEFINER='fw_dir_views'@'localhost' SQL SECURITY DEFINER VIEW members AS
+ SELECT c.guid,c.name,c.race,c.class,c.gender,c.level,c.health,g.name AS guild_name,r.rname AS guild_rank,
+ CASE WHEN e.bot_account=1 OR ap.kind='playerbot' OR cp.kind='playerbot' OR EXISTS (
+   SELECT 1 FROM characters.ai_playerbot_random_bots b WHERE b.owner=0 AND b.bot=c.guid
+   AND b.event='add' AND b.value>0 AND b.`time`<=UNIX_TIMESTAMP()
+   AND b.`time`+b.validIn>UNIX_TIMESTAMP()) THEN 1 ELSE 0 END AS bot,
+ c.totalHonorPoints,c.arenaPoints,c.totalKills,c.todayKills,c.yesterdayKills
+ FROM eligible e JOIN characters.characters c ON c.guid=e.guid
+ LEFT JOIN account_policy ap ON ap.realm_account=c.account
+ LEFT JOIN character_policy cp ON cp.guid=c.guid
+ LEFT JOIN characters.guild_member m ON m.guid=c.guid
+ LEFT JOIN characters.guild g ON g.guildid=m.guildid
+ LEFT JOIN characters.guild_rank r ON r.guildid=g.guildid AND r.rid=m.`rank`;
+CREATE DEFINER='fw_dir_views'@'localhost' SQL SECURITY DEFINER VIEW learned AS
+ SELECT s.guid,s.spell FROM characters.character_spell s JOIN eligible e ON e.guid=s.guid WHERE s.disabled=0;
+CREATE DEFINER='fw_dir_views'@'localhost' SQL SECURITY DEFINER VIEW equipped AS
+ SELECT v.guid,v.slot,v.item_template,i.itemEntry,i.enchantments,i.randomPropertyId
+ FROM eligible e JOIN characters.character_inventory v ON e.guid=v.guid
+ LEFT JOIN characters.item_instance i ON i.guid=v.item AND i.owner_guid=v.guid
+ WHERE v.bag=0 AND v.slot BETWEEN 0 AND 18;
+CREATE DEFINER='fw_dir_views'@'localhost' SQL SECURITY DEFINER VIEW saved_stats AS
+ SELECT s.guid,s.maxhealth,s.maxpower1,s.strength,s.agility,s.stamina,s.intellect,s.spirit,s.armor,s.attackPower,s.spellPower
+ FROM characters.character_stats s JOIN eligible e ON e.guid=s.guid;
+CREATE DEFINER='fw_dir_views'@'localhost' SQL SECURITY DEFINER VIEW arena AS
+ SELECT m.guid,t.type AS bracket,m.personal_rating,s.rating,m.played_season,m.wons_season
+ FROM eligible e JOIN characters.arena_team_member m ON m.guid=e.guid
+ JOIN characters.arena_team t ON t.arenateamid=m.arenateamid
+ LEFT JOIN characters.arena_team_stats s ON s.arenateamid=m.arenateamid;
+
+GRANT SELECT ON fernweh_directory.policy_ready TO 'fw_directory'@'127.0.0.1';
+GRANT SELECT ON fernweh_directory.members TO 'fw_directory'@'127.0.0.1';
+GRANT SELECT ON fernweh_directory.learned TO 'fw_directory'@'127.0.0.1';
+GRANT SELECT ON fernweh_directory.equipped TO 'fw_directory'@'127.0.0.1';
+GRANT SELECT ON fernweh_directory.saved_stats TO 'fw_directory'@'127.0.0.1';
+GRANT SELECT ON fernweh_directory.arena TO 'fw_directory'@'127.0.0.1';
+GRANT SELECT (entry,name,displayid,Quality,RequiredLevel,armor,block,delay,description,itemset,holy_res,fire_res,nature_res,frost_res,shadow_res,arcane_res,socketBonus,stat_type1,stat_value1,stat_type2,stat_value2,stat_type3,stat_value3,stat_type4,stat_value4,stat_type5,stat_value5,stat_type6,stat_value6,stat_type7,stat_value7,stat_type8,stat_value8,stat_type9,stat_value9,stat_type10,stat_value10,dmg_min1,dmg_max1,dmg_type1,spellid_1,spelltrigger_1,dmg_min2,dmg_max2,dmg_type2,spellid_2,spelltrigger_2,dmg_min3,dmg_max3,dmg_type3,spellid_3,spelltrigger_3,dmg_min4,dmg_max4,dmg_type4,spellid_4,spelltrigger_4,dmg_min5,dmg_max5,dmg_type5,spellid_5,spelltrigger_5,socketColor_1,socketColor_2,socketColor_3) ON tbcmangos.item_template TO 'fw_directory'@'127.0.0.1';
+GRANT SELECT (Id,SpellName,SpellIconID,EffectBaseDice1,EffectBasePoints1,EffectDieSides1,EffectRealPointsPerLevel1,EffectBaseDice2,EffectBasePoints2,EffectDieSides2,EffectRealPointsPerLevel2,EffectBaseDice3,EffectBasePoints3,EffectDieSides3,EffectRealPointsPerLevel3,DurationIndex,ProcChance,ProcCharges,StackAmount,RangeIndex,MaxAffectedTargets,EffectAmplitude1,EffectRadiusIndex1,EffectChainTarget1,EffectMiscValue1,EffectPointsPerComboPoint1,EffectApplyAuraName1,EffectAmplitude2,EffectRadiusIndex2,EffectChainTarget2,EffectMiscValue2,EffectPointsPerComboPoint2,EffectApplyAuraName2,EffectAmplitude3,EffectRadiusIndex3,EffectChainTarget3,EffectMiscValue3,EffectPointsPerComboPoint3,EffectApplyAuraName3) ON tbcmangos.spell_template TO 'fw_directory'@'127.0.0.1';
+-- Policy remains disabled. Only the operator may activate after review.

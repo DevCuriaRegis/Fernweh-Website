@@ -18,3 +18,17 @@ __pycache__/
 *.p12
 .DS_Store
 Thumbs.db
+*.snapshot
+*.hex
+*.secret
+*.dbc
+*.blp
+roster.toml
+realm.toml
+/armory/private/
+directory.toml
+excluded.txt
+minimum.txt
+directory.snapshot
+/state/
+/inbox/

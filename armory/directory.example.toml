@@ -1,0 +1,5 @@
+# Copy to a NEW private exporter directory as directory.toml.
+# The database host, view schema and reader principal are fixed in directory_export.py.
+port = 33306
+dbc = "dbc"
+interval = 60
