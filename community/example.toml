@@ -1,0 +1,33 @@
+[site]
+domain = "realm.example.org"
+name = "Fernweh Realms"
+brand = "" # optional absolute brand.toml path
+registration = false
+preview_account_id = 0 # disabled
+[realm]
+address = "game.example.org"
+probe_host = "127.0.0.1"
+auth_port = 3724
+world_port = 8085
+id = 1
+bot_prefix = "FWBOT"
+[database]
+realmd = "realmd"
+characters = "characters"
+world = "mangos"
+portal = "realm_web"
+user = "realmweb"
+socket = "/run/mysqld/mysqld.sock"
+host = "127.0.0.1"
+port = 3306
+password_file = ""
+[mail]
+enabled = false
+host = "smtp.example.org"
+port = 465
+user = "accounts@example.org"
+sender = "accounts@example.org"
+reply = "support@example.org"
+identity = "Realm Account Services"
+hourly = 5
+daily = 25

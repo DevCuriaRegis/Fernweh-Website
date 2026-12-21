@@ -1,0 +1,23 @@
+name: Publish Fernweh v0.3.0
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/community-030.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  release:
+    if: github.repository == 'DevCuriaRegis/Fernweh-Website' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the exact public revision
+        run: |
+          git init .
+          git fetch --depth=1 https://github.com/DevCuriaRegis/Fernweh-Website.git "$GITHUB_SHA"
+          git checkout --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+      - name: Create new tag, source archives and release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash community/release.sh

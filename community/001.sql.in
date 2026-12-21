@@ -1,0 +1,409 @@
+CREATE DATABASE `@portal@` CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
+USE `@portal@`;
+CREATE USER 'fernweh_views'@'localhost' ACCOUNT LOCK;
+
+CREATE USER 'fernweh_gate'@'localhost' ACCOUNT LOCK;
+
+CREATE USER 'fernweh_review'@'localhost' ACCOUNT LOCK;
+
+CREATE USER 'fernweh_security'@'localhost' ACCOUNT LOCK;
+
+CREATE USER '@user@'@'localhost' IDENTIFIED VIA unix_socket;
+
+CREATE TABLE `security_events` (
+  `seq` bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+  `owner_id` int(10) unsigned NOT NULL,
+  `recorded` bigint(20) unsigned NOT NULL,
+  `kind` varchar(24) NOT NULL,
+  `device` varchar(64) NOT NULL,
+  PRIMARY KEY (`seq`),
+  KEY `recent` (`owner_id`,`seq`),
+  KEY `expiry` (`recorded`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+CREATE TABLE `recovery_history` (
+  `event_id` bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+  `owner_id` int(10) unsigned NOT NULL,
+  `character_guid` int(10) unsigned NOT NULL,
+  `character_name` varchar(12) NOT NULL,
+  `recorded` bigint(20) unsigned NOT NULL,
+  `from_area` int(10) unsigned NOT NULL,
+  `home_area` int(10) unsigned DEFAULT NULL,
+  `outcome` varchar(24) NOT NULL,
+  `request_key` binary(32) NOT NULL,
+  `minute_slot` bigint(20) unsigned NOT NULL,
+  PRIMARY KEY (`event_id`),
+  UNIQUE KEY `request_key` (`request_key`),
+  UNIQUE KEY `per_minute` (`owner_id`,`character_guid`,`minute_slot`),
+  KEY `by_owner` (`owner_id`,`event_id`),
+  KEY `by_character` (`character_guid`,`outcome`,`recorded`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+GRANT SELECT (`account`,`class`,`deleteDate`,`gender`,`guid`,`level`,`name`,`online`,`race`,`totaltime`,`zone`) ON @characters@.`characters` TO 'fernweh_gate'@'localhost';
+
+GRANT SELECT (`expansion`,`id`,`joindate`,`locked`,`lockedIp`,`s`,`token`,`username`,`v`) ON @realmd@.`account` TO 'fernweh_gate'@'localhost';
+
+GRANT SELECT (`account_id`,`active`,`banned_at`,`expires_at`) ON @realmd@.`account_banned` TO 'fernweh_gate'@'localhost';
+
+GRANT SELECT (`banned_at`,`expires_at`,`ip`) ON @realmd@.`ip_banned` TO 'fernweh_gate'@'localhost';
+
+GRANT SELECT (`account`,`at_login`,`deleteDate`,`guid`,`health`,`logout_time`,`map`,`name`,`online`,`playerFlags`,`taxi_path`,`transguid`,`zone`) ON @characters@.`characters` TO 'fernweh_review'@'localhost';
+
+GRANT SELECT (`guid`) ON @characters@.`character_battleground_data` TO 'fernweh_review'@'localhost';
+
+GRANT SELECT (`guid`,`map`,`position_x`,`position_y`,`position_z`,`zone`) ON @characters@.`character_homebind` TO 'fernweh_review'@'localhost';
+
+GRANT SELECT (`CategoryExpireTime`,`guid`,`SpellExpireTime`,`SpellId`) ON @characters@.`character_spell_cooldown` TO 'fernweh_review'@'localhost';
+
+GRANT SELECT (`corpse_type`,`player`) ON @characters@.`corpse` TO 'fernweh_review'@'localhost';
+
+GRANT SELECT (`expansion`,`id`,`username`) ON @realmd@.`account` TO 'fernweh_review'@'localhost';
+
+GRANT UPDATE (`kind`) ON @portal@.`security_events` TO 'fernweh_security'@'localhost';
+
+GRANT SELECT (`id`,`locked`,`lockedIp`,`s`,`token`,`username`,`v`) ON @realmd@.`account` TO 'fernweh_security'@'localhost';
+
+GRANT UPDATE (`s`,`v`) ON @realmd@.`account` TO 'fernweh_security'@'localhost';
+
+GRANT SELECT (`account_id`,`active`,`banned_at`,`expires_at`) ON @realmd@.`account_banned` TO 'fernweh_security'@'localhost';
+
+GRANT SELECT (`banned_at`,`expires_at`,`ip`) ON @realmd@.`ip_banned` TO 'fernweh_security'@'localhost';
+
+GRANT SELECT (`arenateamid`,`captainguid`,`name`,`type`) ON @characters@.`arena_team` TO 'fernweh_views'@'localhost';
+
+GRANT SELECT (`arenateamid`,`guid`,`personal_rating`,`played_season`,`played_week`,`wons_season`,`wons_week`) ON @characters@.`arena_team_member` TO 'fernweh_views'@'localhost';
+
+GRANT SELECT (`arenateamid`,`games_season`,`games_week`,`rank`,`rating`,`wins_season`,`wins_week`) ON @characters@.`arena_team_stats` TO 'fernweh_views'@'localhost';
+
+GRANT SELECT (`account`,`chosenTitle`,`class`,`deleteDate`,`gender`,`guid`,`health`,`level`,`logout_time`,`name`,`online`,`power1`,`power2`,`power4`,`race`) ON @characters@.`characters` TO 'fernweh_views'@'localhost';
+
+GRANT SELECT (`bag`,`guid`,`item`,`item_template`,`slot`) ON @characters@.`character_inventory` TO 'fernweh_views'@'localhost';
+
+GRANT SELECT (`faction`,`flags`,`guid`,`standing`) ON @characters@.`character_reputation` TO 'fernweh_views'@'localhost';
+
+GRANT SELECT (`guid`,`max`,`skill`,`value`) ON @characters@.`character_skills` TO 'fernweh_views'@'localhost';
+
+GRANT SELECT (`disabled`,`guid`,`spell`) ON @characters@.`character_spell` TO 'fernweh_views'@'localhost';
+
+GRANT SELECT (`agility`,`armor`,`attackPower`,`blockPct`,`critPct`,`dodgePct`,`guid`,`intellect`,`maxhealth`,`maxpower1`,`maxpower4`,`parryPct`,`rangedAttackPower`,`rangedCritPct`,`resArcane`,`resFire`,`resFrost`,`resNature`,`resShadow`,`spellPower`,`spirit`,`stamina`,`strength`) ON @characters@.`character_stats` TO 'fernweh_views'@'localhost';
+
+GRANT SELECT (`createdate`,`guildid`,`leaderguid`,`name`) ON @characters@.`guild` TO 'fernweh_views'@'localhost';
+
+GRANT SELECT (`guid`,`guildid`,`rank`) ON @characters@.`guild_member` TO 'fernweh_views'@'localhost';
+
+GRANT SELECT (`guildid`,`rid`,`rname`) ON @characters@.`guild_rank` TO 'fernweh_views'@'localhost';
+
+GRANT SELECT (`durability`,`enchantments`,`guid`,`itemEntry`,`owner_guid`) ON @characters@.`item_instance` TO 'fernweh_views'@'localhost';
+
+GRANT INSERT (`expansion`,`gmlevel`,`joindate`,`locked`,`lockedIp`,`s`,`username`,`v`) ON @realmd@.`account` TO 'fernweh_views'@'localhost';
+
+GRANT SELECT (`expansion`,`gmlevel`,`id`,`locked`,`lockedIp`,`s`,`username`) ON @realmd@.`account` TO 'fernweh_views'@'localhost';
+
+GRANT UPDATE (`locked`,`lockedIp`) ON @realmd@.`account` TO 'fernweh_views'@'localhost';
+
+GRANT INSERT (`acctid`,`numchars`,`realmid`) ON @realmd@.`realmcharacters` TO 'fernweh_views'@'localhost';
+
+GRANT SELECT (`acctid`,`realmid`) ON @realmd@.`realmcharacters` TO 'fernweh_views'@'localhost';
+
+GRANT SELECT (`allowedSecurityLevel`,`id`,`realmflags`) ON @realmd@.`realmlist` TO 'fernweh_views'@'localhost';
+
+GRANT SELECT (`realmid`,`starttime`,`uptime`) ON @realmd@.`uptime` TO 'fernweh_views'@'localhost';
+
+GRANT SELECT (`AllowableClass`,`arcane_res`,`armor`,`block`,`class`,`delay`,`displayid`,`dmg_max1`,`dmg_max2`,`dmg_max3`,`dmg_max4`,`dmg_max5`,`dmg_min1`,`dmg_min2`,`dmg_min3`,`dmg_min4`,`dmg_min5`,`dmg_type1`,`dmg_type2`,`dmg_type3`,`dmg_type4`,`dmg_type5`,`entry`,`fire_res`,`frost_res`,`GemProperties`,`holy_res`,`InventoryType`,`ItemLevel`,`itemset`,`MaxDurability`,`name`,`nature_res`,`Quality`,`RequiredLevel`,`shadow_res`,`socketBonus`,`socketColor_1`,`socketColor_2`,`socketColor_3`,`spellid_1`,`spellid_2`,`spellid_3`,`spellid_4`,`spellid_5`,`spelltrigger_1`,`spelltrigger_2`,`spelltrigger_3`,`spelltrigger_4`,`spelltrigger_5`,`stat_type1`,`stat_type10`,`stat_type2`,`stat_type3`,`stat_type4`,`stat_type5`,`stat_type6`,`stat_type7`,`stat_type8`,`stat_type9`,`stat_value1`,`stat_value10`,`stat_value2`,`stat_value3`,`stat_value4`,`stat_value5`,`stat_value6`,`stat_value7`,`stat_value8`,`stat_value9`,`subclass`) ON @world@.`item_template` TO 'fernweh_views'@'localhost';
+
+GRANT SELECT (`agi`,`class`,`inte`,`level`,`race`,`spi`,`sta`,`str`) ON @world@.`player_levelstats` TO 'fernweh_views'@'localhost';
+
+CREATE ALGORITHM=UNDEFINED DEFINER=`fernweh_views`@`localhost` SQL SECURITY DEFINER VIEW `portal_characters` AS select `c`.`guid` AS `guid`,`c`.`name` AS `name`,`c`.`race` AS `race`,`c`.`class` AS `class`,`c`.`level` AS `level` from (`@characters@`.`characters` `c` join `@realmd@`.`account` `a` on(`c`.`account` = `a`.`id`)) where `c`.`deleteDate` is null and `c`.`name` <> '' and `a`.`username`  not like '@prefix@%';
+
+GRANT SELECT ON @portal@.portal_characters TO 'fernweh_views'@'localhost';
+
+GRANT SELECT ON @portal@.portal_characters TO '@user@'@'localhost';
+
+CREATE ALGORITHM=UNDEFINED DEFINER=`fernweh_views`@`localhost` SQL SECURITY DEFINER VIEW `portal_gear` AS select `i`.`guid` AS `guid`,`i`.`slot` AS `slot`,`t`.`name` AS `name`,`t`.`ItemLevel` AS `ItemLevel` from ((`@characters@`.`character_inventory` `i` join `@portal@`.`portal_characters` `c` on(`c`.`guid` = `i`.`guid`)) left join `@world@`.`item_template` `t` on(`t`.`entry` = `i`.`item_template`)) where `i`.`bag` = 0 and `i`.`slot` between 0 and 18;
+
+GRANT SELECT ON @portal@.portal_gear TO '@user@'@'localhost';
+
+CREATE ALGORITHM=UNDEFINED DEFINER=`fernweh_views`@`localhost` SQL SECURITY DEFINER VIEW `portal_gear_i5` AS select `i`.`guid` AS `guid`,`i`.`slot` AS `slot`,`t`.`entry` AS `entry`,`t`.`name` AS `name`,`t`.`ItemLevel` AS `ItemLevel`,`t`.`displayid` AS `displayid`,`t`.`Quality` AS `Quality`,`t`.`class` AS `class`,`t`.`subclass` AS `subclass`,`t`.`InventoryType` AS `InventoryType`,`t`.`AllowableClass` AS `AllowableClass`,`t`.`RequiredLevel` AS `RequiredLevel`,`t`.`armor` AS `armor`,`t`.`block` AS `block`,`t`.`delay` AS `delay`,`t`.`holy_res` AS `holy_res`,`t`.`fire_res` AS `fire_res`,`t`.`nature_res` AS `nature_res`,`t`.`frost_res` AS `frost_res`,`t`.`shadow_res` AS `shadow_res`,`t`.`arcane_res` AS `arcane_res`,`t`.`itemset` AS `itemset`,`t`.`MaxDurability` AS `MaxDurability`,`t`.`socketBonus` AS `socketBonus`,`t`.`GemProperties` AS `GemProperties`,`t`.`stat_type1` AS `stat_type1`,`t`.`stat_type2` AS `stat_type2`,`t`.`stat_type3` AS `stat_type3`,`t`.`stat_type4` AS `stat_type4`,`t`.`stat_type5` AS `stat_type5`,`t`.`stat_type6` AS `stat_type6`,`t`.`stat_type7` AS `stat_type7`,`t`.`stat_type8` AS `stat_type8`,`t`.`stat_type9` AS `stat_type9`,`t`.`stat_type10` AS `stat_type10`,`t`.`stat_value1` AS `stat_value1`,`t`.`stat_value2` AS `stat_value2`,`t`.`stat_value3` AS `stat_value3`,`t`.`stat_value4` AS `stat_value4`,`t`.`stat_value5` AS `stat_value5`,`t`.`stat_value6` AS `stat_value6`,`t`.`stat_value7` AS `stat_value7`,`t`.`stat_value8` AS `stat_value8`,`t`.`stat_value9` AS `stat_value9`,`t`.`stat_value10` AS `stat_value10`,`t`.`dmg_min1` AS `dmg_min1`,`t`.`dmg_min2` AS `dmg_min2`,`t`.`dmg_min3` AS `dmg_min3`,`t`.`dmg_min4` AS `dmg_min4`,`t`.`dmg_min5` AS `dmg_min5`,`t`.`dmg_max1` AS `dmg_max1`,`t`.`dmg_max2` AS `dmg_max2`,`t`.`dmg_max3` AS `dmg_max3`,`t`.`dmg_max4` AS `dmg_max4`,`t`.`dmg_max5` AS `dmg_max5`,`t`.`dmg_type1` AS `dmg_type1`,`t`.`dmg_type2` AS `dmg_type2`,`t`.`dmg_type3` AS `dmg_type3`,`t`.`dmg_type4` AS `dmg_type4`,`t`.`dmg_type5` AS `dmg_type5`,`t`.`socketColor_1` AS `socketColor_1`,`t`.`socketColor_2` AS `socketColor_2`,`t`.`socketColor_3` AS `socketColor_3`,`t`.`spellid_1` AS `spellid_1`,`t`.`spellid_2` AS `spellid_2`,`t`.`spellid_3` AS `spellid_3`,`t`.`spellid_4` AS `spellid_4`,`t`.`spellid_5` AS `spellid_5`,`t`.`spelltrigger_1` AS `spelltrigger_1`,`t`.`spelltrigger_2` AS `spelltrigger_2`,`t`.`spelltrigger_3` AS `spelltrigger_3`,`t`.`spelltrigger_4` AS `spelltrigger_4`,`t`.`spelltrigger_5` AS `spelltrigger_5`,`x`.`durability` AS `durability`,`x`.`enchantments` AS `enchantments` from (((`@characters@`.`character_inventory` `i` join `@portal@`.`portal_characters` `c` on(`c`.`guid` = `i`.`guid`)) left join `@world@`.`item_template` `t` on(`t`.`entry` = `i`.`item_template`)) left join `@characters@`.`item_instance` `x` on(`x`.`guid` = `i`.`item` and `x`.`owner_guid` = `i`.`guid` and `x`.`itemEntry` = `i`.`item_template`)) where `i`.`bag` = 0 and `i`.`slot` between 0 and 18;
+
+GRANT SELECT ON @portal@.portal_gear_i5 TO '@user@'@'localhost';
+
+CREATE ALGORITHM=UNDEFINED DEFINER=`fernweh_views`@`localhost` SQL SECURITY DEFINER VIEW `portal_gems_i5` AS select `@world@`.`item_template`.`entry` AS `entry`,`@world@`.`item_template`.`name` AS `name` from `@world@`.`item_template` where `@world@`.`item_template`.`GemProperties` > 0;
+
+GRANT SELECT ON @portal@.portal_gems_i5 TO '@user@'@'localhost';
+
+CREATE ALGORITHM=UNDEFINED DEFINER=`fernweh_views`@`localhost` SQL SECURITY DEFINER VIEW `portal_status` AS select `r`.`realmflags` AS `realmflags`,`r`.`allowedSecurityLevel` AS `allowedSecurityLevel`,cast(unix_timestamp() as signed) - cast(`u`.`starttime` as signed) AS `seconds_up`,`u`.`uptime` AS `heartbeat`,(select count(0) from (`@characters@`.`characters` `c` join `@realmd@`.`account` `a` on(`c`.`account` = `a`.`id`)) where `c`.`online` = 1 and `c`.`deleteDate` is null and `a`.`username`  not like '@prefix@%') AS `population`,(select count(0) from (`@characters@`.`characters` `c` join `@realmd@`.`account` `a` on(`c`.`account` = `a`.`id`)) where `c`.`online` = 1 and `c`.`deleteDate` is null and `a`.`username` like '@prefix@%') AS `bots` from (`@realmd@`.`realmlist` `r` left join `@realmd@`.`uptime` `u` on(`u`.`realmid` = `r`.`id` and `u`.`starttime` = (select max(`z`.`starttime`) from `@realmd@`.`uptime` `z` where `z`.`realmid` = `r`.`id`))) where `r`.`id` = @realm@;
+
+GRANT SELECT ON @portal@.portal_status TO '@user@'@'localhost';
+
+CREATE ALGORITHM=UNDEFINED DEFINER=`fernweh_views`@`localhost` SQL SECURITY DEFINER VIEW `sheet_arena` AS select `c`.`guid` AS `guid`,`t`.`name` AS `name`,`t`.`type` AS `type`,`m`.`personal_rating` AS `personal_rating`,`m`.`played_season` AS `played_season`,`m`.`wons_season` AS `wons_season`,`s`.`rating` AS `rating` from (((`@portal@`.`portal_characters` `c` join `@characters@`.`arena_team_member` `m` on(`c`.`guid` = `m`.`guid`)) join `@characters@`.`arena_team` `t` on(`t`.`arenateamid` = `m`.`arenateamid`)) left join `@characters@`.`arena_team_stats` `s` on(`s`.`arenateamid` = `t`.`arenateamid`));
+
+GRANT SELECT ON @portal@.sheet_arena TO '@user@'@'localhost';
+
+CREATE ALGORITHM=UNDEFINED DEFINER=`fernweh_views`@`localhost` SQL SECURITY DEFINER VIEW `sheet_competition` AS select `c`.`guid` AS `guid`,`c`.`name` AS `name`,`c`.`class` AS `class`,`c`.`race` AS `race`,`c`.`level` AS `level`,`p`.`gender` AS `gender`,`t`.`arenateamid` AS `arenateamid`,`t`.`name` AS `team`,`t`.`type` AS `type`,`t`.`captainguid` = `c`.`guid` AS `captain`,`s`.`rating` AS `rating`,`s`.`rank` AS `placing`,`s`.`games_week` AS `games_week`,`s`.`wins_week` AS `wins_week`,`s`.`games_season` AS `games_season`,`s`.`wins_season` AS `wins_season`,`m`.`personal_rating` AS `personal_rating`,`m`.`played_week` AS `played_week`,`m`.`wons_week` AS `wons_week`,`m`.`played_season` AS `played_season`,`m`.`wons_season` AS `wons_season` from ((((`@portal@`.`portal_characters` `c` join `@characters@`.`characters` `p` on(`c`.`guid` = `p`.`guid`)) join `@characters@`.`arena_team_member` `m` on(`c`.`guid` = `m`.`guid`)) join `@characters@`.`arena_team` `t` on(`t`.`arenateamid` = `m`.`arenateamid`)) left join `@characters@`.`arena_team_stats` `s` on(`s`.`arenateamid` = `t`.`arenateamid`)) where `t`.`type` in (2,3,5);
+
+GRANT SELECT ON @portal@.sheet_competition TO '@user@'@'localhost';
+
+CREATE ALGORITHM=UNDEFINED DEFINER=`fernweh_views`@`localhost` SQL SECURITY DEFINER VIEW `sheet_directory` AS select `c`.`guid` AS `guid`,`c`.`name` AS `name`,`c`.`class` AS `class`,`c`.`level` AS `level`,`c`.`race` AS `race`,`p`.`gender` AS `gender`,`g`.`guildid` AS `guildid`,`g`.`name` AS `guild`,`m`.`rank` AS `rank`,`r`.`rname` AS `rname`,`g`.`createdate` AS `createdate`,`g`.`leaderguid` = `m`.`guid` AS `master` from ((((`@portal@`.`portal_characters` `c` join `@characters@`.`characters` `p` on(`c`.`guid` = `p`.`guid`)) join `@characters@`.`guild_member` `m` on(`c`.`guid` = `m`.`guid`)) join `@characters@`.`guild` `g` on(`g`.`guildid` = `m`.`guildid`)) left join `@characters@`.`guild_rank` `r` on(`r`.`guildid` = `m`.`guildid` and `r`.`rid` = `m`.`rank`));
+
+GRANT SELECT ON @portal@.sheet_directory TO '@user@'@'localhost';
+
+CREATE ALGORITHM=UNDEFINED DEFINER=`fernweh_views`@`localhost` SQL SECURITY DEFINER VIEW `sheet_guild` AS select `c`.`guid` AS `guid`,`c`.`name` AS `name`,`c`.`level` AS `level`,`c`.`class` AS `class`,`m`.`guildid` AS `guildid`,`g`.`name` AS `guild`,`r`.`rname` AS `rname` from (((`@portal@`.`portal_characters` `c` join `@characters@`.`guild_member` `m` on(`m`.`guid` = `c`.`guid`)) join `@characters@`.`guild` `g` on(`g`.`guildid` = `m`.`guildid`)) left join `@characters@`.`guild_rank` `r` on(`r`.`guildid` = `m`.`guildid` and `r`.`rid` = `m`.`rank`));
+
+GRANT SELECT ON @portal@.sheet_guild TO '@user@'@'localhost';
+
+CREATE ALGORITHM=UNDEFINED DEFINER=`fernweh_views`@`localhost` SQL SECURITY DEFINER VIEW `sheet_identity` AS select `c`.`guid` AS `guid`,`p`.`gender` AS `gender`,`p`.`chosenTitle` AS `chosenTitle`,`p`.`logout_time` AS `logout_time`,`p`.`health` AS `health`,`p`.`power1` AS `power1`,`p`.`power2` AS `power2`,`p`.`power4` AS `power4`,`b`.`str` AS `str`,`b`.`agi` AS `agi`,`b`.`sta` AS `sta`,`b`.`inte` AS `inte`,`b`.`spi` AS `spi`,1 AS `spec_count`,0 AS `active_spec` from ((`@portal@`.`portal_characters` `c` join `@characters@`.`characters` `p` on(`c`.`guid` = `p`.`guid`)) left join `@world@`.`player_levelstats` `b` on(`b`.`race` = `c`.`race` and `b`.`class` = `c`.`class` and `b`.`level` = `c`.`level`));
+
+GRANT SELECT ON @portal@.sheet_identity TO '@user@'@'localhost';
+
+CREATE ALGORITHM=UNDEFINED DEFINER=`fernweh_views`@`localhost` SQL SECURITY DEFINER VIEW `sheet_reputation` AS select `c`.`guid` AS `guid`,`x`.`faction` AS `faction`,`x`.`standing` AS `standing`,`x`.`flags` AS `flags` from (`@portal@`.`portal_characters` `c` join `@characters@`.`character_reputation` `x` on(`c`.`guid` = `x`.`guid`));
+
+GRANT SELECT ON @portal@.sheet_reputation TO '@user@'@'localhost';
+
+CREATE ALGORITHM=UNDEFINED DEFINER=`fernweh_views`@`localhost` SQL SECURITY DEFINER VIEW `sheet_skills` AS select `c`.`guid` AS `guid`,`x`.`skill` AS `skill`,`x`.`value` AS `value`,`x`.`max` AS `max` from (`@portal@`.`portal_characters` `c` join `@characters@`.`character_skills` `x` on(`c`.`guid` = `x`.`guid`));
+
+GRANT SELECT ON @portal@.sheet_skills TO '@user@'@'localhost';
+
+CREATE ALGORITHM=UNDEFINED DEFINER=`fernweh_views`@`localhost` SQL SECURITY DEFINER VIEW `sheet_snapshot` AS select `c`.`guid` AS `guid`,`s`.`maxhealth` AS `maxhealth`,`s`.`maxpower1` AS `maxpower1`,`s`.`maxpower4` AS `maxpower4`,`s`.`strength` AS `strength`,`s`.`agility` AS `agility`,`s`.`stamina` AS `stamina`,`s`.`intellect` AS `intellect`,`s`.`spirit` AS `spirit`,`s`.`armor` AS `armor`,`s`.`resFire` AS `resFire`,`s`.`resFrost` AS `resFrost`,`s`.`resNature` AS `resNature`,`s`.`resShadow` AS `resShadow`,`s`.`resArcane` AS `resArcane`,`s`.`blockPct` AS `blockPct`,`s`.`dodgePct` AS `dodgePct`,`s`.`parryPct` AS `parryPct`,`s`.`critPct` AS `critPct`,`s`.`rangedCritPct` AS `rangedCritPct`,`s`.`attackPower` AS `attackPower`,`s`.`rangedAttackPower` AS `rangedAttackPower`,`s`.`spellPower` AS `spellPower` from (`@portal@`.`portal_characters` `c` join `@characters@`.`character_stats` `s` on(`s`.`guid` = `c`.`guid`));
+
+GRANT SELECT ON @portal@.sheet_snapshot TO '@user@'@'localhost';
+
+CREATE ALGORITHM=UNDEFINED DEFINER=`fernweh_views`@`localhost` SQL SECURITY DEFINER VIEW `sheet_spell` AS select `c`.`guid` AS `guid`,`x`.`spell` AS `spell`,`x`.`disabled` AS `disabled` from (`@portal@`.`portal_characters` `c` join `@characters@`.`character_spell` `x` on(`c`.`guid` = `x`.`guid`)) where `x`.`disabled` = 0;
+
+GRANT SELECT ON @portal@.sheet_spell TO '@user@'@'localhost';
+
+CREATE ALGORITHM=UNDEFINED DEFINER=`fernweh_views`@`localhost` SQL SECURITY DEFINER VIEW `sheet_talent` AS SELECT guid,0 AS spell,0 AS spec FROM portal_characters WHERE FALSE;
+
+GRANT SELECT ON @portal@.sheet_talent TO '@user@'@'localhost';
+
+GRANT SELECT ON @portal@.portal_characters TO 'fernweh_gate'@'localhost';
+
+GRANT SELECT ON @portal@.security_events TO 'fernweh_security'@'localhost';
+
+GRANT INSERT ON @portal@.security_events TO 'fernweh_security'@'localhost';
+
+GRANT DELETE ON @portal@.security_events TO 'fernweh_security'@'localhost';
+
+GRANT SELECT ON @portal@.recovery_history TO 'fernweh_review'@'localhost';
+
+GRANT INSERT ON @portal@.recovery_history TO 'fernweh_review'@'localhost';
+
+
+
+GRANT SELECT ON @portal@.sheet_guild TO 'fernweh_gate'@'localhost';
+
+DELIMITER //
+CREATE DEFINER=`fernweh_gate`@`localhost` PROCEDURE `gate_account`(IN who VARCHAR(32),IN addr VARCHAR(45),IN challenge BOOLEAN)
+    READS SQL DATA
+BEGIN
+ SELECT a.id,a.username,DATE(a.joindate) AS created,a.expansion,
+ IF(challenge,a.s,NULL) AS salt,IF(challenge,a.v,NULL) AS proof,
+ SHA2(CONCAT(a.s,':',a.v),256) AS version_tag
+ FROM @realmd@.account a
+ WHERE a.username=who AND BINARY UPPER(a.username)=BINARY who AND UPPER(a.username) NOT LIKE '@prefix@%'
+ AND (a.locked=0 OR (a.locked=1 AND a.lockedIp=addr))
+ AND COALESCE(OCTET_LENGTH(a.token),0)=0
+ AND NOT EXISTS (SELECT 1 FROM @realmd@.account_banned b WHERE b.account_id=a.id AND b.active=1 AND (b.expires_at=b.banned_at OR b.expires_at>UNIX_TIMESTAMP()))
+ AND NOT EXISTS (SELECT 1 FROM @realmd@.ip_banned i WHERE i.ip=addr AND (i.expires_at=i.banned_at OR i.expires_at>UNIX_TIMESTAMP()))
+ LIMIT 1;
+END//
+DELIMITER ;
+
+GRANT EXECUTE ON PROCEDURE @portal@.gate_account TO `fernweh_gate`@`localhost`;
+
+GRANT EXECUTE ON PROCEDURE @portal@.gate_account TO '@user@'@'localhost';
+
+DELIMITER //
+CREATE DEFINER=`fernweh_gate`@`localhost` PROCEDURE `gate_roster`(IN owner_id INT UNSIGNED,IN who VARCHAR(32))
+    READS SQL DATA
+BEGIN
+ SELECT c.name,c.level,c.race,c.class,c.gender,c.zone,c.totaltime,c.online,g.guild,
+ (p.guid IS NOT NULL) AS listed
+ FROM @characters@.characters c JOIN @realmd@.account a ON a.id=c.account
+ LEFT JOIN portal_characters p ON p.guid=c.guid
+ LEFT JOIN sheet_guild g ON g.guid=c.guid
+ WHERE c.account=owner_id AND BINARY UPPER(a.username)=BINARY who AND UPPER(a.username) NOT LIKE '@prefix@%'
+ AND c.deleteDate IS NULL AND c.name<>'' ORDER BY c.level DESC,c.name;
+END//
+DELIMITER ;
+
+GRANT EXECUTE ON PROCEDURE @portal@.gate_roster TO `fernweh_gate`@`localhost`;
+
+GRANT EXECUTE ON PROCEDURE @portal@.gate_roster TO '@user@'@'localhost';
+
+DELIMITER //
+CREATE DEFINER=`fernweh_views`@`localhost` PROCEDURE `portal_public_finish`(IN player_id BIGINT UNSIGNED)
+BEGIN
+ DECLARE tag CHAR(64);
+ SELECT s INTO tag FROM @realmd@.account WHERE id=player_id AND gmlevel=0
+   AND expansion=1 AND locked=1 AND lockedIp='public-pending';
+ IF tag IS NULL THEN
+   SIGNAL SQLSTATE '45001' SET MYSQL_ERRNO=30001,MESSAGE_TEXT='Not a pending player';
+ END IF;
+ IF NOT EXISTS(SELECT 1 FROM @realmd@.realmcharacters WHERE realmid=@realm@ AND acctid=player_id) THEN
+   INSERT INTO @realmd@.realmcharacters(realmid,acctid,numchars) VALUES(@realm@,player_id,0);
+ END IF;
+ UPDATE @realmd@.account SET locked=0,lockedIp='0.0.0.0'
+  WHERE id=player_id AND s=tag AND gmlevel=0 AND expansion=1
+    AND locked=1 AND lockedIp='public-pending';
+ IF ROW_COUNT()<>1 THEN
+   SIGNAL SQLSTATE '45001' SET MYSQL_ERRNO=30001,MESSAGE_TEXT='Account changed';
+ END IF;
+END//
+DELIMITER ;
+
+GRANT EXECUTE ON PROCEDURE @portal@.portal_public_finish TO `fernweh_views`@`localhost`;
+
+DELIMITER //
+CREATE DEFINER=`fernweh_views`@`localhost` PROCEDURE `portal_register_public`(
+ IN p_user VARCHAR(32), IN p_s VARCHAR(128), IN p_v VARCHAR(128))
+BEGIN
+ DECLARE new_id BIGINT UNSIGNED;
+ IF @@autocommit<>1 OR @@in_transaction<>0 OR p_user IS NULL OR p_s IS NULL OR p_v IS NULL
+    OR BINARY p_user NOT REGEXP '^[A-Z0-9][A-Z0-9._-]{2,15}$'
+    OR BINARY p_s NOT REGEXP '^[A-F0-9]{64}$' OR BINARY p_v NOT REGEXP '^[A-F0-9]{64}$'
+    OR NOT EXISTS (SELECT 1 FROM @realmd@.realmlist WHERE id=@realm@) THEN
+   SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Invalid registration';
+ END IF;
+ INSERT INTO @realmd@.account(username,s,v,joindate,expansion,gmlevel,locked,lockedIp)
+   VALUES(p_user,p_s,p_v,NOW(),1,0,1,'public-pending');
+ SET new_id=LAST_INSERT_ID();
+ CALL portal_public_finish(new_id);
+END//
+DELIMITER ;
+
+GRANT EXECUTE ON PROCEDURE @portal@.portal_register_public TO `fernweh_views`@`localhost`;
+
+GRANT EXECUTE ON PROCEDURE @portal@.portal_register_public TO '@user@'@'localhost';
+
+DELIMITER //
+CREATE DEFINER=`fernweh_review`@`localhost` PROCEDURE `recovery_list`(IN owner INT UNSIGNED,IN who VARCHAR(32))
+    READS SQL DATA
+BEGIN
+ SELECT r.character_name,r.recorded,r.from_area,r.home_area,r.outcome
+ FROM recovery_history r JOIN @characters@.characters c ON c.guid=r.character_guid AND c.account=r.owner_id
+ JOIN @realmd@.account a ON a.id=c.account WHERE r.owner_id=owner AND c.deleteDate IS NULL
+ AND BINARY UPPER(a.username)=BINARY who AND UPPER(a.username) NOT LIKE '@prefix@%' ORDER BY r.event_id DESC LIMIT 20;
+END//
+DELIMITER ;
+
+GRANT EXECUTE ON PROCEDURE @portal@.recovery_list TO `fernweh_review`@`localhost`;
+
+GRANT EXECUTE ON PROCEDURE @portal@.recovery_list TO '@user@'@'localhost';
+
+DELIMITER //
+CREATE DEFINER=`fernweh_review`@`localhost` PROCEDURE `recovery_log`(IN owner INT UNSIGNED,IN who VARCHAR(32),IN hero VARCHAR(12),IN result_code VARCHAR(24),IN nonce_hash CHAR(64))
+    MODIFIES SQL DATA
+BEGIN
+ IF result_code IN ('online','home','dead','battle','instance','travelling','pending','hearth','cooldown','unavailable') THEN
+ INSERT INTO recovery_history(owner_id,character_guid,character_name,recorded,from_area,home_area,outcome,request_key,minute_slot)
+ SELECT c.account,c.guid,c.name,UNIX_TIMESTAMP(),c.zone,IF(result_code='home',NULL,h.zone),result_code,UNHEX(nonce_hash),UNIX_TIMESTAMP() DIV 60
+ FROM @characters@.characters c JOIN @realmd@.account a ON a.id=c.account
+ LEFT JOIN @characters@.character_homebind h ON h.guid=c.guid
+ WHERE c.account=owner AND BINARY UPPER(a.username)=BINARY who AND UPPER(a.username) NOT LIKE '@prefix@%'
+ AND c.name=hero AND BINARY c.name=BINARY hero AND c.deleteDate IS NULL AND c.name<>'';
+ SELECT ROW_COUNT() AS saved;
+ END IF;
+END//
+DELIMITER ;
+
+GRANT EXECUTE ON PROCEDURE @portal@.recovery_log TO `fernweh_review`@`localhost`;
+
+GRANT EXECUTE ON PROCEDURE @portal@.recovery_log TO '@user@'@'localhost';
+
+DELIMITER //
+CREATE DEFINER=`fernweh_review`@`localhost` PROCEDURE `recovery_state`(IN owner INT UNSIGNED,IN who VARCHAR(32),IN hero VARCHAR(12))
+    READS SQL DATA
+BEGIN
+ SELECT c.name,c.zone,c.map,c.online,a.expansion,h.map AS home_map,h.zone AS home_zone,
+ (ABS(h.position_x)<=17066.16 AND ABS(h.position_y)<=17066.16 AND h.position_z IS NOT NULL) AS coords,
+ (c.health=0 OR (c.playerFlags & 16)<>0 OR EXISTS(SELECT 1 FROM @characters@.corpse o WHERE o.player=c.guid AND o.corpse_type<>0)) AS dead,
+ (c.transguid<>0 OR LENGTH(TRIM(COALESCE(c.taxi_path,'')))>0) AS travelling,
+ EXISTS(SELECT 1 FROM @characters@.character_battleground_data b WHERE b.guid=c.guid) AS battle,
+ EXISTS(SELECT 1 FROM @characters@.character_spell_cooldown s WHERE s.guid=c.guid AND s.SpellId=8690 AND GREATEST(s.SpellExpireTime,s.CategoryExpireTime)>UNIX_TIMESTAMP()) AS hearth,
+ (c.logout_time=0 OR c.logout_time+120>UNIX_TIMESTAMP() OR c.at_login<>0) AS pending,
+ (SELECT MAX(r.recorded) FROM recovery_history r WHERE r.character_guid=c.guid AND r.outcome='completed') AS last_success
+ FROM @characters@.characters c JOIN @realmd@.account a ON a.id=c.account
+ LEFT JOIN @characters@.character_homebind h ON h.guid=c.guid
+ WHERE c.account=owner AND BINARY UPPER(a.username)=BINARY who AND UPPER(a.username) NOT LIKE '@prefix@%'
+ AND c.name=hero AND BINARY c.name=BINARY hero AND c.deleteDate IS NULL AND c.name<>'' LIMIT 1;
+END//
+DELIMITER ;
+
+GRANT EXECUTE ON PROCEDURE @portal@.recovery_state TO `fernweh_review`@`localhost`;
+
+GRANT EXECUTE ON PROCEDURE @portal@.recovery_state TO '@user@'@'localhost';
+
+DELIMITER //
+CREATE DEFINER=`fernweh_security`@`localhost` PROCEDURE `security_change`(
+ IN uid INT UNSIGNED,IN who VARCHAR(32),IN addr VARCHAR(45),IN expected VARCHAR(128),
+ IN new_s VARCHAR(128),IN new_v VARCHAR(128),IN agent VARCHAR(64))
+    MODIFIES SQL DATA
+BEGIN
+ DECLARE audit_id BIGINT UNSIGNED;
+ DECLARE changed INT DEFAULT 0;
+ IF expected REGEXP '^[0-9a-fA-F]{64}$' AND new_s REGEXP '^[89A-F][0-9A-F]{63}$'
+ AND new_v REGEXP '^[0-9A-F]{64}$' AND new_v<>REPEAT('0',64) THEN
+  INSERT INTO security_events(owner_id,recorded,kind,device) VALUES(uid,UNIX_TIMESTAMP(),'pending',agent);
+  SET audit_id=LAST_INSERT_ID();
+  UPDATE @realmd@.account a SET a.s=new_s,a.v=new_v
+   WHERE a.id=uid AND BINARY UPPER(a.username)=BINARY who AND UPPER(a.username) NOT LIKE '@prefix@%'
+   AND BINARY SHA2(CONCAT(a.s,':',a.v),256)=BINARY expected
+   AND (a.locked=0 OR (a.locked=1 AND a.lockedIp=addr))
+   AND COALESCE(OCTET_LENGTH(a.token),0)=0
+   AND NOT EXISTS (SELECT 1 FROM @realmd@.account_banned b WHERE b.account_id=a.id AND b.active=1 AND (b.expires_at=b.banned_at OR b.expires_at>UNIX_TIMESTAMP()))
+   AND NOT EXISTS (SELECT 1 FROM @realmd@.ip_banned i WHERE i.ip=addr AND (i.expires_at=i.banned_at OR i.expires_at>UNIX_TIMESTAMP()));
+  SET changed=ROW_COUNT();
+  UPDATE security_events SET kind=IF(changed=1,'password','denied') WHERE seq=audit_id;
+ END IF;
+ SELECT changed AS changed;
+END//
+DELIMITER ;
+
+GRANT EXECUTE ON PROCEDURE @portal@.security_change TO `fernweh_security`@`localhost`;
+
+GRANT EXECUTE ON PROCEDURE @portal@.security_change TO '@user@'@'localhost';
+
+DELIMITER //
+CREATE DEFINER=`fernweh_security`@`localhost` PROCEDURE `security_event`(IN uid INT UNSIGNED,IN action_name VARCHAR(24),IN agent VARCHAR(64))
+    MODIFIES SQL DATA
+BEGIN
+ DECLARE cutoff BIGINT UNSIGNED DEFAULT 0;
+ IF action_name IN ('login','failed','logout','others','all','denied','remote') THEN
+  INSERT INTO security_events(owner_id,recorded,kind,device) VALUES(uid,UNIX_TIMESTAMP(),action_name,agent);
+  SET cutoff=COALESCE((SELECT seq FROM security_events WHERE owner_id=uid ORDER BY seq DESC LIMIT 127,1),0);
+  IF cutoff>0 THEN DELETE FROM security_events WHERE owner_id=uid AND seq<cutoff; END IF;
+ END IF;
+END//
+DELIMITER ;
+
+GRANT EXECUTE ON PROCEDURE @portal@.security_event TO `fernweh_security`@`localhost`;
+
+GRANT EXECUTE ON PROCEDURE @portal@.security_event TO '@user@'@'localhost';
+
+DELIMITER //
+CREATE DEFINER=`fernweh_security`@`localhost` PROCEDURE `security_recent`(IN uid INT UNSIGNED,IN days_kept INT)
+    READS SQL DATA
+BEGIN
+ SELECT recorded,kind,device FROM security_events
+ WHERE owner_id=uid AND recorded>=UNIX_TIMESTAMP()-86400*LEAST(365,days_kept)
+ AND kind<>'pending' ORDER BY seq DESC LIMIT 128;
+END//
+DELIMITER ;
+
+GRANT EXECUTE ON PROCEDURE @portal@.security_recent TO `fernweh_security`@`localhost`;
+
+GRANT EXECUTE ON PROCEDURE @portal@.security_recent TO '@user@'@'localhost';
+
+DELIMITER //
+CREATE DEFINER=`fernweh_security`@`localhost` PROCEDURE `security_trim`(IN days_kept INT)
+    MODIFIES SQL DATA
+BEGIN
+ IF days_kept BETWEEN 1 AND 365 THEN
+  DELETE FROM security_events WHERE recorded<UNIX_TIMESTAMP()-86400*days_kept LIMIT 10000;
+ END IF;
+END//
+DELIMITER ;
+
+GRANT EXECUTE ON PROCEDURE @portal@.security_trim TO `fernweh_security`@`localhost`;
+
+GRANT EXECUTE ON PROCEDURE @portal@.security_trim TO '@user@'@'localhost';

@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Log In · Fernweh Realms</title><link rel="stylesheet" href="/style.css">
+<link rel="icon" href="/media/medal.webp"><link rel="canonical" href="@origin@/login/"></head><body>
+<main id="main" class="guardian" tabindex="-1">
+<div class="gateway">
+<h1><a href="/" aria-label="Fernweh Realms home">Fernweh Realms</a></h1>
+<form action="/login/" method="post">
+<input type="hidden" name="csrf" value="@CSRF@">
+@ERROR@
+<label for="gate-name">Account Name</label>
+<input id="gate-name" name="user" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="16" required>
+<label for="gate-password">Password</label>
+<div class="passwrap"><input id="gate-password" name="password" type="password" autocomplete="current-password" required>
+<button type="button" aria-label="Show password" aria-controls="gate-password" class="showpass" hidden><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 12Q12 -2 22 12Q12 26 2 12Z"/><circle cx="12" cy="12" r="3"/><path class="slash" d="M3 3L21 21"/></svg></button></div>
+<div class="gate-actions"><button type="submit">Log In</button><a href="/">Cancel</a></div>
+<a class="create-gate" href="/account/">Create Account</a>
+</form>
+<p class="gate-note">Use your Fernweh Realms game account.</p>
+<footer><a href="/">Return to Fernweh</a></footer>
+</div></main><script>@TOGGLE@</script></body></html>

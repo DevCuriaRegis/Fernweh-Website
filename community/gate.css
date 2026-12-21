@@ -1,0 +1,96 @@
+.top .utility{flex-wrap:wrap;gap:.25rem clamp(.65rem,1.6vw,1.55rem)}
+.top .utility form{margin:0;display:flex}
+.top .utility form button{all:unset;cursor:pointer;color:#f2cd84;font:inherit;min-height:1.9rem}
+.top .utility form button:hover{text-decoration:underline;color:#fff}
+.top .utility form button:focus-visible,.guardian :focus-visible{outline:3px solid #ffdd88;outline-offset:4px}
+.gate-account .ledger{border-block:2px ridge #b4904b;background:#dec18444;padding:.4rem .75rem}
+.gate-account .person7{padding:.35rem .15rem .75rem}
+.gate-account .person7 strong{font:700 1.45rem Cormorant,serif;color:var(--class7)}
+.gate-account .person7 a{margin-left:auto;color:#ffda88}
+.gate-account .player7 .person7{flex-wrap:wrap}
+body:has(.guardian):before,body:has(.guardian):after{display:none}
+.guardian{display:grid;justify-items:center;align-content:start;min-height:100svh;background:#031511 url(/media/crossing.webp) center top/cover no-repeat;color:#ffe390;text-shadow:0 2px 3px #000,0 0 5px #000;isolation:isolate}
+.gateway{width:clamp(22rem,min(35vw,52svh),35rem);max-width:90vw;text-align:center;container-type:inline-size;padding-bottom:1rem}
+.guardian h1{margin:0 -15% -8%;position:relative;z-index:2;filter:drop-shadow(0 4px 4px #000);line-height:1}
+.guardian h1 a{display:block;font-size:0;aspect-ratio:660/346;background:url(/media/crest.webp) 50% 0/232.7273% auto no-repeat;clip-path:polygon(0 59%,4% 55%,5% 46%,3% 36%,11% 37%,17% 31%,22% 29%,29% 21%,36% 24%,40% 14%,48% 8%,50% 1%,52% 8%,60% 14%,64% 24%,71% 21%,78% 29%,83% 31%,89% 37%,97% 36%,95% 46%,96% 55%,100% 59%,96% 64%,94% 75%,96% 85%,86% 81%,80% 88%,66% 87%,55% 92%,50% 100%,45% 92%,34% 87%,20% 88%,14% 81%,4% 85%,6% 75%,4% 64%)}
+.guardian h1:focus-within{filter:drop-shadow(0 0 6px #ffdf75)}
+.guardian form{position:relative;margin:0;padding:9% 9% 6%;border:5px ridge #d89935;background:radial-gradient(ellipse at 46% 34%,#09432699,transparent 80%),repeating-linear-gradient(135deg,#02321c22 0 1px,transparent 1px 5px),#001509;box-shadow:0 0 0 1px #190c02,0 0 0 3px #cc963f,0 7px 23px 5px #000,inset 0 0 0 5px #090c06,inset 0 0 0 7px #a68139,inset 0 0 2.4rem #000}
+.guardian form:before,.guardian form:after{content:"";position:absolute;pointer-events:none;left:-1.5%;right:-1.5%;height:12%;background:radial-gradient(circle at 50% 50%,#9bff6b 0%,#057522 13%,#002d10 26%,#fbc355 28%,#472503 34%,#ffca4d 38%,transparent 41%) left center/10% 100% no-repeat,radial-gradient(circle,#9bff6b,#057522 13%,#002d10 26%,#fbc355 28%,#472503 34%,#ffca4d 38%,transparent 41%) right center/10% 100% no-repeat}
+.guardian form:before{top:-3%}.guardian form:after{bottom:-3%}
+.guardian label,.guardian .create-gate,.guardian .gate-note,.guardian .gate-actions>*{font:700 clamp(1rem,4.9cqw,1.65rem)/1.15 Cormorant,Georgia,serif;letter-spacing:.12em;text-transform:uppercase;color:#ffdf87}
+.guardian label{text-align:left;display:block;margin:0 0 1.7% 1%}
+.guardian input:not([type=hidden]){display:block;width:100%;height:clamp(2.9rem,11.5cqw,4.1rem);margin:0;padding:.45rem .7rem;box-sizing:border-box;border:4px ridge #cc9136;border-radius:2px;box-shadow:inset 0 0 9px #834412be,0 0 0 2px #100a00,0 3px 7px #000;background:linear-gradient(100deg,#ffe1a1,#fff1d1,#ffdfa1);color:#231605;font:500 1.1rem DM,sans-serif}
+.guardian #gate-name{margin-bottom:5.7%}
+.guardian #gate-password{padding-right:3rem}
+.passwrap{position:relative}
+.guardian button.showpass{position:absolute;right:3px;inset-block:3px;width:2.7rem;padding:0;margin:0;background:none;border:0;box-shadow:none;text-shadow:none;color:#503010}
+.guardian button.showpass[hidden],.showpass[aria-label="Show password"] .slash{display:none}
+.guardian button.showpass:focus-visible{outline:2px solid #604418;outline-offset:-4px}
+.gate-actions{display:grid;grid-template-columns:1fr 1fr;gap:5%;margin:9% -4% 6%}
+.guardian .gate-actions>*{display:grid;place-items:center;position:relative;text-decoration:none;margin:0;padding:.55rem .1rem;min-height:clamp(3rem,13cqw,4.6rem);font-size:clamp(1rem,5.6cqw,1.9rem);background:radial-gradient(ellipse,#08552b,#002311 76%);border:4px ridge #e1a33d;box-shadow:inset 0 0 0 2px #211100,inset 0 0 0 3px #b88221,0 4px 8px #000;border-radius:5px;text-shadow:0 2px 3px #000}
+.guardian .gate-actions>*:after{content:"";position:absolute;bottom:-.42em;left:calc(50% - .32em);width:.6em;height:.6em;background:#13522b;transform:rotate(45deg);border:3px ridge #ffc459}
+.guardian .create-gate{text-underline-offset:.2em;letter-spacing:.1em}
+.guardian .gate-note{background:#0a0d07ed;box-shadow:inset 0 0 0 2px #35200a,0 4px 7px #000;border:3px ridge #e7a438;font-size:clamp(.83rem,3.6cqw,1.25rem);letter-spacing:.048em;line-height:1.3;margin:6% 3% 0;padding:2.5% 1%;border-radius:5px}
+.guardian footer{background:#00110caf;display:inline-block;padding:.4rem .8rem;margin:.8rem auto 0;border-radius:.3rem;color:#ffe9af;font-size:.9rem}
+.guardian a{color:inherit}
+.guardian a:hover{color:#fff5ce;filter:brightness(1.2)}
+.guardian p[role=alert]{margin:.25rem 0 .75rem;color:#ffcfaa;font-size:1rem}
+@media(max-aspect-ratio:6/5){
+.guardian{background-size:auto max(100svh,46rem);background-position:center top}
+.gateway{width:min(25rem,85vw);padding-top:3svh}
+}
+@media(max-width:620px){
+.guardian{background:linear-gradient(transparent 31vw,#00120a85 64vw,#031510 100%),url(/media/crossing.webp) center top/155% auto no-repeat,#031510}
+.gateway{padding-top:19vw;width:min(26rem,87vw)}
+.guardian h1{margin:0 -6% -7%}
+.guardian .gate-actions>*{letter-spacing:.06em}
+.top .utility{justify-content:center}
+}
+
+.gate-account .paths7,.gate-account .review7{display:flex;flex-wrap:wrap;gap:.65rem 1rem;align-items:center;justify-content:space-between;padding:.55rem .1rem;border-block:1px solid #b2884d80;margin:.55rem 0}
+.gate-account .paths7 a,.gate-account .review7 a{display:inline-flex;align-items:center;min-height:2.1rem;font-weight:bold;text-underline-offset:.22em}
+.gate-account .player7 .paths7{margin:.35rem 0 0;border:none;padding-bottom:0}
+.gate-account .player7 .paths7 a:last-child{margin-left:auto}
+.gate-account .player7:target{outline:3px ridge #9f6827;scroll-margin:1rem}
+.gate-account .return7 h2{display:flex;align-items:center;gap:.5rem;color:#ffe5a3;margin:.25rem 0 .7rem;font:700 1.7rem Cormorant,serif}
+.gate-account .return7 p{color:#ffe6b6;margin:.75rem 0 .25rem;line-height:1.55}
+.gate-account .aid7{padding:.7rem .85rem;background:#b6904426;border-inline-start:3px solid #8a6527}
+.gate-account .log7{margin:.45rem 0;padding:.65rem .85rem;border:2px ridge #ad884a;background:#10352d;color:#f7e3b0}
+.gate-account .log7 summary{color:#ffda86;cursor:pointer;line-height:1.6}
+.gate-account .log7[open] summary{border-bottom:1px solid #b3905b;margin-bottom:.5rem}
+.gate-account .review7 button{margin:0}
+@media(max-width:460px){.gate-account .paths7{gap:.25rem .7rem}.gate-account .paths7 a{font-size:.85rem}.gate-account .review7 button{width:100%}}
+
+.gate-account .folio{margin:0 0 1rem;border-bottom:2px solid #836030;align-items:stretch}
+.gate-account .folio a[aria-current]{font-weight:700;color:#113c32;border-bottom:3px solid #165f49}
+.gate-account .folio a:focus-visible,.security7 :focus-visible{outline:3px solid #a15b18;outline-offset:2px}
+.security7 .gilt{display:flex;align-items:center;gap:.25rem}
+.security7 .gilt img{border-radius:3px}
+.security7 .ledger .pair,.security7 .player7 .pair{gap:.55rem;flex-wrap:wrap}
+.security7 .ledger .pair b,.security7 .player7 .pair b{margin-left:auto}
+.security7 .changes7 label{display:block;color:#ffdd95;font-weight:700;margin-top:.6rem}
+.security7 .pass7{display:flex;align-items:stretch;gap:.4rem;margin-top:.22rem}
+.security7 .pass7 input{color-scheme:light;flex:1;min-width:0;width:0;font-size:1rem;margin:0;background:linear-gradient(100deg,#ffe5b9,#fff4d8);border:2px ridge #d4ad69}
+.security7 .pass7 button,.security7 .player7 button,.security7 details button{padding:.5rem .75rem;font-size:.91rem;min-height:2.45rem;margin:.55rem 0 .2rem}
+.security7 .pass7 button{margin:0;min-width:4.5rem}
+.security7 .pass7 button[hidden]{display:none}
+.security7 .player7 :focus-visible{outline-color:#ffda74}
+.security7 details{padding:.6rem .7rem;border-bottom:1px solid #95692f99}
+.security7 summary{cursor:pointer;font-weight:bold}
+.security7 details label{display:block;padding-top:.55rem}
+.security7 .event7{border-left:3px solid #9c743d;background:#b4863520;margin:.3rem 0;padding:.3rem .65rem}
+.security7 .event7 small{color:#51321b;font-size:.8rem}
+.security7 [role=alert]{border-left:4px solid #942907;background:#8a301219;padding:.6rem;color:#651e0b;font-weight:bold}
+@container(max-width:32rem){.gate-account .folio a{flex:1 1 45%}.security7 .player7{padding:.6rem}.security7 .event7 .pair{flex-wrap:wrap}}
+
+.gate-account .post7{padding:1rem;border:4px double #c6a256;background:radial-gradient(ellipse at top,#205443,#082a25);color:#ffe1a1;overflow-wrap:anywhere;box-shadow:inset 0 0 16px #061813}
+.gate-account .post7 h2{border-bottom:1px solid #bc9759;padding-bottom:.45rem}
+.gate-account .post7 input{padding:.55rem}
+.gate-account .changes7 button:disabled{opacity:.62;cursor:not-allowed}
+.gate-account .folio{flex-wrap:wrap}
+.gate-account .postpreview table{border-collapse:separate}
+.gate-account .postpreview .l0{background:#071f1c;padding:18px 6px}.gate-account .postpreview .l1{max-width:560px;border:4px double #bf9953;background:#f7e6bd;color:#412814;font:17px/1.55 Georgia,serif}.gate-account .postpreview .l2{background:#103b32;color:#f4d08a;padding:23px 8px;border-bottom:3px ridge #c09951}.gate-account .postpreview .l3{font:12px Georgia,serif;letter-spacing:3px;color:#e6bd73}.gate-account .postpreview .l4{font:small-caps bold 34px Georgia,serif;color:#ffe2a0}.gate-account .postpreview .l5{padding:24px 8%;color:#422916;font:17px/1.55 Georgia,serif}.gate-account .postpreview .l6{text-align:center;padding:26px 0}.gate-account .postpreview .l7{display:inline-block;background:#11473a;border:3px double #d7b05f;color:#ffdf97;text-decoration:none;font:bold 17px Georgia,serif;padding:13px 17px}.gate-account .postpreview .l8{color:#165443}.gate-account .postpreview .l9{background:#103b32;color:#ebcb88;font:small-caps 15px Georgia,serif;padding:16px}
+
+/* Use the local identity art, without requiring a game illustration. */
+.guardian h1{margin:0 auto 1rem}
+.guardian h1 a{clip-path:none;background-size:contain;background-position:center;aspect-ratio:3/1}

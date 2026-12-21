@@ -1,0 +1,23 @@
+realm.example.org {
+    root * /opt/realmweb/dist/site
+    header {
+        X-Content-Type-Options nosniff
+        X-Frame-Options DENY
+        Referrer-Policy no-referrer
+        Strict-Transport-Security "max-age=86400"
+    }
+    encode gzip
+    @static path /style.css /icons.svg /paper.svg /media/*.webp /media/*.woff2 /licenses.txt /*-OFL.txt
+    handle @static {
+        file_server
+    }
+    handle {
+        request_body {
+            max_size 1024
+        }
+        reverse_proxy unix//run/realmweb.sock {
+            header_up X-Real-IP {remote_host}
+            header_up X-Forwarded-Proto https
+        }
+    }
+}

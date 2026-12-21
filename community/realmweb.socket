@@ -1,0 +1,10 @@
+[Unit]
+Description=Local Fernweh web upstream
+
+[Socket]
+ListenStream=/run/realmweb.sock
+SocketUser=caddy
+SocketMode=0600
+
+[Install]
+WantedBy=sockets.target

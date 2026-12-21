@@ -26,3 +26,7 @@ The [licensing guide](LICENSING.md) identifies the software and content licenses
 ## References and tools
 
 Blizzard Entertainment is unaffiliated with Fernweh. Game names and trademarks belong to their respective owners. CMaNGOS and [WoWee](https://github.com/Kelsidavis/WoWee) are research references. Their programs and game data are absent from this distribution. CPython is a build prerequisite. Caddy is an optional host. Neither executable is bundled.
+
+## Connected community portal
+
+The connected edition uses the same original software and editorial terms described in LICENSING.md. Its web fonts, paper and illustrations come from the existing public builder. Guardian Gate uses the site landscape and identity artwork. The service depends on separately installed Gunicorn, PyMySQL, MariaDB, systemd and Caddy. CMaNGOS-TBC supplies the compatible table layout. The portal migration contains website objects and grants only. No game executable, world data, sprite sheet, DBC export or account record is included. Operators are responsible for obtaining permission for any additional material.

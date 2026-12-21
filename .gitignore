@@ -32,3 +32,9 @@ minimum.txt
 directory.snapshot
 /state/
 /inbox/
+/community/site.toml
+/community/icons/
+/community/*.json
+/community/smtp
+/community/password
+*.tar.gz

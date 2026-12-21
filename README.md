@@ -1,85 +1,37 @@
-![Fernweh Realms under an aurora, with a lantern-lit bridge and mountain observatory](docs/images/fernweh-banner.jpg)
+![Lanterns at the bridge to Fernweh](docs/images/fernweh-banner.jpg)
 
-# Fernweh Realms · Website
+# Fernweh Realms · Community Release
 
-## v0.2.0 · Fernweh Realms — The Living Armory
+**v0.3.0** brings the server-rendered website to independently operated CMaNGOS-TBC realms. The connected portal reads saved characters through MariaDB views. Your server handles registration, sessions and optional email locally.
 
-Review the [release notes and isolated trial](docs/release-v0.2.0.md) and [restricted staging plan](docs/restricted-staging.md). This is a source candidate. Installing it does not enable realm discovery.
+**[Install on Ubuntu](docs/install.md)** · [Configuration](community/example.toml) · [Changes](CHANGELOG.md) · [Credits](THIRD_PARTY.md) · [Licenses](LICENSING.md)
 
-The [public directory](docs/public-directory.md) discovers eligible saved characters automatically, including identified PlayerBots. Its separate exporter, transfer validator and WSGI application use version 2 snapshots. No per-character approval file is used. The [database proposal](deployment/directory-review.sql.in) is for DBA review only. Keep the directory offline until the player notice, exclusions, permissions and deployment checks are complete.
+## What players can do
 
-## Phase II · Private validation and offline demonstration
+- Read the Chronicle, guides, patch notes and articles in the ornamental website.
+- Check uptime, player counts and prefix-based PlayerBot counts.
+- Search the Living Armory by name, guild or arena team. Character listings require a name fragment. Advanced filters, sorting and result links survive a refresh.
+- Inspect saved character profiles, gear, guild rosters and arena records. Optional local catalogs add detail.
+- Register through Guardian Gate when enabled, sign in, inspect characters, review recovery eligibility, manage sessions, change passwords and review security events.
+- Save a pending email address and confirm a replacement through a signed-in, explicit action when the operator enables SMTP.
 
-This development branch adds character search, saved equipment and talent inspection to the opening website. The optional realm reader runs beside CMaNGOS TBC. The web application reads a signed, time-limited projection and has no database login.
+Registration and outbound mail start disabled. Recovery records a check only. It cannot move characters or reset a forgotten password. The distribution excludes game client data, proprietary sprites, unlicensed artwork and custom dual-spec tables. See the [asset guide](docs/install.md#local-art-and-data).
 
-For a local demonstration, run `python3 -IB armory/app.py --demo` from this checkout and visit [the Armory](http://127.0.0.1:18765/armory/). Search for **Vaelor** to inspect two synthetic builds or **Valea** for an empty profile. The miniature training trees are invented. Only the original private validation mode uses a per-character consent roster.
+## Try the build
 
-See the [architecture and operator guide](docs/living-armory.md) and [verification steps](docs/armory-acceptance.md). The connected service is for isolated staging pending realm and owner verification. The original offline build below still reproduces the opening edition.
-
-[Visit Fernweh](https://fernweh.curiaregis.dev/) · [Self-hosting](docs/self-hosting.md) · [Contributing](CONTRIBUTING.md) · [Licensing](LICENSING.md) · [Preservation charter](PROJECT-CHARTER.md)
-
-Fernweh began with a wish to share a favorite era of online gaming with the next generation. The Chronicle records the decisions behind a small family realm. The field guide and Armory let readers explore that world without an account.
-
-This repository builds **The Age of Nostalgia**, the public, read-only edition of the site. Its 61 pages run on a static host. The build uses Python’s standard library, and all fonts, illustrations and styles ship locally. No connection to a realm, database or Curia Regis service is required.
-
-![The rebuilt Fernweh homepage with the Chronicle and field guide navigation](docs/images/chronicle.jpg)
-
-## Explore the site
-
-- Follow the Chronicle by topic, browse patch notes or read the 16 field guide entries.
-- Explore seven proposed gameplay extensions and the Ascension graphics study. These pages describe design work.
-- Open the Armory, choose **Vaelor** or **Aveline**, then select an equipment slot. Both characters are fictional. The browser displays item details using native HTML popovers.
-- Visit the gallery to see the illustrations behind the portal.
-
-![Vaelor’s sample character sheet with the Crown of Dusk selected](docs/images/armory.jpg)
-
-Both screenshots come from a local build. The opening banner is separate GitHub artwork.
-
-## Build a copy
-
-Use CPython 3.12 from the repository root. No package installation is required. On Windows, substitute `py -3.12` for `python3` if needed.
+From the repository root with Python 3.12 and PyMySQL installed, run these commands without a game server.
 
 ```sh
-python3 -IB -m unittest discover -s tests -v
-python3 -IB tools/public_build.py --origin https://realm.example
+FERNWEH_CONFIG="$PWD/community/example.toml" python3 community/prepare.py site
+python3 community/smoke.py
 ```
 
-Replace the example origin with your own HTTPS hostname before release. The builder prints the paths and SHA-256 digests for a static archive, file manifest and example Caddy configuration. [Preview, install and roll back a release](docs/self-hosting.md). Serve only the extracted contents of `public.tar`.
+The generated HTML supplies templates. Serve the connected edition through the WSGI service. Publishing the template directory alone would expose sample pages and omit all account functionality.
 
-The default build preserves the original presentation. **Running an independent site?** Follow the [branding guide](BRANDING.md) to set your own name, logo and icon with `--brand`. The original files stay intact.
+## Project editions
 
-## Where to make changes
+The [opening static edition and snapshot demonstration](docs/opening-editions.md) remain available. Their deployment instructions and signed snapshot formats apply only to those editions. New connected installations use [community/](community/) and a dedicated portal schema.
 
-| Path | Purpose |
-| --- | --- |
-| [src/content.py](src/content.py) | Stories, artwork captions, guides and extension notes |
-| [src/realm.py](src/realm.py) | Fictional characters, equipment and status rules |
-| [src/views.py](src/views.py) | Page layout, navigation and character sheets |
-| [src/publication.py](src/publication.py) | Routes, link checks, canonical URLs and sitemap |
-| [public](public/) | Local WebP artwork, SVG, CSS, fonts and notices |
-| [assets/web.sha256](assets/web.sha256) | Verification record for the illustrations, fonts and notices |
-| [tools/public_build.py](tools/public_build.py) | Reproducible static archive builder |
-| [tests](tests/) | Publication boundaries, navigation, hosting and release checks |
+Curia Regis and contributors maintain Fernweh. Thanks to the CMaNGOS community, the typeface authors and the maintainers of Python, MariaDB, PyMySQL, Gunicorn and Caddy. This independent project has no affiliation with Blizzard Entertainment.
 
-## What comes next
-
-Our goal is to let a player share a saved character profile in a community discussion. Live equipment updates, forum identities and sign-up are outside this edition. The family realm is closed. This project has no monetization or donation program.
-
-## Preservation and rights
-
-Our [preservation charter](PROJECT-CHARTER.md) commits Curia Regis to independent hosting, reproducible releases and noncommercial stewardship. Forks may use the open materials commercially under their respective licenses.
-
-| What you want to reuse | Terms |
-| --- | --- |
-| Software, build tools and tests | [Mozilla Public License 2.0](LICENSE) |
-| Documentation, original editorial content and eligible illustrations | [CC BY-SA 4.0](LICENSES/CC-BY-SA-4.0.txt) · [artwork register](assets/ARTWORK-LICENSE.md) |
-| Local fonts | [SIL OFL 1.1 and credits](THIRD_PARTY.md) |
-| Names, official graphics and screenshots | [Trademark policy and limited permissions](TRADEMARKS.md) |
-
-See [the licensing guide](LICENSING.md) for attribution and redistribution, [asset provenance](assets/PROVENANCE.md) for illustration sources, and [release notes](CHANGELOG.md) for the original archive checksum. Read the [security guidance](SECURITY.md) before reporting a problem.
-
-Fernweh is an independent [Curia Regis](https://curiaregis.dev/) project, unaffiliated with Blizzard Entertainment.
-
-<img src="docs/images/fernweh-crest.png" width="64" alt="Fernweh compass crest">
-
-*Curia Regis · Knowledge. Creation. Preservation.*
+Software follows MPL-2.0. See [licensing](LICENSING.md) for editorial, artwork and font terms. Read the [identity policy](TRADEMARKS.md) before running a public fork. [Contributions](CONTRIBUTING.md) and [security reports](SECURITY.md) are welcome.
