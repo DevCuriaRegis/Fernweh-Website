@@ -6,6 +6,10 @@
 
 **[Install on Ubuntu](docs/install.md)** · [Configuration](community/example.toml) · [Changes](CHANGELOG.md) · [Credits](THIRD_PARTY.md) · [Licenses](LICENSING.md)
 
+## Upcoming candidate
+
+[Website v0.4.0-rc.1 preview](docs/v0.4.0-rc.1-preview.md) describes the intended candidate and installation workflow. Downloadable artifacts and independent acceptance are pending; v0.3.0 remains stable.
+
 ## What players can do
 
 - Read the Chronicle, guides, patch notes and articles in the ornamental website.
