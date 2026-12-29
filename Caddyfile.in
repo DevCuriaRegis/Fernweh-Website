@@ -1,0 +1,80 @@
+{
+ admin off
+ auto_https off
+ servers {
+  protocols h1 h2
+ }
+}
+(fernweh_headers) {
+	header {
+		-Server
+		Content-Security-Policy "default-src 'none'; img-src 'self'; font-src 'self'; style-src 'self' 'sha256-WTfb8rGX4z7yFO7Qo9ZkUFuqZ/aX3fKNoDyjHlkcCu0='; script-src 'sha256-5/4BPRiG479G+rHdMsbSCmOkk/h4hP7hA+JKcO5tZg8=' 'sha256-el4ViaMJO71SJzetQOd+ucn389NUXtc+6WbYeGu7QAs=' 'sha256-UKEuU6k7F7FwY5w+8kZR87go3nQEcVb8u28kjIOcjUU=' 'sha256-lx+hsKvWO76q4g81pjFg2PKWBznitwU0ktxJ5FwyUec=' 'sha256-td00W26cMMhougefC1mbLc2PFTCSrMQJo2HePSuEsoY=' 'sha256-rkQlHONoZEYwY1ZH6HjaFxCcvlWE3cXgKP6fk6SBGfM=' 'sha256-F9UtRinhsaQq+vjvd/5CotGr2/RPCqhffyTysrnKTG4=' 'sha256-CuOET6CrQHecRn8FCsDNP/WfuoXRidh5bt10odiSBS8=' 'sha256-4e5yPOblbSVfyXt7yqfMmXov0BMDnJAQAZR92BjwK5U=' 'sha256-JhkDghhe/H1Mr08Bv3j01eEpqrfSVfxnR1VtHOf8d2U=' 'sha256-9SPJGmCruuU06KbuMOdKZ+SZxaHSKogbFGjlb+QIbCA=' 'sha256-qpWP4p5rIOQwsUxQ8nV2b96FQjpF/gryxLoJ2CiNq9U=' 'sha256-4BzALJZf/3r70b4ARGRWL/nbdKT9aCIYXjAV7Y/UizU=' 'sha256-YqPq0FKK1O53Jpf5B8B9IQ6NEdnLGP/HNZH+r9fzD1Y='; connect-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+		X-Content-Type-Options nosniff
+		X-Frame-Options DENY
+		Referrer-Policy no-referrer
+		Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
+		Strict-Transport-Security "max-age=86400"
+		Cross-Origin-Resource-Policy same-origin
+	}
+}
+
+https://fernweh.test:19443 {
+    bind 127.0.0.1
+	tls @RUNTIME@/server.crt @RUNTIME@/server.key
+	root * @ROOT@/public
+	import fernweh_headers
+	route {
+		@unsupported {
+			not method GET HEAD
+			not {
+				method POST
+				path /forums/* /account/realm/ /realm/guilds/ /realm/chronicle/ /account/professions/ /guide/professions/journal/ /account/database/ /account/ /login/ /login/password/ /login/username/ /login/reset/ /account/email/preview/ /logout/ /account/characters/recovery/ /account/security/ /account/email/ /account/email/verify/ /account/scriptorium/
+			}
+		}
+		handle @unsupported {
+			respond 405
+		}
+		encode zstd gzip
+        handle /account/scriptorium/ {
+            request_body {
+                max_size 320000
+            }
+            reverse_proxy unix/@RUNTIME@/portal.sock {
+                header_up X-Real-IP {remote_host}
+                header_up X-Forwarded-Proto https
+            }
+        }
+        handle /forums/* {
+            request_body {
+                max_size 160000
+            }
+            reverse_proxy unix/@RUNTIME@/portal.sock {
+                header_up X-Real-IP {remote_host}
+                header_up X-Forwarded-Proto https
+            }
+        }
+        @pages path / /news /news/* /patches /patches/* /realmstatus /realm-status /armory /account */ */index.html /armory/* /account/* /login/*
+		handle @pages {
+			request_body {
+				max_size 1024
+			}
+			reverse_proxy unix/@RUNTIME@/portal.sock {
+				header_up X-Real-IP {remote_host}
+				header_up X-Forwarded-Proto https
+			}
+		}
+		handle {
+			header Cache-Control "public, max-age=0, must-revalidate"
+			file_server
+		}
+	}
+	handle_errors {
+		import fernweh_headers
+		header Cache-Control "no-store"
+		@serverError expression {err.status_code} >= 500
+		rewrite @serverError /500.html
+		@other expression {err.status_code} <500
+		rewrite @other /404.html
+		file_server
+	}
+}

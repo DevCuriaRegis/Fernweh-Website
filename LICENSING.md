@@ -7,7 +7,7 @@ Curia Regis and the contributors grant the permissions below for the material th
 | Software in `src/`, `armory/`, `tools/`, `tests/`, `deployment/`, CSS, templates, build configuration and other original software | [Mozilla Public License 2.0](LICENSE) |
 | Original Markdown documentation, including README prose, tutorials, guidelines and charter | [CC BY-SA 4.0](LICENSES/CC-BY-SA-4.0.txt) |
 | Original stories, guides, dossiers, captions, fictional profiles and editorial page text, including prose embedded in Python and rendered HTML | [CC BY-SA 4.0](LICENSES/CC-BY-SA-4.0.txt) |
-| Six decorative WebPs, the paper texture and generic SVG pictograms | [Artwork terms](assets/ARTWORK-LICENSE.md) · CC BY-SA 4.0 |
+| Six decorative WebPs, the Master Artisans images in `community/artisans/`, the Keepers of Time images in `community/keepers/`, the paper texture and generic SVG pictograms | [Artwork terms](assets/ARTWORK-LICENSE.md) · CC BY-SA 4.0 |
 | Two website identity images and three official GitHub graphics | [Limited branding permission](TRADEMARKS.md) |
 | Two website screenshots | [Composite image terms](assets/ARTWORK-LICENSE.md) |
 | Font files and accompanying copyright notices | [SIL OFL 1.1](LICENSES/OFL-1.1.txt) · [font credits](THIRD_PARTY.md) |

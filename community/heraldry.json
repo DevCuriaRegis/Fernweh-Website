@@ -1,0 +1,109 @@
+{
+  "version": 1,
+  "assets": {
+    "crest": [
+      "Realm crest",
+      "/media/frame.webp",
+      "original-redistributable",
+      "Curia Regis and contributors \u00b7 CC BY-SA 4.0"
+    ],
+    "medal": [
+      "Royal medal",
+      "/media/seer.webp",
+      "original-redistributable",
+      "Curia Regis and contributors \u00b7 CC BY-SA 4.0"
+    ],
+    "crossing": [
+      "The Crossing",
+      "/media/crossing.webp",
+      "original-redistributable",
+      "Curia Regis and contributors \u00b7 CC BY-SA 4.0"
+    ],
+    "grove": [
+      "The Amberwood",
+      "/media/grove.webp",
+      "original-redistributable",
+      "Curia Regis and contributors \u00b7 CC BY-SA 4.0"
+    ],
+    "spire": [
+      "The Spire",
+      "/media/spire.webp",
+      "original-redistributable",
+      "Curia Regis and contributors \u00b7 CC BY-SA 4.0"
+    ],
+    "warden": [
+      "The Warden",
+      "/media/warden.webp",
+      "original-redistributable",
+      "Curia Regis and contributors \u00b7 CC BY-SA 4.0"
+    ],
+    "guardians": [
+      "Guardian Gate",
+      "/media/warden.webp",
+      "original-redistributable",
+      "Curia Regis and contributors \u00b7 CC BY-SA 4.0"
+    ],
+    "ornament": [
+      "Gate ornament",
+      "/media/frame.webp",
+      "original-redistributable",
+      "Curia Regis and contributors \u00b7 CC BY-SA 4.0"
+    ]
+  },
+  "slots": {
+    "organization": [
+      "Organization insignia",
+      "crown",
+      "medal",
+      "crest"
+    ],
+    "emblem": [
+      "Website emblem",
+      "crest",
+      "medal"
+    ],
+    "hero": [
+      "Homepage illustration",
+      "crossing",
+      "grove",
+      "spire",
+      "warden"
+    ],
+    "sky": [
+      "Promotional banner",
+      "spire",
+      "warden",
+      "grove",
+      "crossing"
+    ],
+    "environment": [
+      "Environmental backdrop",
+      "grove",
+      "spire",
+      "crossing"
+    ],
+    "account": [
+      "Personal Chambers",
+      "grove",
+      "crossing",
+      "spire",
+      "warden"
+    ],
+    "gate": [
+      "Gate and letter artwork",
+      "guardians",
+      "crossing",
+      "grove",
+      "spire"
+    ],
+    "ornament": [
+      "Gate cartouche",
+      "ornament"
+    ],
+    "favicon": [
+      "Browser icon",
+      "medal",
+      "crest"
+    ]
+  }
+}

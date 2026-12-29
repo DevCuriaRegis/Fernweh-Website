@@ -10,11 +10,16 @@ ORDER={'characters':{'name':'c.name','level':'c.level','class':'class_name','gui
        'arena':{'name':'team','rating':'rating','bracket':'type'}}
 ALLIANCE=(1,3,4,7,11)
 SIZE=20
+import realm_modules as modules
+import realm_config
+def kinds():
+    return {k:v for k,v in KINDS.items() if modules.enabled({'guilds':'guilds','arena':'pvp'}.get(k))}
 
 def fields(raw,classes,races):
     a=dict(parse_qsl(raw,max_num_fields=24))
     kind=a.get('kind','characters')
-    if kind not in KINDS:raise ValueError
+    if kind not in kinds():raise ValueError
+    if not modules.enabled('guilds') and ('guild' in a or a.get('sort')=='guild'):raise ValueError
     result={'kind':kind}
     def choice(key,allowed):
         if a.get(key):
@@ -52,13 +57,13 @@ def form(a,classes,races):
     def field(key,title,limits=''):
         attrs='type="number" '+limits if limits else 'type="search" maxlength="48" autocomplete="off"'
         return f'<label>{title}<input name="{key}" {attrs} value="{e(a.get(key,""))}"></label>'
-    out='<form class="find7" action="/armory/" method="get"><div class="line7">'+select('kind','Search for',KINDS)+field('q','Name or part of a name')+'<button>Search</button></div>'
+    out='<form class="find7" action="/armory/" method="get"><div class="line7">'+select('kind','Search for',kinds())+field('q','Name or part of a name')+'<button>Search</button></div>'
     opened=any(k in a for k in ('faction','race','class','min','max','guild','bracket','rating','top',)) or a.get('sort','name')!='name' or a.get('dir','asc')!='asc'
     out+='<details'+(' open' if opened else '')+'><summary>Advanced Search</summary><div class="options7">'
     out+='<div data-for="characters guilds">'+select('faction','Faction',{'Alliance':'Alliance','Horde':'Horde'},'Both factions')+'</div>'
-    out+='<div data-for="characters">'+select('race','Race',races,'All races')+select('class','Class',classes,'All classes')+field('min','Minimum level','min="1" max="70"')+field('max','Maximum level','min="1" max="70"')+field('guild','Guild name')+'</div>'
-    out+='<div data-for="arena">'+select('bracket','Bracket',{str(i):f'{i}v{i}' for i in (2,3,5)},'All brackets')+field('rating','Minimum rating','min="0" max="65535"')+field('top','Maximum rating','min="0" max="65535"')+'</div>'
-    out+=select('sort','Sort by',{k:k.title() for k in ORDER[kind]})+select('dir','Direction',{'asc':'Ascending','desc':'Descending'})+'</div></details>'
+    out+='<div data-for="characters">'+select('race','Race',races,'All races')+select('class','Class',classes,'All classes')+field('min','Minimum level','min="1" max="70"')+field('max','Maximum level','min="1" max="70"')+(field('guild','Guild name') if modules.enabled('guilds') else '')+'</div>'
+    if modules.enabled("pvp"):out+='<div data-for="arena">'+select('bracket','Bracket',{str(i):f'{i}v{i}' for i in (2,3,5)},'All brackets')+field('rating','Minimum rating','min="0" max="65535"')+field('top','Maximum rating','min="0" max="65535"')+'</div>'
+    out+=select('sort','Sort by',{k:k.title() for k in ORDER[kind] if k!='guild' or modules.enabled('guilds')})+select('dir','Direction',{'asc':'Ascending','desc':'Descending'})+'</div></details>'
     return out+'<a class="reset7" href="/armory/">Reset filters</a></form>'
 
 def lookup(query,a,classes):
@@ -67,6 +72,8 @@ def lookup(query,a,classes):
         # Class labels are constants, independent of request values.
         labels='CASE c.class '+''.join(f"WHEN {k} THEN '{v}' " for k,v in classes.items())+'END'
         select=f'SELECT c.guid,c.name,c.class,c.level,c.race,i.gender,g.guildid,g.guild,{labels} AS class_name FROM portal_characters c JOIN sheet_identity i ON c.guid=i.guid LEFT JOIN sheet_guild g ON c.guid=g.guid'
+        if not modules.enabled('guilds'):
+            select=select.replace('g.guildid,g.guild','NULL AS guildid,NULL AS guild').split(' LEFT JOIN sheet_guild')[0]
         name='c.name'
         group=''
         filters={'race':'c.race=','class':'c.class=','min':'c.level>=','max':'c.level<='}
@@ -95,7 +102,7 @@ def lookup(query,a,classes):
         params.append(a['guild'])
     priority=''
     if 'q' in a:
-        cond.append(f'LOCATE(%s,{name})>0')
+        cond.append(f'LOCATE(LOWER(%s),LOWER({name}))>0')
         params.append(a['q'])
         priority=f'({name}=%s) DESC,'
     sort=ORDER[kind][a.get('sort','name')]
@@ -137,7 +144,7 @@ def page(query,raw,classes,races):
             left=directory.person(m,classes,races)
             right=banner(m['race'])+' '+guild+'<div>'+e(extra[m['guid']])+'</div>'
         elif kind=='guilds':
-            left=directory.crest('⚜')+'<div>'+guild_link(m)+'<br>Fernweh · '+str(m['members'])+' public member'+('s' if m['members']!=1 else '')+'</div>'
+            left=directory.crest('⚜')+'<div>'+guild_link(m)+'<br>'+e(realm_config.get('realm'))+' · '+str(m['members'])+' public member'+('s' if m['members']!=1 else '')+'</div>'
             right=banner(m['race'])+(' Master · '+directory.link({'name':m['leader']}) if m['leader'] else '')
             if 0<m['createdate']<253402300800:right+='<div>Founded '+datetime.fromtimestamp(m['createdate'],timezone.utc).strftime('%d %b %Y')+'</div>'
         else:

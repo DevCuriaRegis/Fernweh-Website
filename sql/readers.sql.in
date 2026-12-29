@@ -1,0 +1,15 @@
+-- Optional offline jobs. Review and run only the jobs you need.
+-- Substitute the three schema markers. Both logins require corresponding local OS identities.
+CREATE USER 'fernindex'@'localhost' IDENTIFIED VIA unix_socket;
+GRANT SELECT ON @WORLD@.* TO 'fernindex'@'localhost';
+
+CREATE USER 'fernobserve'@'localhost' IDENTIFIED VIA unix_socket;
+GRANT SELECT ON fernportal.portal_status TO 'fernobserve'@'localhost';
+GRANT SELECT (id,username,gmlevel) ON @AUTH@.account TO 'fernobserve'@'localhost';
+GRANT SELECT (account,guid,race,class,level,online,logout_time,deleteDate,name) ON @CHARACTERS@.characters TO 'fernobserve'@'localhost';
+GRANT SELECT (guildid,guid) ON @CHARACTERS@.guild_member TO 'fernobserve'@'localhost';
+GRANT SELECT (guildid,name,leaderguid) ON @CHARACTERS@.guild TO 'fernobserve'@'localhost';
+GRANT SELECT (guid,skill,value) ON @CHARACTERS@.character_skills TO 'fernobserve'@'localhost';
+GRANT SELECT (guid,spell,disabled) ON @CHARACTERS@.character_spell TO 'fernobserve'@'localhost';
+GRANT SELECT (event) ON @CHARACTERS@.game_event_status TO 'fernobserve'@'localhost';
+GRANT SELECT (event,quest) ON @WORLD@.game_event_quest TO 'fernobserve'@'localhost';

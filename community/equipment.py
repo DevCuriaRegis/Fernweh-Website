@@ -1,4 +1,3 @@
-import settings
 """Presentation of equipped items only. All client strings are plain text."""
 from html import escape
 import json
@@ -6,7 +5,8 @@ from pathlib import Path
 import re
 
 ROOT = Path(__file__).parent
-DATA =settings.metadata('catalog',{'icons':{},'enchants':{},'sets':{},'spells':{}})
+import settings
+DATA=settings.metadata('catalog',{'icons':{},'enchants':{},'sets':{},'spells':{}})
 QUALITY = 'Poor Common Uncommon Rare Epic Legendary Artifact'.split()
 STATS = {0:'Mana',1:'Health',3:'Agility',4:'Strength',5:'Intellect',6:'Spirit',7:'Stamina'}
 RATINGS = ['Defense','Dodge','Parry','Block']
@@ -51,6 +51,10 @@ def template(row, label, classes):
     yield ' · '.join(filter(None,(label,grip,kind)))
     if row.get('ItemLevel') is not None:
         yield f"Item level {row['ItemLevel']}"
+    if row.get('bonding'):
+        yield {1:'Binds when picked up',2:'Binds when equipped',3:'Binds when used',4:'Quest item',5:'Quest item'}.get(row['bonding'],'Binding rule unavailable')
+    if row.get('RequiredSkill'):
+        yield 'Requires '+(row.get('trade') or 'skill #'+str(row['RequiredSkill']))+' '+str(row.get('RequiredSkillRank') or '')
     for key in ('armor','block'):
         if row.get(key):
             yield f'{row[key]} {key.title()}'
@@ -86,7 +90,7 @@ def template(row, label, classes):
             yield f"Socket {i} · {COLORS.get(key,'Color unavailable')}"
     if row.get('socketBonus'):
         key = row['socketBonus']
-        yield 'Socket bonus · '+(enchant(key)[0] or f'#{key}')
+        yield ('Socket bonus · '+('active · ' if row['applied'] else 'inactive · ') if 'applied' in row else 'Socket bonus · ')+(enchant(key)[0] or f'#{key}')
 
 
 def effects(row):
@@ -99,8 +103,10 @@ def effects(row):
     if key:
         name,bonuses = DATA['sets'].get(str(key),['',[]])
         yield 'Set · '+(name or f'#{key}')
+        pieces=row.get('pieces',0)
+        yield f'{pieces} equipped'
         for n,spell in bonuses:
-            yield f'({n}) Set · '+effect(spell)
+            yield ('Active' if pieces>=n else 'Inactive')+f' ({n}) · '+effect(spell)
 
 
 def instance(row,gems):
@@ -118,7 +124,7 @@ def instance(row,gems):
             if '$' in desc:
                 desc = ''
             title = ' · '.join(filter(None,(gems.get(gem),desc))) or f'Enchantment #{key}'
-            yield labels[i]+' · '+title
+            yield labels[i]+' · '+title+(' · '+row['match'+str(i-1)] if 'match'+str(i-1) in row else '')
         elif 2<=i<=4 and row.get(f'socketColor_{i-1}'):
             yield labels[i]+' · Empty'
 
@@ -131,14 +137,19 @@ def equipment(items,sheet,slots,classes,gems):
         quality = 'unknown'
         icon = ''
         if row:
-            name = row.get('name') or 'Unknown item'
+            name = row.get('full_name') or row.get('name') or 'Unknown item'
             q = row.get('Quality')
             if q in range(7):
                 quality = str(q)
             icon = 'inv_chest_fur' if row.get('displayid') == 1080 else DATA['icons'].get(str(row.get('displayid')))
             sections = [('Base item',template(row,label,classes)),('Effects and sets',effects(row)),
                         ('Equipped item',instance(row,gems))]
+            if row.get('entry'):
+                ident=int(row['entry'])
+                sections_link=f'<a href="/database/item/{ident}/">Encyclopedia</a>'
+            else:sections_link=''
             detail = QUALITY[q] if quality!='unknown' else 'Quality unavailable'
+            detail+=' '+sections_link
             for title,lines in sections:
                 lines = list(lines)
                 if lines:

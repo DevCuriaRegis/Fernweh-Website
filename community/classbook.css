@@ -1,0 +1,54 @@
+.cbBook{--goldink:#ffda8c;--bookgreen:#09271f}
+.cbBook .warrior{--tone:#c79c6e;--pos:0 0;--horizon:34%}
+.cbBook .paladin{--tone:#f58cba;--pos:0 66.667%;--horizon:40%}
+.cbBook .hunter{--tone:#abd473;--pos:0 33.333%;--horizon:35%}
+.cbBook .rogue{--tone:#fff569;--pos:66.667% 0;--horizon:32%}
+.cbBook .priest{--tone:white;--pos:66.667% 33.333%;--horizon:65%}
+.cbBook .shaman{--tone:#78aeff;--pos:33.333% 33.333%;--horizon:63%}
+.cbBook .mage{--tone:#69ccf0;--pos:33.333% 0;--horizon:22%}
+.cbBook .warlock{--tone:#b9a9eb;--pos:100% 33.333%;--horizon:60%}
+.cbBook .druid{--tone:#ff963b;--pos:100% 0;--horizon:72%}
+.cbEra{text-align:center;color:#703617;font:small-caps bold 1.05rem Georgia,serif;letter-spacing:.06em}
+.cbPick,.cbSchools,.cbLinks,.cbSpells{display:flex;align-items:center;flex-wrap:wrap;justify-content:center;gap:.7rem}
+.cbPick{padding:.9rem .5rem;background:var(--metal);box-shadow:var(--edge);margin:.85rem 0 1.4rem;border:2px ridge #a88247}
+.cbBadge{display:block;border:3px ridge #d9ab5d;box-shadow:0 0 0 1px #26190a,0 2px 7px #000;width:2.45rem;aspect-ratio:1;border-radius:50%;background:url(/armory/_icons/classes7b.png) var(--pos)/400% 400%}
+.cbPick a:is([aria-current],:hover) i{border-color:#fff7b4;box-shadow:0 0 0 2px var(--tone),0 0 10px var(--tone)}
+.cbEntry{margin:1.4rem 0 2rem}
+.cbScene{position:relative;isolation:isolate;display:flex;align-items:center;gap:1rem;min-height:9.6rem;background:#071712;box-shadow:var(--edge);border:4px ridge #c49450;padding:1rem;color:#ffebbb;text-shadow:0 2px 3px black}
+.cbScene>img,.cbScene:after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% var(--horizon);z-index:-2}
+.cbScene:after{content:"";z-index:-1;background:linear-gradient(90deg,#021710eb,#061714c9 50%,transparent 95%);box-shadow:inset 0 0 22px #000b}
+.cbScene .cbBadge{width:4.6rem;flex:none;box-shadow:0 0 0 3px #3f280c,0 0 0 5px #b48a4c,0 0 20px #000}
+.cbBook .cbScene h2{font:700 clamp(2rem,3vw,3.15rem)/1 Cormorant,serif;color:var(--tone);margin:0;border:0}
+.cbScene span,.cbScene small{display:block;color:#fff3ce;font-weight:600}
+.cbScene small{color:#f0c879;margin-top:.25rem}
+.cbSchools{padding:.6rem 0;border-block:3px double #a77c40;font-size:.88rem}
+.cbSchools a,.cbSpells button.cbAbility,.cbSpec h3{display:flex;align-items:center;gap:.35rem}
+.cbSchools img,.cbSpec img{width:30px;height:30px;border:2px ridge #d5ae61;box-shadow:0 1px 2px #321802}
+.cbLinks{margin:.85rem 0;justify-content:space-evenly}
+.cbBook .button{width:auto;font-size:1.08rem}
+.cbFacts{display:grid;grid-template-columns:auto 1fr;gap:.6rem 1rem;background:#d3a35333;padding:.85rem;border-block:3px double #ac7940}
+.cbFacts dt,.cbBook p strong,.cbBuild h3{color:#672d16;font-weight:bold}
+.cbSpec{margin:1rem 0 1.4rem;padding:1rem;background:linear-gradient(#031815ae,#051e1be8 45%,#041710f5),var(--scene) center/cover;color:#fff1cd;border:4px ridge #b38b4e;box-shadow:var(--edge)}
+#tree-0{--scene:url(/media/spire.webp)}#tree-1{--scene:url(/media/grove.webp)}#tree-2{--scene:url(/media/crossing.webp)}
+.cbSpec h3{font:var(--head);font-size:1.55rem;flex-wrap:wrap;gap:.6rem;color:var(--goldink);border-bottom:1px solid #aa884f;padding-bottom:.6rem}
+.cbSpec h3 small{margin-left:auto;color:#fae3b5;font:600 .85rem DM,sans-serif}
+.cbBook .cbSpec a{color:#ffdf92;font-size:.92rem}
+.cbSpells{justify-content:flex-start;margin-bottom:1rem}
+.cbSpells button.cbAbility{background:#071516d9;border:1px solid #b6985b;color:#ffe29b;font:600 .82rem DM,sans-serif;text-align:left;padding:.25rem .5rem .25rem .25rem;cursor:pointer}
+.cbTip{width:min(21rem,91vw);margin:auto;padding:1rem;background:linear-gradient(#111d38,#060b18);color:white;border:3px ridge #cda760;border-radius:.4rem;font:15px/1.45 Arial,sans-serif;box-shadow:0 4px 18px #000}
+.cbTip::backdrop{background:#01080977}
+.cbTip strong,.cbTip small{display:block;color:#ffdd7b;font:var(--head)}
+.cbTip small{font:14px/1.5 Arial,sans-serif;color:#8df191;margin:.4rem 0}
+.cbTip button{display:block;margin:1rem auto 0;cursor:pointer}
+.cbBuild{padding:1rem 0;border-top:3px double #986936;margin:.6rem 0}
+.cbBuild h3{font:var(--head)}
+.cbBuild strong{color:#164431;font-size:.95rem}
+.cbBook .cbBuild p{margin:.5rem 0 .8rem}
+@media(max-width:36rem){
+.cbScene .cbBadge{width:3rem}
+.cbScene{gap:.75rem;padding:.6rem;font-size:.9rem}
+.cbPick{display:grid;grid-template-columns:repeat(5,auto)}
+.cbFacts{font-size:.9rem;gap:.5rem}
+.cbSpells button.cbAbility{width:100%}
+.cbBook .cbSpec h3 small{margin:0;width:100%}
+}

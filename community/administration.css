@@ -1,0 +1,59 @@
+/* The council chamber inherits the forum shell, folding portal and crest mount. */
+.assembly .forum-shell .ra-mast{
+  gap:.7rem;background:linear-gradient(90deg,#010b0bed,#0315129e 25%,#041711f5 48%,#041710bf 70%,#010e0ac4),
+  url(/realm/art/guilds/) 75% 39% / 26rem auto repeat-x;
+  font-variant:small-caps;letter-spacing:.035em;line-height:1.12
+}
+.ra-seal{flex:none;width:3.6rem;height:3.6rem;color:#f6d78f;filter:drop-shadow(0 2px 3px black)}
+.ra{padding:.95rem 1.2rem 1.4rem;color:#e2e4cf;font:.96rem/1.5 DM,Georgia,serif;
+  background:linear-gradient(#0d2420f7,#071a19ed),url(/media/grove.webp) center/cover}
+.ra a{color:#ffdc94;text-decoration:none}
+.ra a:hover{text-decoration:underline;color:#fff3c1}
+.ra :focus-visible{outline:3px solid #ffeb8f;outline-offset:2px;z-index:3}
+.ra nav{display:flex;flex-wrap:wrap;align-items:stretch;background:var(--metal);border:1px solid #bd965c;box-shadow:var(--edge)}
+.ra nav a{display:grid;place-items:center;flex:1 1 auto;padding:.72rem .52rem;text-align:center;
+  font:bold .96rem/1.18 Georgia,serif;border-right:1px solid #78613e}
+.ra nav a[aria-current]{color:#fff1bd;background:linear-gradient(#625035,#332311);box-shadow:inset 0 -3px #f3c77e}
+.ra nav a:hover{background-color:#d4a05825}
+.ra-title{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem 1rem;padding:1rem .15rem .8rem;font-size:.86rem}
+.ra-title h2{font:var(--head);font-size:1.9rem;color:#ffe1a1;margin-right:auto}
+.ra-title span{display:flex;gap:.3rem;align-items:center;color:#b4d4bf}
+.ra-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.1rem}
+.ra-wide,.ra-panel:last-child:nth-child(odd){grid-column:1/-1}
+.ra-panel{display:flex;flex-direction:column;min-width:0;box-shadow:var(--edge);border:1px solid #ac854e;
+  background:linear-gradient(115deg,#163631,#0b2222 74%);color:#dae4d9}
+.ra-panel:nth-child(4n+2),.ra-panel:nth-child(4n+3){background:linear-gradient(115deg,#153138,#0b1d24)}
+.ra h3{display:flex;gap:.65rem;align-items:center;padding:.52rem .86rem;
+  background:linear-gradient(90deg,#061816fc,#0c2e25f5 53%,#0a211d9c),url(/media/spire.webp) right 38%/cover;
+  border-bottom:3px ridge #9a7946;font:var(--head);color:#ffe7a7;letter-spacing:.035em;text-shadow:0 2px 2px #000}
+.ra h3 .icon{width:2.05rem;height:2.05rem;padding:.24rem;color:#ffda86;border:3px ridge #b69557;border-radius:50%;
+  background:radial-gradient(#275249,#091919);box-shadow:0 2px 4px #0008}
+.ra h3:after{content:"";height:.47rem;width:.47rem;transform:rotate(45deg);margin-left:auto;
+  border:1px solid #d6a862;background:#247564;box-shadow:0 0 0 2px #281c0f}
+.ra-content{display:flex;flex-direction:column;flex:1;padding:.55rem 1rem .9rem;min-width:0}
+.ra-content h4{color:#ffe2a2;font:var(--head);font-size:1.24rem;margin:1rem 0 .2rem}
+.ra-row,.ra-record{display:flex;align-items:baseline;flex-wrap:wrap;gap:.2rem .8rem;padding:.52rem .12rem;
+  border-bottom:1px solid #a88e5d50;font-size:.92rem}
+.ra-row strong,.ra-record small{margin-left:auto;text-align:right;font-variant-numeric:tabular-nums}
+.ra-row strong,.ra-record strong{color:#fff0c2}
+.ra-record small,.ra-content p{color:#b9cec3;font:.86rem/1.5 DM,sans-serif}
+.ra-content p{margin:.65rem 0}
+.ra-actions{display:flex;gap:.45rem;flex-wrap:wrap;padding-top:.75rem;margin-top:auto}
+.ra-actions a,.ra button{font:bold .93rem/1.3 Georgia,serif;background:var(--metal);border:1px solid #a8834e;
+  padding:.56rem .74rem;color:#ffe298;box-shadow:0 1px 3px #0008}
+.ra-actions a:hover,.ra button:hover{background:#294c3e;color:#fff0c4}
+.ra form{display:flex;align-items:flex-end;flex-wrap:wrap;gap:.6rem;padding:.86rem;margin:.36rem 0;
+  background:var(--texture),linear-gradient(100deg,#dfbe82,#f6e6b1);background-blend-mode:soft-light;
+  border:3px ridge #b89460;box-shadow:inset 0 0 14px #55371873;color:#452b14}
+.ra label{flex:1 1 12rem;min-width:0;font:bold 1rem Georgia,serif}
+.ra input{display:block;margin-top:.35rem;width:100%;padding:.48rem;background:#fff2cf;color:#291a0e;border:2px inset #ac8143}
+.ra input:focus-visible{outline-color:#124d40}
+@media(max-width:58rem){
+ .ra-grid{grid-template-columns:minmax(0,1fr)}
+ .ra{padding:.8rem}
+ .ra nav a{flex:1 1 45%;border-bottom:1px solid #83693f;padding:.78rem .2rem}
+ .ra-title h2{flex-basis:100%}
+ .ra-seal{width:2.45rem;height:2.45rem}
+ .ra-content{padding:.45rem .68rem .7rem}
+ .ra-actions a,.ra button{padding:.72rem}
+}

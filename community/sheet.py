@@ -1,5 +1,5 @@
-import settings
 """Character inspection from public views, TBC client tables and equipped templates."""
+import portraits
 import json
 import re
 from pathlib import Path
@@ -9,8 +9,34 @@ from urllib.parse import quote, parse_qs
 from collections import defaultdict
 from bisect import bisect_right
 
-D=settings.metadata('sheet',{'icons':[],'trees':{},'titles':{},'skills':{},'talents':{},'fac':{}})
-TABS=dict(profile='Character Sheet',reputation='Reputation',skills='Skills',talents='Talents',arena='Arena Teams',guild='Guild')
+import settings
+import talent_resolution
+import talent_pack
+
+def _optional(name, default):
+    try:
+        data=settings.metadata(name,default)
+        if not all(type(data[k]) is type(v) for k,v in default.items()):
+            raise ValueError('Catalog structure')
+        return data
+    except (OSError,TypeError,ValueError,RecursionError):
+        import logging
+        logging.getLogger(__name__).warning('Check local %s.json catalog.',name)
+        return default
+
+D=_optional('sheet',{'icons':[],'trees':{},'titles':{},'skills':{},'talents':{},'fac':{}})
+I=_optional('inspect7',{'ratios':[0]*4000,'nodes':{},'flags':{},'effects':{}})
+ALIASES,TALENT_ISSUE=talent_pack.load(D,I,settings.metadata)
+N={} if TALENT_ISSUE else {int(k):v for k,v in I['nodes'].items()}
+TALENT_UNAVAILABLE='Talent details unavailable for this realm.'
+
+def talent_ready(cl):
+    return not TALENT_ISSUE and sum(bool(v[1] & (1<<(cl-1))) for v in D['trees'].values())==3
+
+def talent_ranks(spells):
+    return talent_resolution.resolve(D['talents'], ALIASES, spells)
+
+TABS=dict(profile='Overview',equipment='Equipment',statistics='Statistics',talents='Talents',skills='Professions &amp; Skills',reputation='Reputation',arena='PvP',guild='Guild',achievements='Achievements',collections='Collections')
 RACE={1:0,3:1,7:2,4:3,11:4,6:8,5:9,8:10,2:11,10:12}
 
 def icon(n):
@@ -26,40 +52,56 @@ def heading(x):
     return '<h3 class="gilt">'+e(x)+'</h3>'
 
 def profile(c,env,items,html,query,classes,races):
-    import directory7 as directory
+    import directory7 as directory,ascension as asc
     from skills7 import skills_page
     def fetch(view):
         return query('SELECT * FROM sheet_'+view+' WHERE guid=%s',(c['guid'],))
     x=fetch('identity')[0]
     path='/armory/'+quote(c['name'])+'/'
     tab=parse_qs(env.get('QUERY_STRING',''),max_num_fields=8).get('section',['profile'])[0]
-    if tab not in TABS:tab='profile'
+    import realm_modules as modules
+    tabs={k:v for k,v in TABS.items() if modules.enabled({'arena':'pvp','guild':'guilds','achievements':'achievements','collections':'ascension'}.get(k))}
+    if tab not in tabs:tab='profile'
     links=''
-    for key,title in TABS.items():
+    for key,title in tabs.items():
         current=' aria-current="page"' if key==tab else ''
         links+=f'<a href="{path}?section={key}"{current}>{title}</a>'
-    guild=next(iter(fetch('guild')),None)
+    guild=next(iter(fetch('guild')),None) if modules.enabled('guilds') else None
     glink=f'<a href="/armory/guild/{guild["guildid"]}/">〈{e(guild["guild"])}〉</a>' if guild else ''
     race,cl=c['race'],c['class']
-    faction='Alliance' if race in (1,3,4,7,11) else 'Horde'
-    portrait=RACE[race]+16*x['gender']
-    title=D['titles'].get(str(x['chosenTitle']),['',''])[x['gender']]
+    faction=portraits.PACK.sides.get(race,'neutral').title()
+    portrait=portraits.face({**c,**x},'profile')
+    title=D['titles'].get(str(x['chosenTitle']),['',''])[x['gender']] if x['gender'] in (0,1) else ''
     name=title.replace('%s',c['name']) if '%s' in title else c['name']
     top=f'''<nav class="folio" aria-label="Character sections">{links}</nav>
-    <header class="hero6 frame"><i class="face pos{portrait}" aria-hidden="true"></i>
-    <div><h1>{e(name)}</h1>{glink}<div>Level {c['level']} {races[race]} {classes[cl]}</div></div>
-    <div class="realm6">Fernweh<br>{faction}</div></header>'''
+    <header class="hero6 frame">{portrait}
+    <div><h1>{e(name)}</h1>{glink}<div>Level {c['level']} {races.get(race,"Unknown race")} {classes.get(cl,"Adventurer")}</div></div>
+    <div class="realm6">{asc.realm()}<br>{faction}</div></header>'''
+    extra=next(iter(asc.optional(query,'SELECT * FROM asc_identity WHERE guid=%s',(c['guid'],))),{})
+    x.update(extra)
+    rank=' · '+e(guild['rname']) if guild and guild.get('rname') else ''
+    gender={0:'Male',1:'Female'}.get(x['gender'],'')
+    avg=asc.average(items)
+    badge=faction
+    import discovery
+    if faction!='Neutral':top=top.replace(f'<br>{faction}',f'<br>{discovery.banner(race)} {faction}')
+    top=top.replace('class="hero6 frame"',f'class="hero6 frame class{cl} {badge}"').replace('Fernweh<br>',asc.realm()+'<br>')
+    top+=f'''<div class="ascmeta"><span>{gender}{rank}</span><strong title="{asc.METHOD}">Equipped item level · {avg if avg is not None else "—"}</strong>
+       <a href="{path}?section=talents">View talents</a><a href="/armory/compare/?left={quote(c['name'])}">Compare ›</a></div>'''
     body=''
-    if tab=='guild':
+    if tab=='equipment':body=asc.equipment_page(items,query,classes)
+    elif tab=='achievements':body=asc.awards(query,c,env)
+    elif tab=='collections':body=asc.collections(query,c,x,extra)
+    elif tab=='guild':
         if guild:
             profile_data=directory.guild_page(query,guild['guildid'],env,classes,races,c['name'])
         else:profile_data=None
         body=profile_data[1] if profile_data else f'<section class="bracket7"><h3>{directory.crest("⚜")}Guild membership</h3><p>{e(c["name"])} has not joined a guild.</p></section>'
     elif tab=='arena':
-        body=directory.arena_tab(fetch('competition'))
+        body=row('Lifetime honorable kills',extra.get('totalKills'))+directory.arena_tab(fetch('competition'))
     elif tab=='reputation':
-        body=reputation(fetch('reputation'),race,cl) if I['flags'] else '<p>Reputation catalog unavailable.</p>'
-    elif tab in ('profile','skills','talents'):
+        body=reputation(fetch('reputation'),race,cl)
+    elif tab in ('profile','skills','talents','statistics'):
         skills=defaultdict(list)
         learned=fetch('skills')
         known=fetch('spell')
@@ -69,19 +111,17 @@ def profile(c,env,items,html,query,classes,races):
         if tab=='skills':
             body=skills_page(learned,known)
         else:
-            trees=sorted([(int(k),v) for k,v in D['trees'].items() if v[1] & (1<<(cl-1))],key=lambda z:z[1][2])
+            trees=[] if TALENT_ISSUE else sorted([(int(k),v) for k,v in D['trees'].items() if v[1] & (1<<(cl-1))],key=lambda z:z[1][2])
             active=x['active_spec'] or 0
-            specs={active:known}
-            if (x['spec_count'] or 1)>1:
-                specs[1-active]=[t for t in fetch('talent') if t['spec']!=active]
-            talent=''
+            specs={active:known} if talent_ready(cl) and x['spec_count'] in (1,2) and active in range(x['spec_count']) else {}
+            if specs and (x['spec_count'] or 1)>1:
+                specs[1-active]=[t for t in query('SELECT * FROM sheet_talent WHERE guid=%s',(c['guid'],)) if t['spec']==1-active]
+            talent='' if specs else '<p>'+TALENT_UNAVAILABLE+'</p>'
             preferred=''
             for spec,spells in specs.items():
                 ranks=defaultdict(dict)
-                for r in spells:
-                    t=D['talents'].get(str(r['spell']))
-                    if t and len(t)==7 and t[2]>ranks[t[1]].get(t[0],[0,0,0])[2]:
-                        ranks[t[1]][t[0]]=t
+                for t in talent_ranks(spells).values():
+                    ranks[t[1]][t[0]]=t
                 pts=[sum(t[2] for t in ranks[k].values()) for k,_ in trees]
                 label='Active' if spec==active else 'Secondary'
                 dual=tab=='talents' and len(specs)>1
@@ -93,16 +133,26 @@ def profile(c,env,items,html,query,classes,races):
                     tree=trees[pts.index(max(pts))][1]
                     talent+=icon(tree[3])+e(tree[0])
                     if spec==active:preferred=tree[0]
-                elif not trees:talent+='Talent catalog unavailable'
                 elif not sum(pts):talent+='No points allocated'
                 else:talent+='Hybrid'
                 talent+='<div class="trees">'+''.join(f'<span>{icon(v[3])}{e(v[0])} <b>{p}</b></span>' for (_,v),p in zip(trees,pts))+'</div>'
+                talent+=f'<p>{sum(pts)} points allocated</p>'
                 if tab=='talents':
+                    if modules.enabled('talents') and 1<=c['level']<=70 and sum(pts)<=max(c['level']-9,0):
+                        codes=[]
+                        for k,_ in trees:
+                            data=sorted(((v[1],v[2],tid) for tid,v in N.items() if v[0]==k))
+                            codes.append(''.join(str(ranks[k].get(tid,[0,0,0])[2]) for _,_,tid in data).rstrip('0') or '0')
+                        link='.'.join([classes[cl].lower(),str(c['level']),*codes])
+                        talent+=f'<p><a class="button" href="/guide/talents/#{link}">Open in Talent Calculator</a> <button type="button" data-build="/guide/talents/#{link}">Copy build link</button><span role="status"></span></p>'
+                    talent+=f'<p><a href="/armory/compare/?left={quote(c["name"])}">Compare talent builds ›</a></p>'
                     talent+=forest(trees,ranks,pts,spec,c['level'])
                     if dual:talent+='</details>'
             if tab=='talents':body=inspect_panel(talent)
             else:
-                panel=stats(cl,x,items,skills,talent,skills_page(learned,known,path),preferred,c['level'],next(iter(fetch('snapshot')),{}))
+                panel=stats(cl,x,items,skills,talent,skills_page(learned,known,path),preferred,c['level'],next(iter(fetch('snapshot')),{}),tab=='statistics')
+                if tab=='statistics':
+                    return f'<div class="sheet6">{top}<section class="page6">'+panel+'</section></div>'
                 body=re.sub(r'<img class="avatar mage"[^>]*>',lambda m:panel,html)
                 body+='<div class="origin6">Saved values · Base and gear shown separately. Gear ratings and weapon values exclude enhancements and effects. Inspect underlined values for details. — Unavailable.</div>'
                 if guild:
@@ -110,7 +160,7 @@ def profile(c,env,items,html,query,classes,races):
                     body=f'<div class="withguild"><div>{body}</div>{aside}</div>'
     return f'<div class="sheet6">{top}<section class="page6">{body}</section></div>'
 
-def stats(cl,x,items,skills,talent,prof,tree,level,saved):
+def stats(cl,x,items,skills,talent,prof,tree,level,saved,expanded=False):
     def total(k):return sum(i.get(k) or 0 for i in items.values()) if all(i.get(k) is not None for i in items.values()) else None
     power,key={1:('Rage','power2'),4:('Energy','power4')}.get(cl,('Mana','power1'))
     resources=''
@@ -124,7 +174,6 @@ def stats(cl,x,items,skills,talent,prof,tree,level,saved):
     def rating(*ids):
         if any('stat_type1' not in i or not i.get('entry') for i in items.values()):return None
         return sum(i[f'stat_value{j}'] for i in items.values() for j in range(1,11) if i.get(f'stat_type{j}') in ids)
-    def unknown(*labels):return ''.join(row(l,None) for l in labels)
     def snapshot(field):
         v=saved.get(field)
         if v is None:return None
@@ -143,8 +192,9 @@ def stats(cl,x,items,skills,talent,prof,tree,level,saved):
         v=rating(*ids)
         detail=row('Gear rating',v)
         if v is not None and cr is not None:
-            ratio=I['ratios'][100*cr+min(level,100)-1]
-            if ratio>0:detail+=row(f'At level {level}',f'{v/ratio:.2f}%')
+            index=100*cr+min(level,100)-1
+            ratio=I['ratios'][index] if 0<=index<len(I['ratios']) else None
+            if type(ratio) in (int,float) and ratio>0:detail+=row(f'At level {level}',f'{v/ratio:.2f}%')
         return stat(label+' rating',v,detail+'Item templates only. Excludes gems, enchants and effects.')
     def combat(i):
 
@@ -155,9 +205,21 @@ def stats(cl,x,items,skills,talent,prof,tree,level,saved):
     groups={'Base Stats':base,
             'Melee':hand(15,'Main hand')+hand(16,'Off hand')+row('Base attack power',snapshot('attackPower'))+row('Crit chance',snapshot('critPct'))+combat(0)+rated('Expertise',None,37),
             'Ranged':hand(17,'Ranged')+row('Base ranged AP',snapshot('rangedAttackPower'))+row('Crit chance',snapshot('rangedCritPct'))+combat(1),
-            'Spell':unknown('Spell damage')+row('Healing bonus',snapshot('spellPower'))+combat(2)+unknown('Crit chance','Penetration','Mana regen'),
+            'Spell':row('Healing bonus',snapshot('spellPower'))+combat(2)+row('More detail','Statistics tab'),
             'Defense':armor+row('Defense skill',defense)+rated('Defense',None,12)+''.join(row(n,snapshot(n.lower()+'Pct'))+rated(n,j,j+11) for j,n in enumerate(['Dodge','Parry','Block'],2))+row('Gear block value',total('block'))+rated('Resilience',None,35),
             'Resistances':resist,'Resources':resources+(row('Max health',snapshot('maxhealth'))+row('Max '+power,snapshot('max'+key)) if saved and cl!=1 else row('Max health',snapshot('maxhealth')))}
+    if expanded:
+        groups['Spell']=row('Saved spell crit field',f"{x['spellCritPct']:.2f}%" if x.get('spellCritPct') is not None else None)+row('Healing bonus',snapshot('spellPower'))+combat(2)
+        import ascension
+        groups['Spell']+=ascension.spell_gear(items)
+        if saved and saved.get('armor') is not None and 1<=level<=70:
+            # Equal-level TBC attacker, armor before penetration.
+            armor_value=max(0,saved['armor'])
+            constant=400+85*level+max(0,level-59)*382.5
+            mitigation=min(.75,armor_value/(armor_value+constant))
+            groups['Defense']+=row('Estimated physical reduction',f'{mitigation:.2%}')
+        note='Saved totals where available. Ratings, weapon damage, speed and block value use equipment templates only, excluding enchants, gems and triggered effects. Armor reduction assumes an equal-level attacker before penetration. The saved spell crit field is not school-specific.'
+        return inspect_panel('<p>'+note+'</p><div class="ascgrid">'+''.join('<article>'+heading(n)+content+'</article>' for n,content in groups.items())+'</div>')
     def column(default,side):
         options=panels=''
         for i,(n,content) in enumerate(groups.items()):
@@ -167,9 +229,6 @@ def stats(cl,x,items,skills,talent,prof,tree,level,saved):
     right='Defense' if tree=='Protection' else 'Ranged' if cl==3 else 'Melee' if cl in (1,4) or tree in ('Enhancement','Feral Combat','Retribution') else 'Spell'
     return f'''<div class="middle6"><div class="summary6"><div>{talent}{heading("Primary professions")}{prof or "None learned"}</div><div class="res6">{heading("Resistance")}{resist}</div></div>
     <div class="vitals">{resources}</div><div class="twins">{column("Base Stats","Left")}{column(right,"Right")}</div></div>'''
-
-I=settings.metadata('inspect7',{'ratios':[0]*4000,'nodes':{},'flags':{},'effects':{}})
-N={int(k):v for k,v in I['nodes'].items()}
 
 def inspect_panel(body):
     return '<div class="equipment inspection">'+body+'</div>'
@@ -210,6 +269,7 @@ def forest(trees,ranks,pts,spec,level):
     return out+'</div>'
 
 def reputation(rows,race,cl):
+    if not I['flags'] or not I['flags'].keys()<=D['fac'].keys():return '<p>Reputation catalog unavailable.</p>'
     bands=[-42000,-6000,-3000,0,3000,9000,21000,42000,43000]
     names='Hated Hostile Unfriendly Neutral Friendly Honored Revered Exalted'.split()
     groups=defaultdict(list)

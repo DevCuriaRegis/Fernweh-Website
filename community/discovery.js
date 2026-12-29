@@ -33,3 +33,33 @@
     }
   });
 })();
+(()=>{
+  for(const btn of document.querySelectorAll('[data-build]')){
+    btn.addEventListener('click',async()=>{
+      const value=new URL(btn.dataset.build,location.origin).href;
+      try{await navigator.clipboard.writeText(value);btn.nextElementSibling.textContent='Build link copied';}
+      catch{const field=document.createElement('input');field.readOnly=true;field.value=value;field.setAttribute('aria-label','Build link');btn.nextElementSibling.replaceChildren(field);field.select();}
+    });
+  }
+  document.querySelectorAll('.find7 input[name=q],input[data-suggest]').forEach((input,index)=>{
+    const list=document.createElement('datalist');
+    list.id='armory-suggestions-'+index;
+    input.setAttribute('list',list.id); input.after(list);
+    let timer,request;
+    function suggest(){
+      clearTimeout(timer);if(request)request.abort();list.replaceChildren();
+      const q=input.value.trim(), kind=input.form.elements.kind?.value||'characters';
+      if(q.length<2)return;
+      timer=setTimeout(async()=>{
+        request=new AbortController();
+        try{
+          const response=await fetch('/armory/_suggest/?'+new URLSearchParams({kind,q}),{signal:request.signal});
+          const labels=await response.json();
+          if(input.value.trim()===q)list.replaceChildren(...labels.map(x=>new Option(x,x)));
+        }catch{}
+      },270);
+    }
+    input.addEventListener('input',suggest);
+    input.form.elements.kind?.addEventListener('change',suggest);
+  });
+})();

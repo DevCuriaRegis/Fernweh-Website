@@ -1,0 +1,76 @@
+.rbBook{--metalblue:#173e79;--ironred:#81251a}
+.rbFace{display:inline-block;flex:none;width:3rem;aspect-ratio:1;background-image:url(/armory/_icons/i6races.png);background-size:800% 400%;border:3px ridge #d7a74b;box-shadow:0 0 0 1px #1f130b,0 2px 6px #0009;border-radius:5px}
+.rbFaction.Alliance{--house:var(--metalblue);--trim:#f3cb67;--dark:#07172e}
+.rbFaction.Horde{--house:var(--ironred);--trim:#dc9552;--dark:#171616}
+.rbBook .rbFaction>h2[id],.rbHero,#lineage{background:radial-gradient(ellipse at top,var(--house),var(--dark));box-shadow:var(--edge),inset 0 0 15px #010609b0;border:4px ridge var(--trim);text-shadow:1px 2px 3px #000;color:var(--pale)}
+.rbBook .rbFaction>h2[id],.rbHero,.rbKin,.rbControls,.rbDest{display:flex;align-items:center;justify-content:center;gap:.5rem;flex-wrap:wrap}
+.rbBook .rbFaction>h2[id]{padding:.7rem;font-size:1.95rem;gap:1rem}
+.rbBook .rbFaction>h2 img,.rbHero img{width:44px;border:2px ridge var(--trim);margin:auto}
+.rbRow{display:flex;align-items:center;gap:1rem;border-top:3px double #ae8046;padding:.85rem .15rem;font-size:.87rem}
+.rbRow h3{font:var(--head);font-size:1.55rem}
+.rbRow h3 a{color:var(--house);text-decoration:none}
+.rbRow small{display:block;margin:.16rem 0 .4rem}
+.rbPair{display:flex;align-items:center;padding-right:.25rem}
+.rbPair i:first-child{transform:rotate(-6deg)}
+.rbPair i+i{transform:translate(-3px,6px) rotate(6deg)}
+.rbHero{justify-content:space-evenly;padding:1.1rem .4rem;text-align:center;font:var(--head);font-size:1.55rem;margin-bottom:1.25rem}
+.rbHero img{margin-bottom:.4rem}
+.rbHero i{width:clamp(3.6rem,7vw,5.8rem);border:5px ridge var(--trim);outline:2px solid #2e1810}
+.rbKin{margin:1rem auto;gap:.5rem 1rem}
+.rbKin a{display:grid;justify-items:center;gap:.3rem;font-size:.82rem;text-decoration:none}
+.rbKin a[aria-current] i,.rbKin a:hover i{outline:3px solid var(--house)}
+.rbBook .cbFacts{margin-bottom:1.25rem}
+.rbBook .cbFacts a{display:inline-block}
+.rbBook h3{color:#733519;font:var(--head)}
+.rbSpells{display:grid;gap:.55rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));margin:1rem 0 1.4rem}
+.rbSpells button[popovertarget]:not([popovertargetaction]){display:flex;align-items:center;gap:.55rem;padding:.4rem;background:linear-gradient(120deg,var(--house),var(--dark));text-align:left;font:700 1.14rem Cormorant,serif;border-color:var(--trim);cursor:pointer}
+.rbSpells img{width:38px;height:38px;border:1px solid var(--trim)}
+.rbSpells span small{display:block;color:#f5deb4;font:500 .76rem/1.4 DM,sans-serif}
+#lineage{--house:#164639;--dark:#031915;--trim:#c39956;padding:.9rem;margin:1.5rem 0}
+#lineage h2{color:var(--gold);text-align:center;margin:0;font-size:1.65rem}
+#lineage p{font-size:.87rem;margin:.5rem auto .85rem;text-align:center}
+.rbControls button,#lineage .rbGrid button{cursor:pointer;font-size:1rem;padding:.3rem .6rem;background:var(--metal);border:2px ridge #af9155}
+.rbControls button[data-side=Alliance]{background:var(--metalblue)}
+.rbControls button[data-side=Horde]{background:var(--ironred)}
+#lineage button[aria-pressed=true]{border-color:#fff893;color:#fff;background:#855322;box-shadow:0 0 5px #f9cd57}
+.rbGrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.4rem;margin-top:.8rem}
+.rbGrid.rbJobs{padding-top:.7rem;border-top:1px solid #ab894b;grid-template-columns:repeat(3,1fr)}
+#lineage .rbGrid button{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.25rem;padding:.34rem .1rem;font:600 .78rem DM,sans-serif;background:#091b19}
+#lineage .rbGrid button[data-faction=Alliance]{background:#102f55}
+#lineage .rbGrid button[data-faction=Horde]{background:#531b15}
+#lineage .rbGrid button[aria-pressed=true]{border-color:#ffe68b;background:#75511c}
+#lineage .rbGrid button:disabled{filter:grayscale(1);color:#ccc;cursor:not-allowed}
+#lineage .rbGrid button:disabled i{opacity:.43}
+#lineage .rbGrid button:disabled:after{content:"×";position:absolute;top:0;right:.3rem;font-size:1.3rem;color:white}
+#lineage .rbGrid i{width:2.1rem;border-width:2px}
+#lineage .rbJobs button{flex-direction:row;gap:.55rem}
+#lineage output{display:block;text-align:center;font-size:.9rem;margin-top:.85rem}
+.rbDest a{color:#ffe091;margin-top:.5rem;font-size:.87rem}
+@media(max-width:36rem){
+.rbGrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+#lineage .rbJobs button{flex-direction:column;gap:.3rem}
+.rbPair i+i{display:none}
+.rbHero{font-size:1.15rem}
+.rbBook .cbFacts{grid-template-columns:1fr;gap:.2rem}
+.rbBook .cbFacts dd{margin-bottom:.45rem}
+}
+.rb0{background-position:0.00000% 0.00000%}
+.rb16{background-position:0.00000% 66.66667%}
+.rb1{background-position:14.28571% 0.00000%}
+.rb17{background-position:14.28571% 66.66667%}
+.rb2{background-position:28.57143% 0.00000%}
+.rb18{background-position:28.57143% 66.66667%}
+.rb3{background-position:42.85714% 0.00000%}
+.rb19{background-position:42.85714% 66.66667%}
+.rb4{background-position:57.14286% 0.00000%}
+.rb20{background-position:57.14286% 66.66667%}
+.rb8{background-position:0.00000% 33.33333%}
+.rb24{background-position:0.00000% 100.00000%}
+.rb9{background-position:14.28571% 33.33333%}
+.rb25{background-position:14.28571% 100.00000%}
+.rb10{background-position:28.57143% 33.33333%}
+.rb26{background-position:28.57143% 100.00000%}
+.rb11{background-position:42.85714% 33.33333%}
+.rb27{background-position:42.85714% 100.00000%}
+.rb12{background-position:57.14286% 33.33333%}
+.rb28{background-position:57.14286% 100.00000%}

@@ -9,10 +9,10 @@
 .gate-account .person7 a{margin-left:auto;color:#ffda88}
 .gate-account .player7 .person7{flex-wrap:wrap}
 body:has(.guardian):before,body:has(.guardian):after{display:none}
-.guardian{display:grid;justify-items:center;align-content:start;min-height:100svh;background:#031511 url(/media/crossing.webp) center top/cover no-repeat;color:#ffe390;text-shadow:0 2px 3px #000,0 0 5px #000;isolation:isolate}
+.guardian{display:grid;justify-items:center;align-content:start;min-height:100svh;background:#031511 url(/media/warden.webp) center top/cover no-repeat;color:#ffe390;text-shadow:0 2px 3px #000,0 0 5px #000;isolation:isolate}
 .gateway{width:clamp(22rem,min(35vw,52svh),35rem);max-width:90vw;text-align:center;container-type:inline-size;padding-bottom:1rem}
 .guardian h1{margin:0 -15% -8%;position:relative;z-index:2;filter:drop-shadow(0 4px 4px #000);line-height:1}
-.guardian h1 a{display:block;font-size:0;aspect-ratio:660/346;background:url(/media/crest.webp) 50% 0/232.7273% auto no-repeat;clip-path:polygon(0 59%,4% 55%,5% 46%,3% 36%,11% 37%,17% 31%,22% 29%,29% 21%,36% 24%,40% 14%,48% 8%,50% 1%,52% 8%,60% 14%,64% 24%,71% 21%,78% 29%,83% 31%,89% 37%,97% 36%,95% 46%,96% 55%,100% 59%,96% 64%,94% 75%,96% 85%,86% 81%,80% 88%,66% 87%,55% 92%,50% 100%,45% 92%,34% 87%,20% 88%,14% 81%,4% 85%,6% 75%,4% 64%)}
+.guardian h1 a{display:block;font-size:0;aspect-ratio:660/346;background:url(/media/frame.webp) 50% 0/232.7273% auto no-repeat;clip-path:polygon(0 59%,4% 55%,5% 46%,3% 36%,11% 37%,17% 31%,22% 29%,29% 21%,36% 24%,40% 14%,48% 8%,50% 1%,52% 8%,60% 14%,64% 24%,71% 21%,78% 29%,83% 31%,89% 37%,97% 36%,95% 46%,96% 55%,100% 59%,96% 64%,94% 75%,96% 85%,86% 81%,80% 88%,66% 87%,55% 92%,50% 100%,45% 92%,34% 87%,20% 88%,14% 81%,4% 85%,6% 75%,4% 64%)}
 .guardian h1:focus-within{filter:drop-shadow(0 0 6px #ffdf75)}
 .guardian form{position:relative;margin:0;padding:9% 9% 6%;border:5px ridge #d89935;background:radial-gradient(ellipse at 46% 34%,#09432699,transparent 80%),repeating-linear-gradient(135deg,#02321c22 0 1px,transparent 1px 5px),#001509;box-shadow:0 0 0 1px #190c02,0 0 0 3px #cc963f,0 7px 23px 5px #000,inset 0 0 0 5px #090c06,inset 0 0 0 7px #a68139,inset 0 0 2.4rem #000}
 .guardian form:before,.guardian form:after{content:"";position:absolute;pointer-events:none;left:-1.5%;right:-1.5%;height:12%;background:radial-gradient(circle at 50% 50%,#9bff6b 0%,#057522 13%,#002d10 26%,#fbc355 28%,#472503 34%,#ffca4d 38%,transparent 41%) left center/10% 100% no-repeat,radial-gradient(circle,#9bff6b,#057522 13%,#002d10 26%,#fbc355 28%,#472503 34%,#ffca4d 38%,transparent 41%) right center/10% 100% no-repeat}
@@ -40,7 +40,7 @@ body:has(.guardian):before,body:has(.guardian):after{display:none}
 .gateway{width:min(25rem,85vw);padding-top:3svh}
 }
 @media(max-width:620px){
-.guardian{background:linear-gradient(transparent 31vw,#00120a85 64vw,#031510 100%),url(/media/crossing.webp) center top/155% auto no-repeat,#031510}
+.guardian{background:linear-gradient(transparent 31vw,#00120a85 64vw,#031510 100%),url(/media/warden.webp) center top/155% auto no-repeat,#031510}
 .gateway{padding-top:19vw;width:min(26rem,87vw)}
 .guardian h1{margin:0 -6% -7%}
 .guardian .gate-actions>*{letter-spacing:.06em}
@@ -91,6 +91,169 @@ body:has(.guardian):before,body:has(.guardian):after{display:none}
 .gate-account .postpreview table{border-collapse:separate}
 .gate-account .postpreview .l0{background:#071f1c;padding:18px 6px}.gate-account .postpreview .l1{max-width:560px;border:4px double #bf9953;background:#f7e6bd;color:#412814;font:17px/1.55 Georgia,serif}.gate-account .postpreview .l2{background:#103b32;color:#f4d08a;padding:23px 8px;border-bottom:3px ridge #c09951}.gate-account .postpreview .l3{font:12px Georgia,serif;letter-spacing:3px;color:#e6bd73}.gate-account .postpreview .l4{font:small-caps bold 34px Georgia,serif;color:#ffe2a0}.gate-account .postpreview .l5{padding:24px 8%;color:#422916;font:17px/1.55 Georgia,serif}.gate-account .postpreview .l6{text-align:center;padding:26px 0}.gate-account .postpreview .l7{display:inline-block;background:#11473a;border:3px double #d7b05f;color:#ffdf97;text-decoration:none;font:bold 17px Georgia,serif;padding:13px 17px}.gate-account .postpreview .l8{color:#165443}.gate-account .postpreview .l9{background:#103b32;color:#ebcb88;font:small-caps 15px Georgia,serif;padding:16px}
 
-/* Use the local identity art, without requiring a game illustration. */
-.guardian h1{margin:0 auto 1rem}
-.guardian h1 a{clip-path:none;background-size:contain;background-position:center;aspect-ratio:3/1}
+/* Chronicle and Royal Scriptorium */
+.chronnav,.charterlinks{display:flex;gap:.55rem .8rem;flex-wrap:wrap;align-items:center;justify-content:center;margin:1rem 0;padding:.85rem .3rem;border-block:3px double #a17b41}
+.paper .chronnav a{font:bold 1.1rem Cormorant,Georgia,serif;text-decoration:none;padding:.22rem .38rem}
+.paper .chronnav a[aria-current],.paper .chronnav a:hover{background:#123e33;color:#ffdf98;box-shadow:0 0 0 2px #b28d4d}
+.royalseal{color:#80370e;letter-spacing:.04em}
+.royalstory,.storyhead,.scribe{overflow-wrap:anywhere}
+.royalstory .plate{max-width:100%;max-height:19rem;object-fit:cover}
+.royalstory h2{border-bottom:1px solid #b18b50;padding-bottom:.3rem}
+.paper .charterlinks .button,.paper .charterlinks button{width:auto;max-width:100%;margin:0;padding:.48rem .9rem;font:bold 1.13rem Cormorant,Georgia,serif;background:linear-gradient(#245847,#0d302a);border:3px ridge #c59c55;color:#ffe4a4;text-shadow:0 1px #000;text-decoration:none}
+.paper .scribe{padding:clamp(.7rem,2vw,1.35rem);background:radial-gradient(ellipse at top,#215144,#09251f);border:5px double #ba9554;color:#ffe3ab;box-shadow:inset 0 0 21px #061f1c}
+.scribe .inkgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr));gap:.15rem .85rem}
+.paper .scribe label{display:block;color:#f9d595;margin:.6rem 0;font-weight:bold}
+.paper .scribe input:not([type=checkbox]),.paper .scribe textarea,.paper .scribe select{display:block;box-sizing:border-box;width:100%;max-width:100%;min-width:0;margin:.25rem 0;padding:.55rem;background:#fff0cd;color:#38230f;border:3px ridge #c49e5f;font:1rem/1.45 Georgia,serif;resize:vertical;color-scheme:light}
+.paper .scribe input[type=checkbox]{width:auto;accent-color:#967024}
+.paper .scribe p{color:#f5e2be;font-size:.94rem;line-height:1.6}
+.paper .scribe button[value=publish]{background:linear-gradient(#97612a,#63310d)}
+.paper .scribe :focus-visible{outline:2px solid #ffdf93;outline-offset:2px}
+.gate-account .postpreview .post-art{display:block;width:100%;max-width:480px;height:auto;margin:auto}.gate-account .postpreview table{width:100%}.gate-account .postpreview td{overflow-wrap:anywhere}
+@media(min-width:58.01rem){.mast nav a+a{padding-left:clamp(.45rem,1.55vw,1.45rem)}.mast nav a{font-size:clamp(1rem,1.65vw,1.24rem);white-space:nowrap}}
+
+/* Shared Realm Status box */
+.box .stats .realm-horde{color:#F16C64}
+.box .stats .realm-alliance{color:#70AAFF}
+.box .realm-total{position:relative}
+.box .realm-total summary{list-style:none;text-decoration:underline dotted;text-underline-offset:.2em}
+.box .realm-total summary::-webkit-details-marker{display:none}
+.box .realm-total summary:focus-visible{outline:2px solid #ffe4a3;outline-offset:2px}
+.box .realm-total span{position:absolute;z-index:7;left:0;top:calc(100% + .35rem);width:min(11.5rem,72vw);padding:.55rem .65rem;background:#091d19;color:#ffedc6;border:1px solid #aa854d;box-shadow:0 3px 9px #000b;font:normal .82rem/1.45 DM,sans-serif}
+
+/* Homepage community entrance. Reserve the carved border's full width. */
+aside .community-gateway{
+  display:grid;place-items:center;min-height:4.25rem;margin:0 0 1rem;
+  border:.9rem solid #996f38;border-image:url(/media/frame.webp) 72 stretch;
+  padding:.45rem .48rem;background:linear-gradient(#183e33,#0a221f 62%,#102c26);
+  box-shadow:var(--edge),inset 0 0 .75rem #020d09;
+  color:#ffe4a0;text-align:center;text-wrap:balance;text-decoration:none;
+  font:700 1.24rem/1.16 Cormorant,Georgia,serif;text-shadow:0 2px 2px #000
+}
+aside .community-gateway:is(:hover,:focus-visible){
+  color:#fff2c6;background:linear-gradient(#235342,#11332c 62%,#173c30);
+  text-shadow:0 1px 2px #000,0 0 .55rem #e5a33866
+}
+aside .community-gateway:focus-visible{outline:2px solid #ffe49b;outline-offset:4px}
+aside .realm-gateway ul{color:#482f1c}
+aside .realm-gateway li a{color:#38220e}
+aside .realm-gateway li a:is(:hover,:focus-visible){color:#722619;text-decoration:underline}
+aside .realm-gateway li a:focus-visible{outline:2px solid #234435;outline-offset:0}
+aside .realm-gateway .realm-sample{padding:.46rem .25rem;font-weight:600;color:#243e32}
+aside .realm-gateway small,aside .realm-gateway time{color:#54351f;font-size:.8rem;line-height:1.45;font-weight:500}
+aside .realm-gateway small{display:block;margin-top:.14rem}
+
+/* Keep complete destinations together as the authenticated bar folds. */
+.top:has(.royal-entry){flex-wrap:wrap;gap:.2rem .85rem}
+.top .utility:has(.royal-entry){min-width:0;max-width:100%;margin-inline-start:auto}
+.top .utility:has(.royal-entry)>*{flex:none;max-width:100%;overflow-wrap:normal;word-break:normal}
+.top .royal-entry{color:#ffe3a0;font-weight:650}
+.top .royal-entry:is(:hover,:focus-visible){color:#fff3c7;text-decoration:underline}
+@media(max-width:58rem){
+  .top:has(.royal-entry){justify-content:center;padding-block:.3rem}
+  .top .utility:has(.royal-entry){flex-basis:100%;justify-content:center;gap:.2rem .85rem}
+}
+
+/* Personal Chambers. Size the account folio to the parchment, including when
+   the public sidebars leave a narrow central column on desktop. */
+.gate-account .folio[aria-label="Account sections"]{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;
+  margin:0 0 1.1rem;border:0
+}
+.gate-account .folio[aria-label="Account sections"] a{
+  display:grid;place-items:center;min-height:2.65rem;padding:.42rem .26rem;
+  border:1px solid #906230;border-radius:0;box-shadow:inset 0 1px #ffefc4,0 1px 2px #492b1333;
+  background:linear-gradient(#f9e6ad,#d9af6b);color:#442914;
+  font:700 1.06rem/1.15 Cormorant,Georgia,serif;text-wrap:balance;overflow-wrap:normal;word-break:normal
+}
+.gate-account .folio[aria-label="Account sections"] a:hover{background:#fff0bc;color:#143e34}
+.gate-account .folio[aria-label="Account sections"] a[aria-current]{
+  background:var(--metal);color:#ffe5a1;box-shadow:inset 0 0 0 1px #0e1b17,inset 0 -3px #b78b4b
+}
+.personal{color:#3f2816;font:normal .9rem/1.48 DM,Arial,sans-serif}
+.personal h2{display:flex;align-items:center;gap:.4rem;margin:0;padding:0;border:0;color:#603315;font:700 1.44rem/1.15 Cormorant,Georgia,serif}
+.personal h2 .icon{color:#255043;width:1em;height:1em}
+.personal .hearth,.personal .first-journey{
+  padding:1.1rem 1.25rem;border:3px ridge #b58d4d;box-shadow:inset 0 0 1rem #020b09bf,0 2px 4px #40230c50;
+  background:linear-gradient(90deg,#051d19fe,#0a2d25ea 36%,#04121127 86%),url(/media/grove.webp) center 45%/cover;
+  color:#f5deb0;font:italic 1rem Georgia,serif
+}
+.personal .hearth strong{display:block;margin:.12rem 0 .4rem;color:#ffe7a3;text-shadow:0 2px 4px #010905;
+  font:700 clamp(1.75rem,6cqi,2.3rem)/1.08 Cormorant,Georgia,serif}
+.personal .hearth span{display:flex;align-items:center;gap:.4rem;color:#c2eac9;font:600 .84rem DM,Arial,sans-serif}
+.personal .account-roll,.personal-seals,.personal-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.personal .account-roll{margin:0 0 .9rem;background:#fff1c142;border:1px solid #a07d46;border-top:0}
+.account-roll>div{padding:.52rem .8rem;border-bottom:1px solid #9066314d}
+.account-roll>div:nth-child(even){border-left:1px solid #90663166}
+.account-roll dt{color:#6b4423;font-size:.79rem;font-weight:600}
+.account-roll dd{font:700 1.04rem/1.4 Georgia,serif;color:#173e32}
+.personal-seals,.personal-gallery{gap:.72rem}
+.personal-seals section,.preferences section{
+  padding:.86rem;border:1px solid #a97f44;box-shadow:inset 0 0 0 2px #fff0bb88,inset 0 0 .9rem #98571933;
+  background:linear-gradient(125deg,#fff3ca88,#e2b76444)
+}
+.personal-seals section{display:flex;flex-direction:column;align-items:flex-start}
+.personal-seals h2,.preferences h2{width:100%;border-bottom:1px solid #a37a43;padding-bottom:.32rem;margin-bottom:.5rem}
+.personal-seals strong{color:#173d31}
+.personal-seals p{margin:.2rem 0;color:#573a1d;font-size:.82rem}
+.personal-seals section>a{margin-top:auto;padding-top:.55rem}
+.personal .personal-council{
+  display:flex;gap:.62rem;align-items:center;justify-content:center;text-align:center;
+  padding:.6rem .75rem;margin:1rem 0;color:#ffe1a0;background:var(--metal);text-decoration:none;
+  font:700 1.36rem/1.2 Cormorant,Georgia,serif;border:3px ridge #b98f54;box-shadow:0 2px 5px #45200855
+}
+.personal-council .icon{color:#fbd078;filter:drop-shadow(0 1px 2px #010b09)}
+.personal .personal-council:is(:hover,:focus-visible){color:#fff4c4;text-shadow:0 0 8px #eeb95788}
+.roster-heading{display:flex;align-items:center;justify-content:space-between;gap:.5rem;flex-wrap:wrap;margin:1.25rem 0 .7rem;padding-bottom:.4rem;border-bottom:3px double #8c5d2e}
+.roster-heading h2{font-size:1.68rem}
+.roster-heading a{font-size:.84rem}
+.personal-gallery{grid-template-columns:repeat(auto-fit,minmax(min(100%,15.8rem),1fr))}
+.personal .gallery-entry{
+  display:flex;flex-direction:column;min-width:0;padding:.8rem;border:3px ridge #b08a4d;
+  background:linear-gradient(118deg,#183d34,#071e1c);box-shadow:inset 0 0 1.2rem #010907a1,0 2px 4px #462d1666;
+  color:#f5e4bf;font-size:.84rem
+}
+.gallery-entry .portrait-line{display:flex;gap:.64rem;align-items:center}
+.gallery-entry .portrait-line>div{min-width:0}
+.gallery-entry h3{font:700 1.47rem/1.14 Cormorant,Georgia,serif;text-shadow:0 2px 3px #010906;margin:0 0 .14rem}
+.gallery-entry h3,.gallery-entry strong{color:var(--class7,#ffe3a6)}
+.gallery-entry .iv-face{margin:0}
+.personal .gallery-entry dl{margin:.7rem 0;padding:.48rem 0;border-block:1px solid #b493595e}
+.gallery-entry dl div{display:flex;justify-content:space-between;gap:.5rem;padding:.12rem 0}
+.gallery-entry dt{color:#c2d6c7;flex-shrink:0}
+.gallery-entry dd{text-align:right}
+.gallery-entry .gallery-links{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.28rem .6rem;margin-top:auto}
+.personal .gallery-entry a,.personal .first-journey a{color:#ffdc8f;filter:none;font-size:.82rem;text-underline-offset:.18em}
+.personal .gallery-entry a:hover,.personal .first-journey a:hover{color:#fff4cd}
+.gallery-entry .personal-voice{margin-top:.55rem}
+.personal .first-journey{background:linear-gradient(90deg,#051b1bf7,#071d1bbd),url(/media/crossing.webp) center 54%/cover}
+.first-journey h3{font:700 1.52rem Cormorant,Georgia,serif;color:#ffe6a5;margin:0}
+.first-journey p{margin:.6rem 0;line-height:1.45}
+.preferences section+section{margin-top:.85rem}
+.preferences p{margin:.55rem 0}
+.preferences form{display:flex;align-items:center;gap:.65rem;flex-wrap:wrap;margin:.75rem 0 0}
+.preferences select{max-width:100%;padding:.4rem;color:#39210d;background:#fff2c8;border:2px inset #a37b43}
+.preferences button{min-height:2.6rem;font:700 .98rem Georgia,serif;color:#ffe8a8;background:var(--metal);border:3px ridge #bd945a;padding:.45rem .8rem}
+.preferences button:hover{color:#fff5cf;background:#234f42}
+.personal :focus-visible{outline:3px solid #78421e;outline-offset:2px}
+.personal .gallery-entry :focus-visible,.personal .first-journey :focus-visible{outline-color:#ffdf86}
+@container(max-width:26rem){
+  .gate-account .folio[aria-label="Account sections"]{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .personal-seals{grid-template-columns:minmax(0,1fr)}
+  .account-roll>div{padding:.52rem}
+  .account-roll dd{font-size:.93rem}
+  .gallery-entry .gallery-links a{display:flex;align-items:center;min-height:2.35rem}
+}
+@container(max-width:17rem){
+  .gate-account .folio[aria-label="Account sections"],.personal .account-roll{grid-template-columns:minmax(0,1fr)}
+  .account-roll>div:nth-child(even){border-left:0}
+  .gallery-entry .portrait-line{flex-wrap:wrap}
+}
+
+/* Saved inventory in Personal Chambers */
+.gate-account .pack summary {cursor:pointer;font-weight:bold}
+.pack-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:.65rem}
+.pack-grid .pack-item {display:flex;align-items:center;gap:.6rem;min-width:0;overflow-wrap:anywhere}
+.pack-grid .pack-item img {width:36px;height:36px;border-radius:4px;flex:none}
+.pack-grid .pack-item small {display:block;font-weight:normal}
+
+.guardian h1 a{font-size:clamp(2rem,5vw,4rem);background:none;aspect-ratio:auto;color:#ffe3a0;text-align:center}

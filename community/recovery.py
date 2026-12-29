@@ -1,4 +1,3 @@
-import settings
 """Saved-state review only. Never write a character or assume a login lock."""
 import json,os,time,math,threading
 from datetime import datetime,timezone
@@ -10,6 +9,7 @@ import gate,sheet
 
 SERVICES='/account/characters/'
 REVIEW=SERVICES+'recovery/'
+import settings
 LOOKUP=settings.metadata('recovery',{'maps':{},'zones':{}})
 COOLDOWN=max(1,int(os.getenv('FERNWEH_RECOVERY_HOURS','12')))*3600
 LIMITS=OrderedDict()
@@ -84,8 +84,13 @@ def services(a,query,classes,races):
     chars=query('CALL gate_roster(%s,%s)',identity)
     out='<p>Trapped beyond the familiar paths? Check your saved location and home before seeking help.</p>'
     if not chars:out+='<p>No characters on this account.</p>'
+    saved={}
+    if gate.config.IMPLEMENTATION=='one':
+        from backpack import snapshots
+        saved=snapshots(query,identity)
     for c in chars:
-        out+=gate.character_panel(c,classes,races,True)
+        out+=gate.character_panel(dict(c,owner_id=a["id"]),classes,races,True)
+        out+=saved.get(c["name"],"")
     return out+history(query,identity)
 
 def route(path,env,a,query,render,classes,races,headers):

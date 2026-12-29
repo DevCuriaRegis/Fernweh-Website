@@ -1,2 +1,0 @@
-# Realm-side reader only. No runtime dependencies for offline demonstration.
-PyMySQL==1.2.4

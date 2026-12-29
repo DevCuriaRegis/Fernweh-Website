@@ -1,0 +1,13 @@
+<section id="talentbook" aria-label="Talent Calculator">
+<div class="tcClasses" aria-label="Choose a class"></div>
+<div class="tcBanner">
+<div><h2 id="tcName">Talent Calculator</h2><div id="tcSplit"></div></div>
+<label>Target level <select id="tcLevel"></select></label>
+<div id="tcStats" aria-live="polite"></div>
+</div>
+<div class="tcTools"><button id="tcReset">Reset all</button><button id="tcShare">Copy build link</button><input readonly hidden id="tcLink" aria-label="Build link"><span id="tcMessage" role="status">Opening the talent scrolls…</span></div>
+<div id="tcForest"></div>
+<p class="tcGuide">Left-click or press Enter to invest. Right-click or press − to remove. Tap a talent to inspect it and use the plus and minus controls. Press Escape to close a tooltip.</p>
+<noscript>Enable JavaScript to plan a build.</noscript>
+</section>
+<div id="tcTip" hidden role="dialog" aria-label="Talent details"><div id="tcDetail"></div><div class="tcAdjust"><button aria-label="Remove one point">−</button><button aria-label="Invest one point">+</button><button>Close</button></div></div>

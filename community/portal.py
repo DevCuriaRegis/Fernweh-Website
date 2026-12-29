@@ -1,10 +1,13 @@
-import settings
 """Fernweh server-rendered portal. Serve only behind the supplied Caddy route."""
+import portraits,library,ledger,observatory,realm_common
 import declaration
+import realm_config as config, realm_modules as modules, realm_brand
 import gate
+from realm_adapter import adapter
 import security
 import recovery
-import post
+import post,lost
+import chronicle
 import hashlib
 import json
 import os
@@ -20,12 +23,12 @@ from http import HTTPStatus
 from pathlib import Path
 from urllib.parse import parse_qs, quote
 
-ROOT = settings.ROOT
-ORIGIN = settings.ORIGIN
+ROOT = Path(os.environ["FERNWEH_SITE"])
+ORIGIN = config.ORIGIN
 PAGES = {"/" + p.relative_to(ROOT).as_posix()[:-10]: p
          for p in ROOT.rglob("index.html") if not p.is_symlink()}
 BASE = PAGES["/armory/"].read_text()
-SHEET = PAGES["/armory/Vaelor/"].read_text().split('<div class="equipment frame">')[1].split('<small>')[0]
+SHEET = Path(__file__).with_name('slots.html').read_text()
 SLOTS = (0, 1, 2, 14, 4, 3, 18, 8, 9, 5, 6, 7, 10, 11, 12, 13, 15, 16, 17)
 RACES = {1:"Human", 2:"Orc", 3:"Dwarf", 4:"Night elf", 5:"Undead", 6:"Tauren",
          7:"Gnome", 8:"Troll", 10:"Blood elf", 11:"Draenei"}
@@ -37,11 +40,10 @@ attempts = OrderedDict()
 cached = (0, None)
 
 
+from forum_connection import portal_connection
+
 def query(sql, params=()):
-    import pymysql
-    with pymysql.connect(**settings.connection(), charset="utf8mb4", autocommit=True,
-                         connect_timeout=2, read_timeout=3, write_timeout=3,
-                         cursorclass=pymysql.cursors.DictCursor) as db:
+    with portal_connection() as db:
         with db.cursor() as cur:
             cur.execute(sql, params)
             return cur.fetchall()
@@ -49,20 +51,13 @@ def query(sql, params=()):
 
 def listening(port):
     try:
-        with socket.create_connection((settings.realm["probe_host"], port), timeout=0.4):
+        with socket.create_connection(("127.0.0.1", port), timeout=0.4):
             return True
     except OSError:
         return False
 
 
-def uptime_seconds(row, world):
-    age = row.get("seconds_up")
-    heartbeat = row.get("heartbeat")
-    if (not world or row["realmflags"] & 3 or age is None or heartbeat is None
-            or not 0 <= heartbeat <= age or age - heartbeat > 720):
-        return -1
-    return int(age)
-
+uptime_seconds=realm_common.uptime_seconds
 
 def clock_html(seconds):
     value = "Unavailable"
@@ -80,9 +75,9 @@ def status():
             return data[:-1] + (data[-1] + elapsed if data[-1] >= 0 else -1,)
         try:
             row, = query("SELECT * FROM portal_status")
-            auth, world = listening(settings.realm["auth_port"]), listening(settings.realm["world_port"])
+            auth, world = listening(config.AUTH_PORT), listening(config.WORLD_PORT)
             online = auth and world and not (row["realmflags"] & 3)
-            state = "Offline" if not online else "Restricted" if row["allowedSecurityLevel"] else "Online"
+            state = realm_common.classify(row,auth,world)
             result = (state, str(row["population"]) if online else "—",
                       datetime.now(timezone.utc).strftime("%H:%M:%S UTC"),
                       "Reachable" if auth else "Unreachable", "Reachable" if world else "Unreachable", str(row["bots"]) if online else "—", uptime_seconds(row, world))
@@ -94,13 +89,9 @@ def status():
 
 def chrome(page, info):
     state, count, checked, _, _, bots, seconds = info
-    if not settings.site["brand"]:
-        page=page.replace("<strong>Fernweh</strong><span>Development","<strong>"+settings.site["name"]+"</strong><span>Development")
-    if settings.site["registration"] is not True:
-        page=page.replace('href="/client/">Game access closed','href="/login/">Log In')
     return (page.replace('href="/client/">Game access closed', 'href="/account/">Create account')
             .replace('The Age of Nostalgia · Game access closed', 'The Age of Nostalgia · <a href="/realmstatus/">Realm Status</a>')
-            .replace('<strong>'+settings.site["name"]+'</strong><span>Development', f'<strong><a href="/realmstatus/">Fernweh</a></strong><span data-realm="state" data-state="{state}">{state}')
+            .replace('<strong>Fernweh</strong><span>Development', f'<strong><a href="/realmstatus/">Fernweh</a></strong><span data-realm="state" data-state="{state}">{state}')
             .replace('<dt>Players</dt><dd>Unavailable', f'<dt>Online</dt><dd data-realm="count">{count}')
             .replace('<dt>PlayerBots</dt><dd>Unavailable</dd>', f'<dt>PlayerBots</dt><dd data-realm="bots">{bots}</dd><dt>Uptime</dt>{clock_html(seconds)}')
             .replace('<dd>Never</dd>', f'<dd data-realm="checked">{checked}</dd>')
@@ -113,7 +104,7 @@ def chrome(page, info):
                      '</p><h2>Connect to Fernweh</h2><ol><li><a href="/account/">Create your account</a>.</li>'
                      '<li>Close the game and back up <code>realmlist.wtf</code> in your game folder.</li>'
                      '<li>Open the file in a text editor and replace the realm line with<br>'
-                     '<code>set realmlist @address@</code></li>'
+                     '<code>set realmlist fernweh.test</code></li>'
                      '<li>Save the file, run <code>Wow.exe</code> and sign in with your account name and password.</li></ol>'
                      '<p><a href="/realmstatus/">Check realm status</a>.')
             .replace('sample Armory', 'Armory')
@@ -124,12 +115,12 @@ def chrome(page, info):
             .replace('This publication keeps no visitor database or site access log.',
                      'To limit registration attempts, the portal keeps recent IP addresses in memory for up to ten minutes during active use.')
             .replace('The Armory shows fictional characters. No player accounts, private messages or live activity appear here.',
-                     'Anyone who knows a character’s full name can look up its Armory profile. It shows character names, levels, races, classes and equipment. Realm status shows aggregate activity. Registration stores your account name, creation time, salt and password verifier in the game database for the life of the account. Optional pending and verified addresses are stored privately for account services. Contact support about removal.'))
+                     'Anyone who knows a character’s full name can look up its Armory profile. It shows character names, levels, races, classes and equipment. Realm status shows aggregate activity. Registration stores your account name, creation time, salt and password verifier in the game database for the life of the account. Optional pending and verified addresses are stored privately for account services. The Royal Post keeps correspondence history for 30 days. Contact support about removal.'))
 
 
 def render(path, title, content):
-    page = BASE.replace('<title>Armory · ', '<title>'+escape(title)+' · ',1)
-    page = page.replace(ORIGIN + '/armory/', ORIGIN + path)
+    page = BASE.replace('Armory · Fernweh Realms', escape(title) + ' · Fernweh Realms')
+    page = page.replace('https://fernweh.test/armory/', ORIGIN + path)
     if path == "/account/":
         # A no-referrer form POST sends Origin: null. Retain the origin only on-site.
         page = page.replace("</head>", '<meta name="referrer" content="same-origin"></head>', 1)
@@ -144,7 +135,7 @@ def summary(c):
 
 
 import equipment as gear_ui
-import sheet
+import sheet,ascension
 import directory7
 import discovery
 import skills7
@@ -157,18 +148,47 @@ def equipment(items, gems=None):
     return gear_ui.equipment(items,SHEET,SLOTS,CLASSES,gems or {})
 
 
+import classbook,racebook
+def handbooks(book):
+    if classbook.RACES and classbook.DATA and book.BASE in PAGES:
+        try:return book.pages(PAGES[book.BASE].read_text())
+        except (KeyError,TypeError,ValueError,AttributeError,IndexError,StopIteration):
+            import logging
+            logging.warning('Check optional English guide catalogs')
+    return {}
+RACE_GUIDES=handbooks(racebook)
+CLASS_GUIDES=handbooks(classbook)
+try:
+    CALC_HTML=Path(__file__).with_name('talents.html').read_text() if '/guide/talents/' in PAGES else ''
+    CALC_JS=Path(__file__).with_name('talents.js').read_text()
+    CALC_CSS=Path(__file__).with_name('talents.css').read_bytes()
+    if sheet.TALENT_ISSUE:raise ValueError
+    expected=sheet.talent_pack.calculator(sheet.D,sheet.I)
+    if classbook.DATA!=expected:raise ValueError
+    CALC_DATA=json.dumps(expected,separators=(',',':')).encode()
+except (ValueError,OSError,KeyError,IndexError,TypeError):
+    CALC_HTML=CALC_JS=''
+    CALC_CSS=CALC_DATA=b''
+
 def gear_assets(path, env, start_response):
     icon = re.fullmatch(r"/armory/_icons/([a-z0-9_-]{1,127}\.png)",path)
     if path == '/armory/_gear.css':
         data, mime = ARMORY_CSS, 'text/css'
+    elif path=='/armory/_talents.json':
+        data,mime=CALC_DATA,'application/json'
+    elif path=='/armory/_races.css':
+        data,mime=racebook.CSS,'text/css'
+    elif path=='/armory/_classes.css':
+        data,mime=classbook.CSS,'text/css'
+    elif path=='/armory/_talents.css':
+        data,mime=CALC_CSS,'text/css'
     elif icon:
         try:
-            data = (Path(__file__).parent/'icons'/icon[1]).read_bytes()
+            data = (Path(os.environ['FERNWEH_CONFIG']).parent/'packs/icons'/icon[1]).read_bytes()
+            mime = 'image/png'
         except FileNotFoundError:
-            data=(ROOT/'media/medal.webp').read_bytes()
-            start_response('200 OK',[('Content-Type','image/webp'),('Content-Length',str(len(data)))])
-            return [b'' if env['REQUEST_METHOD']=='HEAD' else data]
-        mime = 'image/png'
+            data = (Path(__file__).resolve().parents[1]/'public/media/frame.webp').read_bytes()
+            mime = 'image/webp'
     else:
         return None
     start_response('200 OK', [('Content-Type',mime),('Content-Length',str(len(data))),
@@ -179,7 +199,8 @@ def gear_assets(path, env, start_response):
 DISCOVERY_JS=Path(__file__).with_name('discovery.js').read_text()
 
 def armory_page(page):
-    page=page.replace('</head>','<link rel="stylesheet" href="/armory/_gear.css?v=73"></head>')
+    page=page.replace('<div class="paper inside">','<div class="paper inside">'+ascension.NAV,1)
+    page=page.replace('</head>','<link rel="stylesheet" href="/armory/_gear.css?v=310"></head>')
     return 200,page.replace('</body>',f'<script>{DISCOVERY_JS}</script></body>')
 
 def search_page(raw):
@@ -190,6 +211,11 @@ def armory(path, env):
     direct = path[len('/armory/'):].rstrip('/')
     raw=env.get('QUERY_STRING','')
     args=dict(discovery.parse_qsl(raw,max_num_fields=24))
+    if direct in ('champions','compare') and path.endswith('/'):
+        compare=direct=='compare'
+        body=ascension.compare(query,args,CLASSES,RACES,ORIGIN) if compare else ascension.champions(query,args,CLASSES,RACES)
+        page=render(path,'Comparison Chamber' if compare else 'Hall of Champions','<div class="sheet6 discover7">'+body+'</div>')
+        return armory_page(page.replace('</body>',f'<script>{ARMORY_JS}</script></body>'))
     if not direct and (not args.get('q','').strip() or set(args)-{'q','section','__enter','__read','roster'}):
         return search_page(raw)
     group = re.fullmatch(r'(guild|arena)/([1-9][0-9]{0,9})',direct)
@@ -216,7 +242,7 @@ def armory(path, env):
     c = rows[0]
     body = f'<p class="center">{summary(c)}</p>'
     try:
-        gear = query("SELECT * FROM portal_gear_i5 WHERE guid=%s LIMIT 19", (c["guid"],))
+        gear = ascension.equipped(query,c['guid'])
     except Exception:
         try:
             gear = query("SELECT * FROM portal_gear WHERE guid=%s LIMIT 19", (c["guid"],))
@@ -229,6 +255,7 @@ def armory(path, env):
             gems = gear_ui.gem_names(query,gear)
         except Exception:
             gems = {}
+        ascension.enrich({i["slot"]:i for i in gear})
         body += equipment({i["slot"]:i for i in gear},gems)
     if gear is not None:
         try:
@@ -273,7 +300,7 @@ FORM = '''<form action="/account/" method="post">
 <p><label>Confirm password<br><input name="confirm" type="password" autocomplete="new-password" required></label></p>
 <h2 class="gilt">✉ The Royal Post</h2>
 <p><label>Email address (optional)<br><input type="email" name="email" autocomplete="email" maxlength="254"></label><br>
-<small>Save a pending address for My Account → Email. ''' + ('Sign in to request a letter.' if post.LIVE else 'Verification letters are paused.') + ''' You can play without verifying.</small></p>
+<small>Save a pending address for My Account → Royal Post. ''' + ('We’ll request a verification letter when you register.' if post.LIVE else 'Verification letters are paused.') + ''' You can play without verifying.</small></p>
 <button class="button">Create account</button></form>
 <p>Anyone who knows your character’s full name can view their equipment in the Armory. See <a href="/privacy/">Privacy</a>.</p>'''
 
@@ -294,7 +321,7 @@ def register(env):
         return 400, "Complete all three account fields."
     user, password, confirm = (form.get(k, [""])[0] for k in ("user","password","confirm"))
     user = user.strip()
-    if user.upper().startswith(settings.realm["bot_prefix"]):
+    if user.upper().startswith("FWBOT"):
         return 400, "That account prefix is reserved. Choose another name."
     if not 3 <= len(user) <= 16:
         return 400, "Your account name must be 3–16 characters long."
@@ -310,7 +337,7 @@ def register(env):
         return 429, "Too many attempts. Try again in ten minutes."
     salt, value = verifier(user, password)
     try:
-        query("CALL portal_register_public(%s,%s,%s)", (user.upper(), salt, value))
+        adapter.register(query,user,password,salt,value)
     except Exception as error:
         if error.args[:1] == (1062,):
             return 409, "Account could not be created. Try a different name."
@@ -320,8 +347,8 @@ def register(env):
             saved=post.register(query,user,post.address(email),env)
         except Exception:
             saved=False
-        note="Your address is pending verification." if saved else "Please add your address after signing in."
-        return 201, 'Your account is ready. '+note+' <a href="/login/">Sign in</a> and open My Account → Email. No letter has been sent. You can play now.'
+        note=saved or "Review your address after signing in."
+        return 201, 'Your account is ready. '+note+' <a href="/login/">Sign in</a> and open My Account → Royal Post. You can play now.'
     return 201, 'Your Burning Crusade account is ready. Sign in with your account name and password. <a href="/client/">Connect to Fernweh</a>.'
 
 
@@ -333,9 +360,10 @@ def route(path, env, info):
     method = env["REQUEST_METHOD"]
     if method not in ("GET", "HEAD") and not (method == "POST" and path == "/account/"):
         return 405, not_found()
+    if path == "/account/" and not config.get("registration"):
+        return (403 if method=="POST" else 200),render(path,"Registration closed",
+            '<p>'+escape(config.get("closure"))+'</p><a href="/login/">Sign in</a>')
     if path == "/account/":
-        if settings.site["registration"] is not True:
-            return 403,render(path,"Registration closed","<p>This realm is not accepting new accounts.</p>")
         code, message = register(env) if method == "POST" else (200, "")
         body = f'<p role="alert">{message}</p>' if message else ""
         return code, render(path, "Account created" if code == 201 else "Create account",
@@ -350,12 +378,57 @@ def route(path, env, info):
         return 503 if state == "Unavailable" else 200, render(path, "Realm Status", body)
     if path.startswith("/armory/"):
         return armory(path, env)
+    if path in RACE_GUIDES:
+        return 200,RACE_GUIDES[path]
+    if path=='/guide/' and RACE_GUIDES:
+        return 200,PAGES[path].read_text().replace('href="/guide/races/">Races</a></li>', 'href="/guide/races/">Races of Azeroth</a> · Ten racial guides, abilities and the <a href="/guide/races/#lineage">race and class selector</a></li>')
+    if path in CLASS_GUIDES:
+        return 200,CLASS_GUIDES[path]
+    if path=='/guide/talents/':
+        page=PAGES[path].read_text().replace('Talent trees','Talent Calculator').replace(' A calculator is planned.','')
+        page=page.replace('class="wrap columns"','class="wrap columns tcLayout"').replace('<p class="lead">',CALC_HTML+'<p class="lead">',1)
+        page=page.replace('</head>','<link rel="stylesheet" href="/armory/_talents.css?v=2"></head>')
+        return 200,page.replace('</body>','<script>'+CALC_JS+'</script></body>')
     if path in PAGES:
         return 200, PAGES[path].read_text()
     return 404, not_found()
 
 
+import forums
+import administration, foundry
+gate.ASSETS['/login/foundry.css']=('foundry.css','text/css')
+gate.ASSETS[administration.STYLE]=('administration.css','text/css')
+gate.ASSETS['/forums/forums.css']=('forums.css','text/css')
+
 def application(env, start_response):
+    requested=env['PATH_INFO']
+    if '//' in requested or not requested.startswith('/'):
+        start_response('404 Not Found',[('Cache-Control','private, no-store')])
+        return [b'']
+    with config.bind(modules.detect(query)):
+        writing=requested==foundry.PUBLISH and env.get('QUERY_STRING')=='foundry=1' and env['REQUEST_METHOD']=='POST'
+        if not writing and not modules.allowed(requested):
+            start_response('404 Not Found',[('Cache-Control','private, no-store'),('Content-Type','text/plain')])
+            return [b'Page unavailable.' if env['REQUEST_METHOD']!='HEAD' else b'']
+        if requested=='/login/realm-theme.css' and env['REQUEST_METHOD'] in ('GET','HEAD'):
+            return realm_brand.theme(env,start_response)
+        return portraits.handle(env,start_response,serve_portal)
+
+def serve_portal(env,start_response):
+    if env['REQUEST_METHOD'] in ('GET','HEAD') and env['PATH_INFO']=='/realm/calendar/export/':
+        return observatory.ical(env,start_response)
+    if env['REQUEST_METHOD'] in ('GET','HEAD') and re.fullmatch(r'/realm/(?:style|art/(?:status|census|chronicle|guilds|calendar|watch))/',env['PATH_INFO']):
+        return observatory.assets(env,start_response)
+    if env['REQUEST_METHOD'] in ('GET','HEAD') and re.fullmatch(r'/guide/professions/(?:script|style|data|art/(?:[0-9]{3}|merchant|guild|journal)-(?:96|300))/',env['PATH_INFO']):
+        return ledger.asset(env,start_response)
+    if env['PATH_INFO'] in ('/database/script/','/database/style/','/database/suggest/','/database/tip/') and env['REQUEST_METHOD'] in ('GET','HEAD'):
+        return library.asset(env,start_response)
+    if env['PATH_INFO']=='/armory/_suggest/' and env['REQUEST_METHOD'] in ('GET','HEAD'):
+        try:results=ascension.suggestions(query,dict(discovery.parse_qsl(env.get('QUERY_STRING',''),max_num_fields=3)))
+        except Exception:results=[]
+        payload=json.dumps(results).encode()
+        start_response('200 OK',[('Content-Type','application/json'),('Cache-Control','private, no-store'),('Content-Length',str(len(payload)))])
+        return [payload if env['REQUEST_METHOD']=='GET' else b'']
     if env["REQUEST_METHOD"] in ("GET","HEAD") and env["PATH_INFO"].startswith("/armory/_"):
         response = gear_assets(env["PATH_INFO"],env,start_response)
         if response is not None:
@@ -365,7 +438,8 @@ def application(env, start_response):
     headers=[]
     security.trim(query)
     principal=None
-    info = status()
+    raw_status = status()
+    info = observatory.population(raw_status)
     path = "/"
     try:
         path = env["PATH_INFO"].encode("latin1").decode("utf8")
@@ -376,13 +450,13 @@ def application(env, start_response):
         if path in ("/account", "/armory"):
             path += "/"
         if path == "/realmstatus/live/" and env["REQUEST_METHOD"] in ("GET", "HEAD"):
-            payload = json.dumps(dict(zip(("state","count","checked","auth","world","bots","seconds"),info))).encode()
+            payload = json.dumps(observatory.public_info(raw_status)).encode()
             start_response("200 OK", [("Content-Type","application/json"), ("Cache-Control","no-store"),
                                      ("Content-Length",str(len(payload))), ("X-Robots-Tag","noindex")])
             return [b"" if env["REQUEST_METHOD"] == "HEAD" else payload]
         method=env['REQUEST_METHOD']
-        private=path in (post.PATH,post.VERIFY,post.PREVIEW,'/login/','/logout/',gate.DASH,recovery.SERVICES,recovery.REVIEW,security.PATH,security.HISTORY)
-        secure=env.get('HTTP_X_FORWARDED_PROTO')=='https' and env.get('HTTP_HOST','').lower() in (settings.site['domain'],settings.site['domain']+':443')
+        private=path.startswith(administration.ROOT) or path in (portraits.GALLERY,library.ADMIN,ledger.ADMIN,observatory.ADMIN) or path.startswith(observatory.BASE) or path.startswith(ledger.BASE) or path.startswith(forums.ROOT) or path in post.LOST or path in (chronicle.DESK,post.PATH,post.VERIFY,post.PREVIEW,'/login/','/logout/',gate.DASH,gate.PREFERENCES,recovery.SERVICES,recovery.REVIEW,security.PATH,security.HISTORY)
+        secure=env.get('HTTP_X_FORWARDED_PROTO')=='https' and env.get('HTTP_HOST','').lower() in (config.HOST,config.HOST+':443')
         if private and not secure:
             code,page=403,'HTTPS required.'
         elif path=='/logout/' and method=='POST':
@@ -390,8 +464,35 @@ def application(env, start_response):
         else:
             if secure and gate.cookie(env,gate.COOKIE):
                 principal=gate.current(env,query,headers)
-            if path=='/login/' and method in ('GET','HEAD','POST'):
+            if ((path==foundry.PATH and method in ('GET','HEAD')) or
+                (path==foundry.PUBLISH and method=='POST' and env.get('QUERY_STRING')=='foundry=1')):
+                path=foundry.PATH
+                if method!='POST' and env.get('QUERY_STRING')=='export=1':
+                    return foundry.export(env,principal,start_response)
+                code,page=foundry.route(env,principal,query,headers,render,info)
+            elif path.startswith(administration.ROOT):
+                code,page=administration.route(path,env,principal,render,info)
+            elif path.startswith(observatory.BASE) or path in (observatory.ADMIN,'/realmstatus/','/realm'):
+                code,page=observatory.route('/realm/' if path in ('/realm','/realmstatus/') else path,env,principal,render,query,info,clock_html,headers)
+            elif path.startswith(ledger.BASE) or path==ledger.ADMIN:
+                code,page=ledger.route(path,env,principal,render,query)
+            elif path.startswith('/database/') or path==library.ADMIN:
+                code,page=library.route(path,env,principal,render)
+            elif path==portraits.GALLERY:
+                code,page=portraits.gallery(env,principal,render)
+            elif path.startswith(forums.ROOT) and method in ('GET','HEAD','POST'):
+                code,page=forums.route(path,env,principal,headers,render,portal_connection,CLASSES,RACES)
+            elif path==chronicle.DESK and method in ('GET','HEAD','POST'):
+                code,page=chronicle.desk(env,principal,headers,render) if principal else gate.redirect(headers,'/login/')
+            elif method in ('GET','HEAD') and (path in ('/','/news','/patches','/patches/') or path.startswith('/news/')):
+                if path in ('/news','/patches'):path+='/'
+                if not modules.enabled('news'):
+                    code,page=200,realm_brand.welcome(PAGES['/'].read_text())
+                else:code,page=chronicle.public(path,env,render,PAGES['/'].read_text() if path=='/' else '')
+            elif path=='/login/' and method in ('GET','HEAD','POST'):
                 code,page=gate.redirect(headers,gate.DASH) if principal else gate.login(env,query,headers)
+            elif path in post.LOST and method in ("GET","HEAD","POST"):
+                code,page=lost.route(path,env,query,headers,render,verifier)
             elif path in (post.PATH,post.VERIFY,post.PREVIEW) and method in ('GET','HEAD','POST'):
                 code,page=post.route(path,env,principal,query,headers,render)
             elif path in (security.PATH,security.HISTORY) and method in ('GET','POST','HEAD'):
@@ -409,6 +510,8 @@ def application(env, start_response):
                     code,page=recovery.route(path,env,principal,query,render,CLASSES,RACES,headers)
                 else:
                     code,page=gate.redirect(headers,'/login/')
+            elif path==gate.PREFERENCES and method in ('GET','HEAD'):
+                code,page=(200,gate.preferences(principal,env,query,render)) if principal else gate.redirect(headers,'/login/')
             elif path==gate.DASH and method in ('GET','HEAD'):
                 if principal:
                     code,page=200,gate.dashboard(principal,query,render,CLASSES,RACES)
@@ -428,33 +531,36 @@ def application(env, start_response):
     if code==303:
         start_response("303 See Other",headers+[("Cache-Control","private, no-store"),("Content-Length","0")])
         return [b""]
-    if path=='/login/' or principal:
+    if path==foundry.PATH:
         page=page.replace('</head>','<meta name="referrer" content="same-origin"></head>',1)
-    page=gate.navigation(chrome(page,info),env,principal)
+    elif path.startswith(administration.ROOT):
+        page=page.replace('</head>','<meta name="referrer" content="no-referrer"></head>',1)
+    elif path.startswith(forums.ROOT) or path in post.LOST or path=='/login/' or principal:
+        page=page.replace('</head>','<meta name="referrer" content="same-origin"></head>',1)
+    page=chrome(page,info).replace('href="/guide/talents/">Talent trees</a>','href="/guide/talents/">Talent Calculator</a>')
+    if config.IMPLEMENTATION=='one' and path=='/privacy/':
+        page=page.replace('salt and password verifier','salt, game credential hash and password verifier')
+    page=re.sub(r'<a href="/"[^>]*>Realm News</a>', '<a href="/news/topics/realm-news/">Realm News</a>', page)
+    page=page.replace('<nav aria-label="Highlights"><a href="/">News</a>', '<nav aria-label="Highlights"><a href="/">News</a><a href="/forums/">Forums</a>',1)
+    page=page.replace('<li><a href="/news/">News Archive</a></li>', '<li><a href="/news/">News Archive</a></li><li><a href="/forums/">Community Forums</a></li>')
+    page=page.replace('<li><a href="/achievements/">Achievements</a></li>', '<li><a href="/armory/champions/">Hall of Champions</a></li><li><a href="/armory/compare/">Compare Characters</a></li><li><a href="/achievements/">Achievements</a></li>')
+    import forum_events
+    if 'foundry.navigation' in env:
+        member,alerts=env['foundry.navigation']
+    else:
+        page,member,alerts=forum_events.navigation_context(page,path,principal) if modules.enabled('forums') else (page,None,'')
+    page=gate.navigation(page,env,principal,administration.access(principal,member),alerts)
+    if modules.enabled('library'):page=library.chrome(page,path,principal)
+    elif path.startswith(('/realm/','/guide/professions/')):page=page.replace('</head>','<link rel="stylesheet" href="/database/style/"></head>',1)
+    if modules.enabled('professions'):page=ledger.chrome(page,path,principal)
+    page=observatory.chrome(page,path,principal,info,raw_status)
+    page=portraits.finish(page,query)
     page, entrance_headers = declaration.wrap(page, env, path)
+    page=realm_brand.finish(page,path)
+    page=page.replace('</footer>', '<p>Adapted from <a href="https://github.com/DevCuriaRegis/Fernweh-Website">Fernweh Website</a> by Curia Regis and contributors. Preview adaptation · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · <a href="/credits.txt">Credits</a></p></footer>')
     entrance_headers+=headers
-    entrance_headers.append(("Content-Security-Policy",POLICY))
-    page=page.replace('@address@',settings.realm['address'])
-    if settings.site['name']!='Fernweh Realms':
-        page=page.replace('Fernweh Realms', settings.site['name']).replace('>Fernweh<','>'+settings.site['name']+'<')
-    if settings.site['registration'] is not True:
-        page=re.sub(r'<a([^>]*?)href="/account/">Create (?:an )?[Aa]ccount</a>',r'<a\1href="/login/">Log In</a>',page)
     data = page.encode()
     start_response(f"{code} {HTTPStatus(code).phrase}", entrance_headers + [
         ("Content-Type", "text/html; charset=utf-8"), ("Content-Length", str(len(data))),
-        ("Cache-Control", "private, no-store"), ("Vary","Cookie"), ("X-Robots-Tag", "noindex" if path.startswith(("/account","/armory","/login","/logout")) else "all")])
+        ("Cache-Control", "private, no-store"), ("Vary","Cookie"), ("X-Robots-Tag", "noindex" if path.startswith((administration.ROOT,"/account","/armory","/login","/logout")) else "all")])
     return [b"" if env["REQUEST_METHOD"] == "HEAD" else data]
-
-
-def content_policy():
-    import base64
-    import hashlib
-    def source(path):
-        content=Path(__file__).with_name(path).read_text().encode()
-        return "'sha256-"+base64.b64encode(hashlib.sha256(content).digest()).decode()+"'"
-    scripts=' '.join(source(name+'.js') for name in ('uptime','armory','discovery','gate','post','security','declaration'))
-    return ("default-src 'none'; img-src 'self'; font-src 'self'; style-src 'self' "
-            +source('declaration.css')+"; script-src "+scripts+
-            "; connect-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'")
-
-POLICY=content_policy()

@@ -1,0 +1,27 @@
+.vi{font-family:Georgia,serif;overflow-wrap:anywhere}
+.vi nav{display:flex;gap:6px;flex-wrap:wrap;align-items:center;border-block:3px double #8b6a36;padding:8px 0}
+.vi h3{clear:both}
+.vicards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(130px,100%),1fr));gap:9px}
+.vi .vicards a,.vi .vicards a:visited,.visum{background:radial-gradient(ellipse at top,#24483a,#061f19);padding:12px 7px;border:3px ridge #b18c47;color:#fbdc96;box-shadow:inset 0 0 14px #00140f,0 2px 3px #4323;text-align:center;text-decoration:none;font-weight:bold}
+.vi .vicards a:hover,.vi .vicards a:focus{color:white;border-color:#e4c27a}
+.vicards img,.craftIntro img{display:block;border:3px ridge #b18c47;box-shadow:0 3px 6px #3218;max-width:100%;height:auto;margin:0 auto 7px}
+.craftIntro{display:flow-root}
+.craftIntro img{float:left;width:min(44%,260px);margin:6px 16px 9px 0}
+.viControls,.vi fieldset{display:flex;gap:7px;flex-wrap:wrap;align-items:end;padding:10px;border:1px solid #967338;background:#784d1412}
+.vi label{font-size:14px;font-weight:bold;display:inline-flex;flex-direction:column;margin:4px;max-width:100%;min-width:0}
+.viControls label{flex:1 1 114px}
+.vi fieldset label{flex-direction:row}
+.vi select,.vi input{font:15px Georgia;padding:6px 4px;border:2px inset #b79a5f;background:#fff1c9;color:#25190f;width:100%;max-width:100%;min-width:0;box-sizing:border-box}
+.vi input[type=checkbox]{width:auto}
+.vi input:disabled{opacity:.5}
+.vi button{margin:4px 3px;padding:7px 10px}
+.vi summary{cursor:pointer;font-weight:bold}
+.vi details,.vi .craftLine{padding:8px 0;border-bottom:1px solid #92744677}
+.vihero{display:inline-flex;align-items:center;gap:6px;margin:6px}
+.visum{margin:12px 0;font-size:17px}
+.vistep{padding:11px 12px;margin:12px 0;background:#fff3c951;border:1px solid #946d36;border-left:4px double #88612f;box-shadow:0 2px 3px #3212}
+.vistep p{margin:6px 0}.vistep select{margin:6px 0}.vistep img{vertical-align:middle}
+.viGrade0,.viGrade1,.viGrade2,.viGrade3{background:#1b231c;padding:2px 6px;color:#ff9933}
+.viGrade1{color:#ffe14f}.viGrade2{color:#7fe066}.viGrade3{color:#bbb}
+@media(max-width:500px){.craftIntro img{width:100%;max-width:240px;float:none;margin:auto}.vi .vicards{grid-template-columns:1fr 1fr}.vi .vicards a{font-size:14px}}
+@media print{body *{visibility:hidden}#viapp,#viapp *{visibility:visible}#viapp{position:absolute;inset:0;background:white;color:black}#viapp button,#viapp label,#viapp .viControls,#viapp img,#viapp>p{display:none}#viapp .vistep{break-inside:avoid;padding:3px;margin:4px;background:white}#viapp .visum{color:black;background:white}}

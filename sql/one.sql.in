@@ -1,0 +1,1735 @@
+CREATE USER 'fernweb'@'localhost' IDENTIFIED VIA unix_socket;
+CREATE USER 'fernweb_views'@'localhost' ACCOUNT LOCK;
+CREATE USER 'fernweb_gate'@'localhost' ACCOUNT LOCK;
+CREATE USER 'fernweb_security'@'localhost' ACCOUNT LOCK;
+CREATE USER 'fernweb_review'@'localhost' ACCOUNT LOCK;
+CREATE USER 'arm3_fernportal'@'localhost' ACCOUNT LOCK;
+CREATE USER 'portrait_fernportal'@'localhost' ACCOUNT LOCK;
+/*M!999999\- enable the sandbox mode */ 
+
+/*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
+/*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
+/*!40101 SET @OLD_COLLATION_CONNECTION=@@COLLATION_CONNECTION */;
+/*!40101 SET NAMES utf8mb4 */;
+/*!40103 SET @OLD_TIME_ZONE=@@TIME_ZONE */;
+/*!40103 SET TIME_ZONE='+00:00' */;
+/*!40014 SET @OLD_UNIQUE_CHECKS=@@UNIQUE_CHECKS, UNIQUE_CHECKS=0 */;
+/*!40014 SET @OLD_FOREIGN_KEY_CHECKS=@@FOREIGN_KEY_CHECKS, FOREIGN_KEY_CHECKS=0 */;
+/*!40101 SET @OLD_SQL_MODE=@@SQL_MODE, SQL_MODE='NO_AUTO_VALUE_ON_ZERO' */;
+/*!40111 SET @OLD_SQL_NOTES=@@SQL_NOTES, SQL_NOTES=0 */;
+
+CREATE DATABASE `fernportal` /*!40100 DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci */;
+
+USE `fernportal`;
+
+CREATE DEFINER=fernweb_views@localhost SQL SECURITY DEFINER VIEW native_items AS
+SELECT guid,owner_guid,CAST(SUBSTRING_INDEX(SUBSTRING_INDEX(data,' ',4),' ',-1) AS UNSIGNED) AS itemEntry,CAST(SUBSTRING_INDEX(SUBSTRING_INDEX(data,' ',15),' ',-1) AS UNSIGNED) AS stackCount,
+ CAST(SUBSTRING_INDEX(SUBSTRING_INDEX(data,' ',59),' ',-1) AS UNSIGNED) AS durability,SUBSTRING_INDEX(SUBSTRING_INDEX(data,' ',55),' ',-33) AS enchantments,
+ IF(CAST(SUBSTRING_INDEX(SUBSTRING_INDEX(data,' ',57),' ',-1) AS UNSIGNED)>=2147483648,CAST(CAST(SUBSTRING_INDEX(SUBSTRING_INDEX(data,' ',57),' ',-1) AS UNSIGNED) AS SIGNED)-4294967296,CAST(CAST(SUBSTRING_INDEX(SUBSTRING_INDEX(data,' ',57),' ',-1) AS UNSIGNED) AS SIGNED)) AS randomPropertyId
+ FROM @CHARACTERS@.item_instance
+ WHERE TRIM(data) REGEXP '^([0-9]{1,10} ){59,}[0-9]{1,10}$';
+GRANT SELECT (guid,owner_guid,data) ON @CHARACTERS@.item_instance TO fernweb_views@localhost;
+GRANT SELECT ON fernportal.native_items TO arm3_fernportal@localhost;
+GRANT SELECT ON fernportal.native_items TO fernweb_views@localhost;
+
+DROP TABLE IF EXISTS `asc_arena_team`;
+/*!50001 DROP VIEW IF EXISTS `asc_arena_team`*/;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
+/*!50001 CREATE VIEW `asc_arena_team` AS SELECT
+ 1 AS `arenateamid`,
+  1 AS `BackgroundColor`,
+  1 AS `EmblemStyle`,
+  1 AS `EmblemColor`,
+  1 AS `BorderStyle`,
+  1 AS `BorderColor` */;
+SET character_set_client = @saved_cs_client;
+DROP TABLE IF EXISTS `asc_awards`;
+/*!50001 DROP VIEW IF EXISTS `asc_awards`*/;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
+/*!50001 CREATE VIEW `asc_awards` AS SELECT
+ 1 AS `guid`,
+  1 AS `ID`,
+  1 AS `title`,
+  1 AS `description`,
+  1 AS `category`,
+  1 AS `Points`,
+  1 AS `IconID`,
+  1 AS `earned` */;
+SET character_set_client = @saved_cs_client;
+DROP TABLE IF EXISTS `asc_gear`;
+/*!50001 DROP VIEW IF EXISTS `asc_gear`*/;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
+/*!50001 CREATE VIEW `asc_gear` AS SELECT
+ 1 AS `guid`,
+  1 AS `slot`,
+  1 AS `entry`,
+  1 AS `name`,
+  1 AS `ItemLevel`,
+  1 AS `displayid`,
+  1 AS `Quality`,
+  1 AS `class`,
+  1 AS `subclass`,
+  1 AS `InventoryType`,
+  1 AS `AllowableClass`,
+  1 AS `RequiredLevel`,
+  1 AS `armor`,
+  1 AS `block`,
+  1 AS `delay`,
+  1 AS `holy_res`,
+  1 AS `fire_res`,
+  1 AS `nature_res`,
+  1 AS `frost_res`,
+  1 AS `shadow_res`,
+  1 AS `arcane_res`,
+  1 AS `itemset`,
+  1 AS `MaxDurability`,
+  1 AS `socketBonus`,
+  1 AS `GemProperties`,
+  1 AS `stat_type1`,
+  1 AS `stat_type2`,
+  1 AS `stat_type3`,
+  1 AS `stat_type4`,
+  1 AS `stat_type5`,
+  1 AS `stat_type6`,
+  1 AS `stat_type7`,
+  1 AS `stat_type8`,
+  1 AS `stat_type9`,
+  1 AS `stat_type10`,
+  1 AS `stat_value1`,
+  1 AS `stat_value2`,
+  1 AS `stat_value3`,
+  1 AS `stat_value4`,
+  1 AS `stat_value5`,
+  1 AS `stat_value6`,
+  1 AS `stat_value7`,
+  1 AS `stat_value8`,
+  1 AS `stat_value9`,
+  1 AS `stat_value10`,
+  1 AS `dmg_min1`,
+  1 AS `dmg_min2`,
+  1 AS `dmg_min3`,
+  1 AS `dmg_min4`,
+  1 AS `dmg_min5`,
+  1 AS `dmg_max1`,
+  1 AS `dmg_max2`,
+  1 AS `dmg_max3`,
+  1 AS `dmg_max4`,
+  1 AS `dmg_max5`,
+  1 AS `dmg_type1`,
+  1 AS `dmg_type2`,
+  1 AS `dmg_type3`,
+  1 AS `dmg_type4`,
+  1 AS `dmg_type5`,
+  1 AS `socketColor_1`,
+  1 AS `socketColor_2`,
+  1 AS `socketColor_3`,
+  1 AS `spellid_1`,
+  1 AS `spellid_2`,
+  1 AS `spellid_3`,
+  1 AS `spellid_4`,
+  1 AS `spellid_5`,
+  1 AS `spelltrigger_1`,
+  1 AS `spelltrigger_2`,
+  1 AS `spelltrigger_3`,
+  1 AS `spelltrigger_4`,
+  1 AS `spelltrigger_5`,
+  1 AS `durability`,
+  1 AS `enchantments`,
+  1 AS `bonding`,
+  1 AS `RequiredSkill`,
+  1 AS `RequiredSkillRank`,
+  1 AS `randomPropertyId` */;
+SET character_set_client = @saved_cs_client;
+DROP TABLE IF EXISTS `asc_guild`;
+/*!50001 DROP VIEW IF EXISTS `asc_guild`*/;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
+/*!50001 CREATE VIEW `asc_guild` AS SELECT
+ 1 AS `guildid`,
+  1 AS `BackgroundColor`,
+  1 AS `EmblemStyle`,
+  1 AS `EmblemColor`,
+  1 AS `BorderStyle`,
+  1 AS `BorderColor` */;
+SET character_set_client = @saved_cs_client;
+DROP TABLE IF EXISTS `asc_identity`;
+/*!50001 DROP VIEW IF EXISTS `asc_identity`*/;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
+/*!50001 CREATE VIEW `asc_identity` AS SELECT
+ 1 AS `guid`,
+  1 AS `totalKills`,
+  1 AS `knownTitles`,
+  1 AS `spellCritPct`,
+  1 AS `registered_bot`,
+  1 AS `eligible` */;
+SET character_set_client = @saved_cs_client;
+DROP TABLE IF EXISTS `forum_boards`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8mb4 */;
+CREATE TABLE `forum_boards` (
+  `id` int(11) NOT NULL,
+  `section_id` int(11) NOT NULL,
+  `parent_id` int(11) DEFAULT NULL,
+  `label` varchar(100) DEFAULT NULL,
+  `sort_key` int(11) DEFAULT NULL,
+  `official` tinyint(4) DEFAULT 0,
+  `private` tinyint(4) DEFAULT 0,
+  `archived` tinyint(4) DEFAULT 0,
+  `summary` varchar(500) DEFAULT '',
+  `policy` text DEFAULT NULL,
+  `counted` tinyint(4) DEFAULT 1,
+  `readonly_mode` tinyint(4) DEFAULT 0,
+  PRIMARY KEY (`id`),
+  KEY `section_id` (`section_id`),
+  KEY `parent_id` (`parent_id`),
+  CONSTRAINT `forum_boards_ibfk_1` FOREIGN KEY (`section_id`) REFERENCES `forum_sections` (`id`),
+  CONSTRAINT `forum_boards_ibfk_2` FOREIGN KEY (`parent_id`) REFERENCES `forum_boards` (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+DROP TABLE IF EXISTS `forum_boxes`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8mb4 */;
+CREATE TABLE `forum_boxes` (
+  `id` bigint(20) NOT NULL,
+  `owner_id` int(10) unsigned NOT NULL,
+  `hero` int(10) unsigned DEFAULT NULL,
+  `label` varchar(48) DEFAULT NULL,
+  `folder` varchar(12) DEFAULT NULL,
+  `seen` bigint(20) DEFAULT 0,
+  `last_in` bigint(20) DEFAULT 0,
+  `last_out` bigint(20) DEFAULT 0,
+  `cut` bigint(20) DEFAULT 0,
+  PRIMARY KEY (`id`,`owner_id`),
+  KEY `owner_id` (`owner_id`,`folder`,`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+DROP TABLE IF EXISTS `forum_cases`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8mb4 */;
+CREATE TABLE `forum_cases` (
+  `id` bigint(20) NOT NULL AUTO_INCREMENT,
+  `kind` varchar(12) DEFAULT NULL,
+  `ref` bigint(20) DEFAULT NULL,
+  `reporter` int(10) unsigned DEFAULT NULL,
+  `reason` text DEFAULT NULL,
+  `created` bigint(20) DEFAULT NULL,
+  `handler` int(10) unsigned DEFAULT NULL,
+  `stage` varchar(25) DEFAULT NULL,
+  `notes` text DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `kind` (`kind`,`ref`,`reporter`),
+  KEY `stage` (`stage`,`created`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+DROP TABLE IF EXISTS `forum_config`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8mb4 */;
+CREATE TABLE `forum_config` (
+  `id` int(11) NOT NULL,
+  `prefs` text NOT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+DROP TABLE IF EXISTS `forum_dialogs`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8mb4 */;
+CREATE TABLE `forum_dialogs` (
+  `id` bigint(20) NOT NULL AUTO_INCREMENT,
+  `subject` varchar(120) DEFAULT NULL,
+  `updated` bigint(20) DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  KEY `updated` (`updated`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+DROP TABLE IF EXISTS `forum_events`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8mb4 */;
+CREATE TABLE `forum_events` (
+  `id` bigint(20) NOT NULL AUTO_INCREMENT,
+  `owner_id` int(10) unsigned DEFAULT NULL,
+  `kind` varchar(20) DEFAULT NULL,
+  `ref` bigint(20) DEFAULT NULL,
+  `sender` int(10) unsigned DEFAULT NULL,
+  `created` bigint(20) DEFAULT NULL,
+  `seen` tinyint(4) DEFAULT 0,
+  `batch` bigint(20) DEFAULT 0,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `owner_id_2` (`owner_id`,`kind`,`ref`),
+  KEY `owner_id` (`owner_id`,`seen`,`id`),
+  KEY `batch` (`batch`,`seen`,`created`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+DROP TABLE IF EXISTS `forum_letters`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8mb4 */;
+CREATE TABLE `forum_letters` (
+  `id` bigint(20) NOT NULL AUTO_INCREMENT,
+  `dialog` bigint(20) DEFAULT NULL,
+  `sender` int(10) unsigned DEFAULT NULL,
+  `hero` int(10) unsigned DEFAULT NULL,
+  `label` varchar(48) DEFAULT NULL,
+  `body` text DEFAULT NULL,
+  `created` bigint(20) DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  KEY `dialog` (`dialog`,`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+DROP TABLE IF EXISTS `forum_log`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8mb4 */;
+CREATE TABLE `forum_log` (
+  `id` bigint(20) NOT NULL AUTO_INCREMENT,
+  `actor` int(10) unsigned DEFAULT NULL,
+  `alias` varchar(64) DEFAULT NULL,
+  `verb` varchar(50) DEFAULT NULL,
+  `subject` varchar(128) DEFAULT NULL,
+  `stamp` bigint(20) DEFAULT NULL,
+  `reason` text DEFAULT NULL,
+  `changes` text DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  KEY `actor` (`actor`,`stamp`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+DROP TABLE IF EXISTS `forum_marks`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8mb4 */;
+CREATE TABLE `forum_marks` (
+  `owner_id` int(10) unsigned NOT NULL,
+  `kind` varchar(12) NOT NULL,
+  `ref` bigint(20) NOT NULL,
+  `marker` bigint(20) DEFAULT NULL,
+  PRIMARY KEY (`owner_id`,`kind`,`ref`),
+  KEY `kind` (`kind`,`ref`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+DROP TABLE IF EXISTS `forum_members`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8mb4 */;
+CREATE TABLE `forum_members` (
+  `owner_id` int(10) unsigned NOT NULL,
+  `preferred` int(10) unsigned DEFAULT NULL,
+  `staff` tinyint(4) DEFAULT 0,
+  `last_write` bigint(20) DEFAULT 0,
+  `last_report` bigint(20) DEFAULT 0,
+  PRIMARY KEY (`owner_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+DROP TABLE IF EXISTS `forum_mutes`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8mb4 */;
+CREATE TABLE `forum_mutes` (
+  `id` bigint(20) NOT NULL AUTO_INCREMENT,
+  `owner_id` int(10) unsigned DEFAULT NULL,
+  `person` int(10) unsigned DEFAULT NULL,
+  `kind` varchar(12) DEFAULT NULL,
+  `label` varchar(48) DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `owner_id` (`owner_id`,`person`,`kind`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+DROP TABLE IF EXISTS `forum_penalties`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8mb4 */;
+CREATE TABLE `forum_penalties` (
+  `id` bigint(20) NOT NULL AUTO_INCREMENT,
+  `owner_id` int(10) unsigned DEFAULT NULL,
+  `actor` int(10) unsigned DEFAULT NULL,
+  `kind` varchar(20) DEFAULT NULL,
+  `label` varchar(64) DEFAULT NULL,
+  `reason` text DEFAULT NULL,
+  `created` bigint(20) DEFAULT NULL,
+  `until_at` bigint(20) DEFAULT NULL,
+  `revoked` bigint(20) DEFAULT 0,
+  `appeal` text DEFAULT NULL,
+  `verdict` text DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  KEY `owner_id` (`owner_id`,`revoked`,`until_at`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+DROP TABLE IF EXISTS `forum_people`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8mb4 */;
+CREATE TABLE `forum_people` (
+  `owner_id` int(10) unsigned NOT NULL,
+  `joined` bigint(20) DEFAULT NULL,
+  `active_at` bigint(20) DEFAULT NULL,
+  `grade` int(11) DEFAULT 1,
+  `board` int(11) DEFAULT 0,
+  `prefs` text DEFAULT NULL,
+  `signature_off` tinyint(4) DEFAULT 0,
+  `acknowledged` char(64) DEFAULT NULL,
+  `last_pm` bigint(20) DEFAULT 0,
+  `mail_key` char(64) DEFAULT NULL,
+  `last_mail` bigint(20) DEFAULT 0,
+  PRIMARY KEY (`owner_id`),
+  KEY `active_at` (`active_at`),
+  KEY `grade` (`grade`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+DROP TABLE IF EXISTS `forum_posts`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8mb4 */;
+CREATE TABLE `forum_posts` (
+  `id` bigint(20) NOT NULL AUTO_INCREMENT,
+  `thread_id` bigint(20) NOT NULL,
+  `owner_id` int(10) unsigned NOT NULL,
+  `hero` int(10) unsigned NOT NULL,
+  `portrait` text NOT NULL,
+  `official` tinyint(4) NOT NULL,
+  `body` text NOT NULL,
+  `created` bigint(20) NOT NULL,
+  `edited` bigint(20) DEFAULT NULL,
+  `hidden` tinyint(4) DEFAULT 0,
+  `badge` int(11) DEFAULT 0,
+  `mod_edit` varchar(500) DEFAULT '',
+  `rich` tinyint(4) DEFAULT 1,
+  PRIMARY KEY (`id`),
+  KEY `thread_id` (`thread_id`,`hidden`,`id`),
+  KEY `owner_id` (`owner_id`,`hero`),
+  CONSTRAINT `forum_posts_ibfk_1` FOREIGN KEY (`thread_id`) REFERENCES `forum_threads` (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+DROP TABLE IF EXISTS `forum_profiles`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8mb4 */;
+CREATE TABLE `forum_profiles` (
+  `owner_id` int(10) unsigned NOT NULL,
+  `hero` int(10) unsigned NOT NULL,
+  `signature` text DEFAULT NULL,
+  `visible` tinyint(4) DEFAULT 1,
+  PRIMARY KEY (`owner_id`,`hero`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+DROP TABLE IF EXISTS `forum_reports`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8mb4 */;
+CREATE TABLE `forum_reports` (
+  `post_id` bigint(20) NOT NULL,
+  `owner_id` int(10) unsigned NOT NULL,
+  `reason` varchar(500) DEFAULT NULL,
+  `created` bigint(20) DEFAULT NULL,
+  `closed` tinyint(4) DEFAULT 0,
+  PRIMARY KEY (`post_id`,`owner_id`),
+  CONSTRAINT `forum_reports_ibfk_1` FOREIGN KEY (`post_id`) REFERENCES `forum_posts` (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+DROP TABLE IF EXISTS `forum_roster`;
+/*!50001 DROP VIEW IF EXISTS `forum_roster`*/;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
+/*!50001 CREATE VIEW `forum_roster` AS SELECT
+ 1 AS `guid`,
+  1 AS `name`,
+  1 AS `race`,
+  1 AS `class`,
+  1 AS `level`,
+  1 AS `owner_id`,
+  1 AS `gender`,
+  1 AS `guild` */;
+SET character_set_client = @saved_cs_client;
+DROP TABLE IF EXISTS `forum_sections`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8mb4 */;
+CREATE TABLE `forum_sections` (
+  `id` int(11) NOT NULL,
+  `label` varchar(100) DEFAULT NULL,
+  `sort_key` int(11) DEFAULT NULL,
+  `private` tinyint(4) DEFAULT 0,
+  `archived` tinyint(4) DEFAULT 0,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+DROP TABLE IF EXISTS `forum_threads`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8mb4 */;
+CREATE TABLE `forum_threads` (
+  `id` bigint(20) NOT NULL AUTO_INCREMENT,
+  `board_id` int(11) NOT NULL,
+  `title` varchar(128) NOT NULL,
+  `locked` tinyint(4) DEFAULT 0,
+  `pinned` tinyint(4) DEFAULT 0,
+  `hidden` tinyint(4) DEFAULT 0,
+  `global_news` tinyint(4) DEFAULT 0,
+  `merged` bigint(20) DEFAULT 0,
+  PRIMARY KEY (`id`),
+  KEY `board_id` (`board_id`),
+  CONSTRAINT `forum_threads_ibfk_1` FOREIGN KEY (`board_id`) REFERENCES `forum_boards` (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+DROP TABLE IF EXISTS `invitations`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8mb4 */;
+CREATE TABLE `invitations` (
+  `digest` binary(32) NOT NULL,
+  `expires` datetime NOT NULL,
+  `state` enum('open','pending','used') NOT NULL DEFAULT 'open',
+  `player` varchar(16) CHARACTER SET ascii COLLATE ascii_general_ci DEFAULT NULL,
+  `marker` char(64) CHARACTER SET ascii COLLATE ascii_bin DEFAULT NULL,
+  `claimed` datetime DEFAULT NULL,
+  PRIMARY KEY (`digest`),
+  KEY `state` (`state`,`expires`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+DROP TABLE IF EXISTS `portal_characters`;
+/*!50001 DROP VIEW IF EXISTS `portal_characters`*/;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
+/*!50001 CREATE VIEW `portal_characters` AS SELECT
+ 1 AS `guid`,
+  1 AS `name`,
+  1 AS `race`,
+  1 AS `class`,
+  1 AS `level` */;
+SET character_set_client = @saved_cs_client;
+DROP TABLE IF EXISTS `portal_gear`;
+/*!50001 DROP VIEW IF EXISTS `portal_gear`*/;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
+/*!50001 CREATE VIEW `portal_gear` AS SELECT
+ 1 AS `guid`,
+  1 AS `slot`,
+  1 AS `name`,
+  1 AS `ItemLevel` */;
+SET character_set_client = @saved_cs_client;
+DROP TABLE IF EXISTS `portal_gear_i5`;
+/*!50001 DROP VIEW IF EXISTS `portal_gear_i5`*/;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
+/*!50001 CREATE VIEW `portal_gear_i5` AS SELECT
+ 1 AS `guid`,
+  1 AS `slot`,
+  1 AS `entry`,
+  1 AS `name`,
+  1 AS `ItemLevel`,
+  1 AS `displayid`,
+  1 AS `Quality`,
+  1 AS `class`,
+  1 AS `subclass`,
+  1 AS `InventoryType`,
+  1 AS `AllowableClass`,
+  1 AS `RequiredLevel`,
+  1 AS `armor`,
+  1 AS `block`,
+  1 AS `delay`,
+  1 AS `holy_res`,
+  1 AS `fire_res`,
+  1 AS `nature_res`,
+  1 AS `frost_res`,
+  1 AS `shadow_res`,
+  1 AS `arcane_res`,
+  1 AS `itemset`,
+  1 AS `MaxDurability`,
+  1 AS `socketBonus`,
+  1 AS `GemProperties`,
+  1 AS `stat_type1`,
+  1 AS `stat_type2`,
+  1 AS `stat_type3`,
+  1 AS `stat_type4`,
+  1 AS `stat_type5`,
+  1 AS `stat_type6`,
+  1 AS `stat_type7`,
+  1 AS `stat_type8`,
+  1 AS `stat_type9`,
+  1 AS `stat_type10`,
+  1 AS `stat_value1`,
+  1 AS `stat_value2`,
+  1 AS `stat_value3`,
+  1 AS `stat_value4`,
+  1 AS `stat_value5`,
+  1 AS `stat_value6`,
+  1 AS `stat_value7`,
+  1 AS `stat_value8`,
+  1 AS `stat_value9`,
+  1 AS `stat_value10`,
+  1 AS `dmg_min1`,
+  1 AS `dmg_min2`,
+  1 AS `dmg_min3`,
+  1 AS `dmg_min4`,
+  1 AS `dmg_min5`,
+  1 AS `dmg_max1`,
+  1 AS `dmg_max2`,
+  1 AS `dmg_max3`,
+  1 AS `dmg_max4`,
+  1 AS `dmg_max5`,
+  1 AS `dmg_type1`,
+  1 AS `dmg_type2`,
+  1 AS `dmg_type3`,
+  1 AS `dmg_type4`,
+  1 AS `dmg_type5`,
+  1 AS `socketColor_1`,
+  1 AS `socketColor_2`,
+  1 AS `socketColor_3`,
+  1 AS `spellid_1`,
+  1 AS `spellid_2`,
+  1 AS `spellid_3`,
+  1 AS `spellid_4`,
+  1 AS `spellid_5`,
+  1 AS `spelltrigger_1`,
+  1 AS `spelltrigger_2`,
+  1 AS `spelltrigger_3`,
+  1 AS `spelltrigger_4`,
+  1 AS `spelltrigger_5`,
+  1 AS `durability`,
+  1 AS `enchantments` */;
+SET character_set_client = @saved_cs_client;
+DROP TABLE IF EXISTS `portal_gems_i5`;
+/*!50001 DROP VIEW IF EXISTS `portal_gems_i5`*/;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
+/*!50001 CREATE VIEW `portal_gems_i5` AS SELECT
+ 1 AS `entry`,
+  1 AS `name` */;
+SET character_set_client = @saved_cs_client;
+DROP TABLE IF EXISTS `portal_status`;
+/*!50001 DROP VIEW IF EXISTS `portal_status`*/;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
+/*!50001 CREATE VIEW `portal_status` AS SELECT
+ 1 AS `realmflags`,
+  1 AS `allowedSecurityLevel`,
+  1 AS `seconds_up`,
+  1 AS `heartbeat`,
+  1 AS `population`,
+  1 AS `bots` */;
+SET character_set_client = @saved_cs_client;
+DROP TABLE IF EXISTS `portrait_features`;
+/*!50001 DROP VIEW IF EXISTS `portrait_features`*/;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
+/*!50001 CREATE VIEW `portrait_features` AS SELECT
+ 1 AS `guid`,
+  1 AS `race`,
+  1 AS `class`,
+  1 AS `level`,
+  1 AS `gender`,
+  1 AS `skin`,
+  1 AS `face`,
+  1 AS `hairstyle`,
+  1 AS `hair_color`,
+  1 AS `facial_hair` */;
+SET character_set_client = @saved_cs_client;
+DROP TABLE IF EXISTS `recovery_history`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8mb4 */;
+CREATE TABLE `recovery_history` (
+  `event_id` bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+  `owner_id` int(10) unsigned NOT NULL,
+  `character_guid` int(10) unsigned NOT NULL,
+  `character_name` varchar(12) NOT NULL,
+  `recorded` bigint(20) unsigned NOT NULL,
+  `from_area` int(10) unsigned NOT NULL,
+  `home_area` int(10) unsigned DEFAULT NULL,
+  `outcome` varchar(24) NOT NULL,
+  `request_key` binary(32) NOT NULL,
+  `minute_slot` bigint(20) unsigned NOT NULL,
+  PRIMARY KEY (`event_id`),
+  UNIQUE KEY `request_key` (`request_key`),
+  UNIQUE KEY `per_minute` (`owner_id`,`character_guid`,`minute_slot`),
+  KEY `by_owner` (`owner_id`,`event_id`),
+  KEY `by_character` (`character_guid`,`outcome`,`recorded`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+DROP TABLE IF EXISTS `security_events`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8mb4 */;
+CREATE TABLE `security_events` (
+  `seq` bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+  `owner_id` int(10) unsigned NOT NULL,
+  `recorded` bigint(20) unsigned NOT NULL,
+  `kind` varchar(24) NOT NULL,
+  `device` varchar(64) NOT NULL,
+  PRIMARY KEY (`seq`),
+  KEY `recent` (`owner_id`,`seq`),
+  KEY `expiry` (`recorded`)
+) ENGINE=InnoDB  DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+DROP TABLE IF EXISTS `sheet_arena`;
+/*!50001 DROP VIEW IF EXISTS `sheet_arena`*/;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
+/*!50001 CREATE VIEW `sheet_arena` AS SELECT
+ 1 AS `guid`,
+  1 AS `name`,
+  1 AS `type`,
+  1 AS `personal_rating`,
+  1 AS `played_season`,
+  1 AS `wons_season`,
+  1 AS `rating` */;
+SET character_set_client = @saved_cs_client;
+DROP TABLE IF EXISTS `sheet_competition`;
+/*!50001 DROP VIEW IF EXISTS `sheet_competition`*/;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
+/*!50001 CREATE VIEW `sheet_competition` AS SELECT
+ 1 AS `guid`,
+  1 AS `name`,
+  1 AS `class`,
+  1 AS `race`,
+  1 AS `level`,
+  1 AS `gender`,
+  1 AS `arenateamid`,
+  1 AS `team`,
+  1 AS `type`,
+  1 AS `captain`,
+  1 AS `rating`,
+  1 AS `placing`,
+  1 AS `games_week`,
+  1 AS `wins_week`,
+  1 AS `games_season`,
+  1 AS `wins_season`,
+  1 AS `personal_rating`,
+  1 AS `played_week`,
+  1 AS `wons_week`,
+  1 AS `played_season`,
+  1 AS `wons_season` */;
+SET character_set_client = @saved_cs_client;
+DROP TABLE IF EXISTS `sheet_directory`;
+/*!50001 DROP VIEW IF EXISTS `sheet_directory`*/;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
+/*!50001 CREATE VIEW `sheet_directory` AS SELECT
+ 1 AS `guid`,
+  1 AS `name`,
+  1 AS `class`,
+  1 AS `level`,
+  1 AS `race`,
+  1 AS `gender`,
+  1 AS `guildid`,
+  1 AS `guild`,
+  1 AS `rank`,
+  1 AS `rname`,
+  1 AS `createdate`,
+  1 AS `master` */;
+SET character_set_client = @saved_cs_client;
+DROP TABLE IF EXISTS `sheet_guild`;
+/*!50001 DROP VIEW IF EXISTS `sheet_guild`*/;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
+/*!50001 CREATE VIEW `sheet_guild` AS SELECT
+ 1 AS `guid`,
+  1 AS `name`,
+  1 AS `level`,
+  1 AS `class`,
+  1 AS `guildid`,
+  1 AS `guild`,
+  1 AS `rname` */;
+SET character_set_client = @saved_cs_client;
+DROP TABLE IF EXISTS `sheet_identity`;
+/*!50001 DROP VIEW IF EXISTS `sheet_identity`*/;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
+/*!50001 CREATE VIEW `sheet_identity` AS SELECT
+ 1 AS `guid`,
+  1 AS `gender`,
+  1 AS `chosenTitle`,
+  1 AS `logout_time`,
+  1 AS `health`,
+  1 AS `power1`,
+  1 AS `power2`,
+  1 AS `power4`,
+  1 AS `str`,
+  1 AS `agi`,
+  1 AS `sta`,
+  1 AS `inte`,
+  1 AS `spi`,
+  1 AS `spec_count`,
+  1 AS `active_spec` */;
+SET character_set_client = @saved_cs_client;
+DROP TABLE IF EXISTS `sheet_reputation`;
+/*!50001 DROP VIEW IF EXISTS `sheet_reputation`*/;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
+/*!50001 CREATE VIEW `sheet_reputation` AS SELECT
+ 1 AS `guid`,
+  1 AS `faction`,
+  1 AS `standing`,
+  1 AS `flags` */;
+SET character_set_client = @saved_cs_client;
+DROP TABLE IF EXISTS `sheet_skills`;
+/*!50001 DROP VIEW IF EXISTS `sheet_skills`*/;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
+/*!50001 CREATE VIEW `sheet_skills` AS SELECT
+ 1 AS `guid`,
+  1 AS `skill`,
+  1 AS `value`,
+  1 AS `max` */;
+SET character_set_client = @saved_cs_client;
+DROP TABLE IF EXISTS `sheet_snapshot`;
+/*!50001 DROP VIEW IF EXISTS `sheet_snapshot`*/;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
+/*!50001 CREATE VIEW `sheet_snapshot` AS SELECT
+ 1 AS `guid`,
+  1 AS `maxhealth`,
+  1 AS `maxpower1`,
+  1 AS `maxpower4`,
+  1 AS `strength`,
+  1 AS `agility`,
+  1 AS `stamina`,
+  1 AS `intellect`,
+  1 AS `spirit`,
+  1 AS `armor`,
+  1 AS `resFire`,
+  1 AS `resFrost`,
+  1 AS `resNature`,
+  1 AS `resShadow`,
+  1 AS `resArcane`,
+  1 AS `blockPct`,
+  1 AS `dodgePct`,
+  1 AS `parryPct`,
+  1 AS `critPct`,
+  1 AS `rangedCritPct`,
+  1 AS `attackPower`,
+  1 AS `rangedAttackPower`,
+  1 AS `spellPower` */;
+SET character_set_client = @saved_cs_client;
+DROP TABLE IF EXISTS `sheet_spell`;
+/*!50001 DROP VIEW IF EXISTS `sheet_spell`*/;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
+/*!50001 CREATE VIEW `sheet_spell` AS SELECT
+ 1 AS `guid`,
+  1 AS `spell`,
+  1 AS `disabled` */;
+SET character_set_client = @saved_cs_client;
+DROP TABLE IF EXISTS `sheet_talent`;
+/*!50001 DROP VIEW IF EXISTS `sheet_talent`*/;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
+/*!50001 CREATE VIEW `sheet_talent` AS SELECT
+ 1 AS `guid`,
+  1 AS `spell`,
+  1 AS `spec` */;
+SET character_set_client = @saved_cs_client;
+/*!50003 SET @saved_sql_mode       = @@sql_mode */ ;
+/*!50003 SET sql_mode              = 'STRICT_TRANS_TABLES,ERROR_FOR_DIVISION_BY_ZERO,NO_AUTO_CREATE_USER,NO_ENGINE_SUBSTITUTION' */ ;
+/*!50003 DROP PROCEDURE IF EXISTS `gate_account` */;
+/*!50003 SET @saved_cs_client      = @@character_set_client */ ;
+/*!50003 SET @saved_cs_results     = @@character_set_results */ ;
+/*!50003 SET @saved_col_connection = @@collation_connection */ ;
+/*!50003 SET character_set_client  = utf8mb3 */ ;
+/*!50003 SET character_set_results = utf8mb3 */ ;
+/*!50003 SET collation_connection  = utf8mb3_general_ci */ ;
+DELIMITER ;;
+CREATE DEFINER=`fernweb_gate`@`localhost` PROCEDURE `gate_account`(IN who VARCHAR(32),IN addr VARCHAR(45),IN challenge BOOLEAN)
+    READS SQL DATA
+BEGIN
+ DECLARE nonce CHAR(32) DEFAULT HEX(RANDOM_BYTES(16));
+ SELECT IF(challenge AND (COALESCE(LENGTH(a.s),0)<>64 OR COALESCE(LENGTH(a.v),0)<>64),
+ SHA2(CONCAT(nonce,UPPER(a.sha_pass_hash)),256),NULL) AS initial_proof,nonce,
+ a.id,a.username,DATE(a.joindate) AS created,a.expansion,
+ IF(challenge,a.s,NULL) AS salt,IF(challenge,a.v,NULL) AS proof,
+ SHA2(CONCAT_WS(':',a.sha_pass_hash,COALESCE(a.s,''),COALESCE(a.v,'')),256) AS version_tag
+ FROM @AUTH@.account a
+ WHERE a.username=who AND BINARY UPPER(a.username)=BINARY who AND UPPER(a.username) NOT LIKE 'FWBOT%'
+ AND (a.locked=0 OR (a.locked=1 AND a.last_ip=addr))
+ AND a.playerBot=0
+ AND NOT EXISTS (SELECT 1 FROM @AUTH@.account_banned b WHERE b.id=a.id AND b.active=1 AND (b.unbandate=b.bandate OR b.unbandate>UNIX_TIMESTAMP()))
+ AND NOT EXISTS (SELECT 1 FROM @AUTH@.ip_banned i WHERE i.ip=addr AND (i.unbandate=i.bandate OR i.unbandate>UNIX_TIMESTAMP()))
+ LIMIT 1;
+END ;;
+DELIMITER ;
+/*!50003 SET sql_mode              = @saved_sql_mode */ ;
+/*!50003 SET character_set_client  = @saved_cs_client */ ;
+/*!50003 SET character_set_results = @saved_cs_results */ ;
+/*!50003 SET collation_connection  = @saved_col_connection */ ;
+/*!50003 SET @saved_sql_mode       = @@sql_mode */ ;
+/*!50003 SET sql_mode              = 'STRICT_TRANS_TABLES,ERROR_FOR_DIVISION_BY_ZERO,NO_AUTO_CREATE_USER,NO_ENGINE_SUBSTITUTION' */ ;
+/*!50003 DROP PROCEDURE IF EXISTS `gate_roster` */;
+/*!50003 SET @saved_cs_client      = @@character_set_client */ ;
+/*!50003 SET @saved_cs_results     = @@character_set_results */ ;
+/*!50003 SET @saved_col_connection = @@collation_connection */ ;
+/*!50003 SET character_set_client  = utf8mb3 */ ;
+/*!50003 SET character_set_results = utf8mb3 */ ;
+/*!50003 SET collation_connection  = utf8mb3_general_ci */ ;
+DELIMITER ;;
+CREATE DEFINER=`fernweb_gate`@`localhost` PROCEDURE `gate_roster`(IN owner_id INT UNSIGNED,IN who VARCHAR(32))
+    READS SQL DATA
+BEGIN
+ SELECT c.name,c.level,c.race,c.class,c.gender,c.zone,c.totaltime,c.online,g.guild,
+ (p.guid IS NOT NULL) AS listed
+ FROM @CHARACTERS@.characters c JOIN @AUTH@.account a ON a.id=c.account
+ LEFT JOIN portal_characters p ON p.guid=c.guid
+ LEFT JOIN sheet_guild g ON g.guid=c.guid
+ WHERE c.account=owner_id AND BINARY UPPER(a.username)=BINARY who AND UPPER(a.username) NOT LIKE 'FWBOT%'
+ AND c.deleteDate IS NULL AND c.name<>'' ORDER BY c.level DESC,c.name;
+END ;;
+DELIMITER ;
+/*!50003 SET sql_mode              = @saved_sql_mode */ ;
+/*!50003 SET character_set_client  = @saved_cs_client */ ;
+/*!50003 SET character_set_results = @saved_cs_results */ ;
+/*!50003 SET collation_connection  = @saved_col_connection */ ;
+/*!50003 SET @saved_sql_mode       = @@sql_mode */ ;
+/*!50003 SET sql_mode              = 'STRICT_TRANS_TABLES,ERROR_FOR_DIVISION_BY_ZERO,NO_AUTO_CREATE_USER,NO_ENGINE_SUBSTITUTION' */ ;
+/*!50003 DROP PROCEDURE IF EXISTS `portal_finish` */;
+/*!50003 SET @saved_cs_client      = @@character_set_client */ ;
+/*!50003 SET @saved_cs_results     = @@character_set_results */ ;
+/*!50003 SET @saved_col_connection = @@collation_connection */ ;
+/*!50003 SET character_set_client  = utf8mb3 */ ;
+/*!50003 SET character_set_results = utf8mb3 */ ;
+/*!50003 SET collation_connection  = utf8mb3_general_ci */ ;
+DELIMITER ;;
+CREATE DEFINER=`fernweb_views`@`localhost` PROCEDURE `portal_finish`(IN code BINARY(32))
+BEGIN
+ DECLARE player_id BIGINT UNSIGNED DEFAULT NULL;
+ DECLARE tag CHAR(64);
+ DECLARE player_name VARCHAR(16);
+ SELECT player,marker INTO player_name,tag FROM invitations WHERE digest=code AND state='pending';
+ SELECT id INTO player_id FROM @AUTH@.account
+  WHERE username=player_name AND s=tag AND gmlevel=0 AND expansion=1
+    AND ((locked=1 AND last_ip='portal-pending') OR (locked=0 AND last_ip='0.0.0.0'));
+ IF player_id IS NULL THEN
+   SIGNAL SQLSTATE '45001' SET MYSQL_ERRNO=30001,MESSAGE_TEXT='Claim requires manual review';
+ END IF;
+ IF NOT EXISTS(SELECT 1 FROM @AUTH@.realmcharacters WHERE realmid=1 AND acctid=player_id) THEN
+   INSERT INTO @AUTH@.realmcharacters(realmid,acctid,numchars) VALUES(1,player_id,0);
+ END IF;
+ UPDATE @AUTH@.account SET locked=0,last_ip='0.0.0.0'
+  WHERE id=player_id AND username=player_name AND s=tag AND gmlevel=0 AND expansion=1
+    AND locked=1 AND last_ip='portal-pending';
+ IF NOT EXISTS(SELECT 1 FROM @AUTH@.account WHERE id=player_id AND username=player_name
+     AND s=tag AND gmlevel=0 AND expansion=1 AND locked=0 AND last_ip='0.0.0.0') THEN
+   SIGNAL SQLSTATE '45001' SET MYSQL_ERRNO=30001,MESSAGE_TEXT='Account changed';
+ END IF;
+ UPDATE invitations SET state='used',player=NULL,marker=NULL WHERE digest=code AND state='pending';
+END ;;
+DELIMITER ;
+/*!50003 SET sql_mode              = @saved_sql_mode */ ;
+/*!50003 SET character_set_client  = @saved_cs_client */ ;
+/*!50003 SET character_set_results = @saved_cs_results */ ;
+/*!50003 SET collation_connection  = @saved_col_connection */ ;
+/*!50003 SET @saved_sql_mode       = @@sql_mode */ ;
+/*!50003 SET sql_mode              = 'STRICT_TRANS_TABLES,ERROR_FOR_DIVISION_BY_ZERO,NO_AUTO_CREATE_USER,NO_ENGINE_SUBSTITUTION' */ ;
+/*!50003 DROP PROCEDURE IF EXISTS `portal_public_finish` */;
+/*!50003 SET @saved_cs_client      = @@character_set_client */ ;
+/*!50003 SET @saved_cs_results     = @@character_set_results */ ;
+/*!50003 SET @saved_col_connection = @@collation_connection */ ;
+/*!50003 SET character_set_client  = utf8mb3 */ ;
+/*!50003 SET character_set_results = utf8mb3 */ ;
+/*!50003 SET collation_connection  = utf8mb3_general_ci */ ;
+DELIMITER ;;
+CREATE DEFINER=`fernweb_views`@`localhost` PROCEDURE `portal_public_finish`(IN player_id BIGINT UNSIGNED)
+BEGIN
+ DECLARE tag CHAR(64);
+ SELECT s INTO tag FROM @AUTH@.account WHERE id=player_id AND gmlevel=0
+   AND expansion=1 AND locked=1 AND last_ip='public-pending';
+ IF tag IS NULL THEN
+   SIGNAL SQLSTATE '45001' SET MYSQL_ERRNO=30001,MESSAGE_TEXT='Not a pending player';
+ END IF;
+ IF NOT EXISTS(SELECT 1 FROM @AUTH@.realmcharacters WHERE realmid=1 AND acctid=player_id) THEN
+   INSERT INTO @AUTH@.realmcharacters(realmid,acctid,numchars) VALUES(1,player_id,0);
+ END IF;
+ UPDATE @AUTH@.account SET locked=0,last_ip='0.0.0.0'
+  WHERE id=player_id AND s=tag AND gmlevel=0 AND expansion=1
+    AND locked=1 AND last_ip='public-pending';
+ IF ROW_COUNT()<>1 THEN
+   SIGNAL SQLSTATE '45001' SET MYSQL_ERRNO=30001,MESSAGE_TEXT='Account changed';
+ END IF;
+END ;;
+DELIMITER ;
+/*!50003 SET sql_mode              = @saved_sql_mode */ ;
+/*!50003 SET character_set_client  = @saved_cs_client */ ;
+/*!50003 SET character_set_results = @saved_cs_results */ ;
+/*!50003 SET collation_connection  = @saved_col_connection */ ;
+/*!50003 SET @saved_sql_mode       = @@sql_mode */ ;
+/*!50003 SET sql_mode              = 'STRICT_TRANS_TABLES,ERROR_FOR_DIVISION_BY_ZERO,NO_AUTO_CREATE_USER,NO_ENGINE_SUBSTITUTION' */ ;
+/*!50003 DROP PROCEDURE IF EXISTS `portal_register` */;
+/*!50003 SET @saved_cs_client      = @@character_set_client */ ;
+/*!50003 SET @saved_cs_results     = @@character_set_results */ ;
+/*!50003 SET @saved_col_connection = @@collation_connection */ ;
+/*!50003 SET character_set_client  = utf8mb3 */ ;
+/*!50003 SET character_set_results = utf8mb3 */ ;
+/*!50003 SET collation_connection  = utf8mb3_general_ci */ ;
+DELIMITER ;;
+CREATE DEFINER=`fernweb_views`@`localhost` PROCEDURE `portal_register`(
+ IN p_digest VARCHAR(128), IN p_user VARCHAR(32), IN p_s VARCHAR(128), IN p_v VARCHAR(128),IN p_hash VARCHAR(40))
+BEGIN
+ DECLARE code BINARY(32);
+ IF @@autocommit<>1 OR @@in_transaction<>0 OR p_digest IS NULL OR p_user IS NULL OR p_s IS NULL OR p_v IS NULL OR p_hash IS NULL OR BINARY p_hash NOT REGEXP '^[0-9A-F]{40}$'
+    OR BINARY p_digest NOT REGEXP '^[a-f0-9]{64}$' OR BINARY p_user NOT REGEXP '^[A-Z0-9]{3,16}$'
+    OR BINARY p_s NOT REGEXP '^[A-F0-9]{64}$' OR BINARY p_v NOT REGEXP '^[A-F0-9]{64}$'
+    OR NOT EXISTS (SELECT 1 FROM @AUTH@.realmlist WHERE id=1) THEN
+   SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Invalid registration';
+ END IF;
+ SET code=UNHEX(p_digest);
+ UPDATE invitations SET state='pending',player=p_user,marker=p_s,claimed=UTC_TIMESTAMP()
+   WHERE digest=code AND state='open' AND expires>UTC_TIMESTAMP();
+ IF ROW_COUNT()<>1 THEN
+   SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Invitation unavailable';
+ END IF;
+ COMMIT;
+ BEGIN
+   DECLARE EXIT HANDLER FOR 1062
+   BEGIN
+     UPDATE invitations SET state='open',player=NULL,marker=NULL,claimed=NULL
+       WHERE digest=code AND state='pending' AND marker=p_s;
+     COMMIT;
+     RESIGNAL;
+   END;
+   INSERT INTO @AUTH@.account(username,s,v,sha_pass_hash,joindate,expansion,gmlevel,locked,last_ip)
+     VALUES(p_user,p_s,p_v,p_hash,NOW(),1,0,1,'portal-pending');
+ END;
+ CALL portal_finish(code);
+END ;;
+DELIMITER ;
+/*!50003 SET sql_mode              = @saved_sql_mode */ ;
+/*!50003 SET character_set_client  = @saved_cs_client */ ;
+/*!50003 SET character_set_results = @saved_cs_results */ ;
+/*!50003 SET collation_connection  = @saved_col_connection */ ;
+/*!50003 SET @saved_sql_mode       = @@sql_mode */ ;
+/*!50003 SET sql_mode              = 'STRICT_TRANS_TABLES,ERROR_FOR_DIVISION_BY_ZERO,NO_AUTO_CREATE_USER,NO_ENGINE_SUBSTITUTION' */ ;
+/*!50003 DROP PROCEDURE IF EXISTS `portal_register_public` */;
+/*!50003 SET @saved_cs_client      = @@character_set_client */ ;
+/*!50003 SET @saved_cs_results     = @@character_set_results */ ;
+/*!50003 SET @saved_col_connection = @@collation_connection */ ;
+/*!50003 SET character_set_client  = utf8mb3 */ ;
+/*!50003 SET character_set_results = utf8mb3 */ ;
+/*!50003 SET collation_connection  = utf8mb3_general_ci */ ;
+DELIMITER ;;
+CREATE DEFINER=`fernweb_views`@`localhost` PROCEDURE `portal_register_public`(
+ IN p_user VARCHAR(32), IN p_s VARCHAR(128), IN p_v VARCHAR(128),IN p_hash VARCHAR(40))
+BEGIN
+ DECLARE new_id BIGINT UNSIGNED;
+ IF @@autocommit<>1 OR @@in_transaction<>0 OR p_user IS NULL OR p_s IS NULL OR p_v IS NULL OR p_hash IS NULL OR BINARY p_hash NOT REGEXP '^[0-9A-F]{40}$'
+    OR BINARY p_user NOT REGEXP '^[A-Z0-9][A-Z0-9._-]{2,15}$'
+    OR BINARY p_s NOT REGEXP '^[A-F0-9]{64}$' OR BINARY p_v NOT REGEXP '^[A-F0-9]{64}$'
+    OR NOT EXISTS (SELECT 1 FROM @AUTH@.realmlist WHERE id=1) THEN
+   SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Invalid registration';
+ END IF;
+ INSERT INTO @AUTH@.account(username,s,v,sha_pass_hash,joindate,expansion,gmlevel,locked,last_ip)
+   VALUES(p_user,p_s,p_v,p_hash,NOW(),1,0,1,'public-pending');
+ SET new_id=LAST_INSERT_ID();
+ CALL portal_public_finish(new_id);
+END ;;
+DELIMITER ;
+/*!50003 SET sql_mode              = @saved_sql_mode */ ;
+/*!50003 SET character_set_client  = @saved_cs_client */ ;
+/*!50003 SET character_set_results = @saved_cs_results */ ;
+/*!50003 SET collation_connection  = @saved_col_connection */ ;
+/*!50003 SET @saved_sql_mode       = @@sql_mode */ ;
+/*!50003 SET sql_mode              = 'STRICT_TRANS_TABLES,ERROR_FOR_DIVISION_BY_ZERO,NO_AUTO_CREATE_USER,NO_ENGINE_SUBSTITUTION' */ ;
+/*!50003 DROP PROCEDURE IF EXISTS `recovery_list` */;
+/*!50003 SET @saved_cs_client      = @@character_set_client */ ;
+/*!50003 SET @saved_cs_results     = @@character_set_results */ ;
+/*!50003 SET @saved_col_connection = @@collation_connection */ ;
+/*!50003 SET character_set_client  = utf8mb3 */ ;
+/*!50003 SET character_set_results = utf8mb3 */ ;
+/*!50003 SET collation_connection  = utf8mb3_general_ci */ ;
+DELIMITER ;;
+CREATE DEFINER=`fernweb_review`@`localhost` PROCEDURE `recovery_list`(IN owner INT UNSIGNED,IN who VARCHAR(32))
+    READS SQL DATA
+BEGIN
+ SELECT r.character_name,r.recorded,r.from_area,r.home_area,r.outcome
+ FROM recovery_history r JOIN @CHARACTERS@.characters c ON c.guid=r.character_guid AND c.account=r.owner_id
+ JOIN @AUTH@.account a ON a.id=c.account WHERE r.owner_id=owner AND c.deleteDate IS NULL
+ AND BINARY UPPER(a.username)=BINARY who AND UPPER(a.username) NOT LIKE 'FWBOT%' ORDER BY r.event_id DESC LIMIT 20;
+END ;;
+DELIMITER ;
+/*!50003 SET sql_mode              = @saved_sql_mode */ ;
+/*!50003 SET character_set_client  = @saved_cs_client */ ;
+/*!50003 SET character_set_results = @saved_cs_results */ ;
+/*!50003 SET collation_connection  = @saved_col_connection */ ;
+/*!50003 SET @saved_sql_mode       = @@sql_mode */ ;
+/*!50003 SET sql_mode              = 'STRICT_TRANS_TABLES,ERROR_FOR_DIVISION_BY_ZERO,NO_AUTO_CREATE_USER,NO_ENGINE_SUBSTITUTION' */ ;
+/*!50003 DROP PROCEDURE IF EXISTS `recovery_log` */;
+/*!50003 SET @saved_cs_client      = @@character_set_client */ ;
+/*!50003 SET @saved_cs_results     = @@character_set_results */ ;
+/*!50003 SET @saved_col_connection = @@collation_connection */ ;
+/*!50003 SET character_set_client  = utf8mb3 */ ;
+/*!50003 SET character_set_results = utf8mb3 */ ;
+/*!50003 SET collation_connection  = utf8mb3_general_ci */ ;
+DELIMITER ;;
+CREATE DEFINER=`fernweb_review`@`localhost` PROCEDURE `recovery_log`(IN owner INT UNSIGNED,IN who VARCHAR(32),IN hero VARCHAR(12),IN result_code VARCHAR(24),IN nonce_hash CHAR(64))
+    MODIFIES SQL DATA
+BEGIN
+ IF result_code IN ('online','home','dead','battle','instance','travelling','pending','hearth','cooldown','unavailable') THEN
+ INSERT INTO recovery_history(owner_id,character_guid,character_name,recorded,from_area,home_area,outcome,request_key,minute_slot)
+ SELECT c.account,c.guid,c.name,UNIX_TIMESTAMP(),c.zone,IF(result_code='home',NULL,h.zone),result_code,UNHEX(nonce_hash),UNIX_TIMESTAMP() DIV 60
+ FROM @CHARACTERS@.characters c JOIN @AUTH@.account a ON a.id=c.account
+ LEFT JOIN @CHARACTERS@.character_homebind h ON h.guid=c.guid
+ WHERE c.account=owner AND BINARY UPPER(a.username)=BINARY who AND UPPER(a.username) NOT LIKE 'FWBOT%'
+ AND c.name=hero AND BINARY c.name=BINARY hero AND c.deleteDate IS NULL AND c.name<>'';
+ SELECT ROW_COUNT() AS saved;
+ END IF;
+END ;;
+DELIMITER ;
+/*!50003 SET sql_mode              = @saved_sql_mode */ ;
+/*!50003 SET character_set_client  = @saved_cs_client */ ;
+/*!50003 SET character_set_results = @saved_cs_results */ ;
+/*!50003 SET collation_connection  = @saved_col_connection */ ;
+/*!50003 SET @saved_sql_mode       = @@sql_mode */ ;
+/*!50003 SET sql_mode              = 'STRICT_TRANS_TABLES,ERROR_FOR_DIVISION_BY_ZERO,NO_AUTO_CREATE_USER,NO_ENGINE_SUBSTITUTION' */ ;
+/*!50003 DROP PROCEDURE IF EXISTS `recovery_state` */;
+/*!50003 SET @saved_cs_client      = @@character_set_client */ ;
+/*!50003 SET @saved_cs_results     = @@character_set_results */ ;
+/*!50003 SET @saved_col_connection = @@collation_connection */ ;
+/*!50003 SET character_set_client  = utf8mb3 */ ;
+/*!50003 SET character_set_results = utf8mb3 */ ;
+/*!50003 SET collation_connection  = utf8mb3_general_ci */ ;
+DELIMITER ;;
+CREATE DEFINER=`fernweb_review`@`localhost` PROCEDURE `recovery_state`(IN owner INT UNSIGNED,IN who VARCHAR(32),IN hero VARCHAR(12))
+    READS SQL DATA
+BEGIN
+ SELECT c.name,c.zone,c.map,c.online,a.expansion,h.map AS home_map,h.zone AS home_zone,
+ (ABS(h.position_x)<=17066.16 AND ABS(h.position_y)<=17066.16 AND h.position_z IS NOT NULL) AS coords,
+ (c.health=0 OR (c.playerFlags & 16)<>0 OR EXISTS(SELECT 1 FROM @CHARACTERS@.corpse o WHERE o.player=c.guid AND o.corpse_type<>0)) AS dead,
+ (c.transguid<>0 OR LENGTH(TRIM(COALESCE(c.taxi_path,'')))>0) AS travelling,
+ EXISTS(SELECT 1 FROM @CHARACTERS@.character_battleground_data b WHERE b.guid=c.guid) AS battle,
+ EXISTS(SELECT 1 FROM @CHARACTERS@.character_spell_cooldown s WHERE s.guid=c.guid AND s.spell=8690 AND s.time>UNIX_TIMESTAMP()) AS hearth,
+ (c.logout_time=0 OR c.logout_time+120>UNIX_TIMESTAMP() OR c.at_login<>0) AS pending,
+ (SELECT MAX(r.recorded) FROM recovery_history r WHERE r.character_guid=c.guid AND r.outcome='completed') AS last_success
+ FROM @CHARACTERS@.characters c JOIN @AUTH@.account a ON a.id=c.account
+ LEFT JOIN @CHARACTERS@.character_homebind h ON h.guid=c.guid
+ WHERE c.account=owner AND BINARY UPPER(a.username)=BINARY who AND UPPER(a.username) NOT LIKE 'FWBOT%'
+ AND c.name=hero AND BINARY c.name=BINARY hero AND c.deleteDate IS NULL AND c.name<>'' LIMIT 1;
+END ;;
+DELIMITER ;
+/*!50003 SET sql_mode              = @saved_sql_mode */ ;
+/*!50003 SET character_set_client  = @saved_cs_client */ ;
+/*!50003 SET character_set_results = @saved_cs_results */ ;
+/*!50003 SET collation_connection  = @saved_col_connection */ ;
+/*!50003 SET @saved_sql_mode       = @@sql_mode */ ;
+/*!50003 SET sql_mode              = 'STRICT_TRANS_TABLES,ERROR_FOR_DIVISION_BY_ZERO,NO_AUTO_CREATE_USER,NO_ENGINE_SUBSTITUTION' */ ;
+/*!50003 DROP PROCEDURE IF EXISTS `security_change` */;
+/*!50003 SET @saved_cs_client      = @@character_set_client */ ;
+/*!50003 SET @saved_cs_results     = @@character_set_results */ ;
+/*!50003 SET @saved_col_connection = @@collation_connection */ ;
+/*!50003 SET character_set_client  = utf8mb3 */ ;
+/*!50003 SET character_set_results = utf8mb3 */ ;
+/*!50003 SET collation_connection  = utf8mb3_general_ci */ ;
+DELIMITER ;;
+CREATE DEFINER=`fernweb_security`@`localhost` PROCEDURE `security_change`(
+ IN uid INT UNSIGNED,IN who VARCHAR(32),IN addr VARCHAR(45),IN expected VARCHAR(128),
+ IN new_s VARCHAR(128),IN new_v VARCHAR(128),IN new_hash VARCHAR(40),IN agent VARCHAR(64))
+    MODIFIES SQL DATA
+BEGIN
+ DECLARE audit_id BIGINT UNSIGNED;
+ DECLARE changed INT DEFAULT 0;
+ IF BINARY new_hash REGEXP '^[0-9A-F]{40}$' AND expected REGEXP '^[0-9a-fA-F]{64}$' AND new_s REGEXP '^[89A-F][0-9A-F]{63}$'
+ AND new_v REGEXP '^[0-9A-F]{64}$' AND new_v<>REPEAT('0',64) THEN
+  INSERT INTO security_events(owner_id,recorded,kind,device) VALUES(uid,UNIX_TIMESTAMP(),'pending',agent);
+  SET audit_id=LAST_INSERT_ID();
+  UPDATE @AUTH@.account a SET a.s=new_s,a.v=new_v,a.sha_pass_hash=new_hash,a.sessionkey=NULL
+   WHERE a.id=uid AND BINARY UPPER(a.username)=BINARY who AND UPPER(a.username) NOT LIKE 'FWBOT%'
+   AND BINARY SHA2(CONCAT_WS(':',a.sha_pass_hash,COALESCE(a.s,''),COALESCE(a.v,'')),256)=BINARY expected
+   AND (a.locked=0 OR (a.locked=1 AND a.last_ip=addr))
+   AND a.playerBot=0
+   AND NOT EXISTS (SELECT 1 FROM @AUTH@.account_banned b WHERE b.id=a.id AND b.active=1 AND (b.unbandate=b.bandate OR b.unbandate>UNIX_TIMESTAMP()))
+   AND NOT EXISTS (SELECT 1 FROM @AUTH@.ip_banned i WHERE i.ip=addr AND (i.unbandate=i.bandate OR i.unbandate>UNIX_TIMESTAMP()));
+  SET changed=ROW_COUNT();
+  UPDATE security_events SET kind=IF(changed=1,'password','denied') WHERE seq=audit_id;
+ END IF;
+ SELECT changed AS changed;
+END ;;
+DELIMITER ;
+/*!50003 SET sql_mode              = @saved_sql_mode */ ;
+/*!50003 SET character_set_client  = @saved_cs_client */ ;
+/*!50003 SET character_set_results = @saved_cs_results */ ;
+/*!50003 SET collation_connection  = @saved_col_connection */ ;
+/*!50003 SET @saved_sql_mode       = @@sql_mode */ ;
+/*!50003 SET sql_mode              = 'STRICT_TRANS_TABLES,ERROR_FOR_DIVISION_BY_ZERO,NO_AUTO_CREATE_USER,NO_ENGINE_SUBSTITUTION' */ ;
+/*!50003 DROP PROCEDURE IF EXISTS `security_event` */;
+/*!50003 SET @saved_cs_client      = @@character_set_client */ ;
+/*!50003 SET @saved_cs_results     = @@character_set_results */ ;
+/*!50003 SET @saved_col_connection = @@collation_connection */ ;
+/*!50003 SET character_set_client  = utf8mb3 */ ;
+/*!50003 SET character_set_results = utf8mb3 */ ;
+/*!50003 SET collation_connection  = utf8mb3_general_ci */ ;
+DELIMITER ;;
+CREATE DEFINER=`fernweb_security`@`localhost` PROCEDURE `security_event`(IN uid INT UNSIGNED,IN action_name VARCHAR(24),IN agent VARCHAR(64))
+    MODIFIES SQL DATA
+BEGIN
+ DECLARE cutoff BIGINT UNSIGNED DEFAULT 0;
+ IF action_name IN ('login','failed','logout','others','all','denied','remote') THEN
+  INSERT INTO security_events(owner_id,recorded,kind,device) VALUES(uid,UNIX_TIMESTAMP(),action_name,agent);
+  SET cutoff=COALESCE((SELECT seq FROM security_events WHERE owner_id=uid ORDER BY seq DESC LIMIT 127,1),0);
+  IF cutoff>0 THEN DELETE FROM security_events WHERE owner_id=uid AND seq<cutoff; END IF;
+ END IF;
+END ;;
+DELIMITER ;
+/*!50003 SET sql_mode              = @saved_sql_mode */ ;
+/*!50003 SET character_set_client  = @saved_cs_client */ ;
+/*!50003 SET character_set_results = @saved_cs_results */ ;
+/*!50003 SET collation_connection  = @saved_col_connection */ ;
+/*!50003 SET @saved_sql_mode       = @@sql_mode */ ;
+/*!50003 SET sql_mode              = 'STRICT_TRANS_TABLES,ERROR_FOR_DIVISION_BY_ZERO,NO_AUTO_CREATE_USER,NO_ENGINE_SUBSTITUTION' */ ;
+/*!50003 DROP PROCEDURE IF EXISTS `security_recent` */;
+/*!50003 SET @saved_cs_client      = @@character_set_client */ ;
+/*!50003 SET @saved_cs_results     = @@character_set_results */ ;
+/*!50003 SET @saved_col_connection = @@collation_connection */ ;
+/*!50003 SET character_set_client  = utf8mb3 */ ;
+/*!50003 SET character_set_results = utf8mb3 */ ;
+/*!50003 SET collation_connection  = utf8mb3_general_ci */ ;
+DELIMITER ;;
+CREATE DEFINER=`fernweb_security`@`localhost` PROCEDURE `security_recent`(IN uid INT UNSIGNED,IN days_kept INT)
+    READS SQL DATA
+BEGIN
+ SELECT recorded,kind,device FROM security_events
+ WHERE owner_id=uid AND recorded>=UNIX_TIMESTAMP()-86400*LEAST(365,days_kept)
+ AND kind<>'pending' ORDER BY seq DESC LIMIT 128;
+END ;;
+DELIMITER ;
+/*!50003 SET sql_mode              = @saved_sql_mode */ ;
+/*!50003 SET character_set_client  = @saved_cs_client */ ;
+/*!50003 SET character_set_results = @saved_cs_results */ ;
+/*!50003 SET collation_connection  = @saved_col_connection */ ;
+/*!50003 SET @saved_sql_mode       = @@sql_mode */ ;
+/*!50003 SET sql_mode              = 'STRICT_TRANS_TABLES,ERROR_FOR_DIVISION_BY_ZERO,NO_AUTO_CREATE_USER,NO_ENGINE_SUBSTITUTION' */ ;
+/*!50003 DROP PROCEDURE IF EXISTS `security_trim` */;
+/*!50003 SET @saved_cs_client      = @@character_set_client */ ;
+/*!50003 SET @saved_cs_results     = @@character_set_results */ ;
+/*!50003 SET @saved_col_connection = @@collation_connection */ ;
+/*!50003 SET character_set_client  = utf8mb3 */ ;
+/*!50003 SET character_set_results = utf8mb3 */ ;
+/*!50003 SET collation_connection  = utf8mb3_general_ci */ ;
+DELIMITER ;;
+CREATE DEFINER=`fernweb_security`@`localhost` PROCEDURE `security_trim`(IN days_kept INT)
+    MODIFIES SQL DATA
+BEGIN
+ IF days_kept BETWEEN 1 AND 365 THEN
+  DELETE FROM security_events WHERE recorded<UNIX_TIMESTAMP()-86400*days_kept LIMIT 10000;
+ END IF;
+END ;;
+DELIMITER ;
+/*!50003 SET sql_mode              = @saved_sql_mode */ ;
+/*!50003 SET character_set_client  = @saved_cs_client */ ;
+/*!50003 SET character_set_results = @saved_cs_results */ ;
+/*!50003 SET collation_connection  = @saved_col_connection */ ;
+
+USE `fernportal`;
+GRANT SELECT ON `fernportal`.`portal_gear_i5` TO `arm3_fernportal`@`localhost`;
+GRANT SELECT ON `fernportal`.`portal_characters` TO `arm3_fernportal`@`localhost`;
+GRANT SELECT (`gmlevel`, `id`) ON @AUTH@.`account` TO `arm3_fernportal`@`localhost`;
+GRANT SELECT (`BorderStyle`, `arenateamid`, `BorderColor`, `BackgroundColor`, `EmblemStyle`, `EmblemColor`) ON @CHARACTERS@.`arena_team` TO `arm3_fernportal`@`localhost`;
+GRANT SELECT (`spellCritPct`, `guid`) ON @CHARACTERS@.`character_stats` TO `arm3_fernportal`@`localhost`;
+GRANT SELECT ON `fernportal`.`sheet_competition` TO `arm3_fernportal`@`localhost`;
+GRANT SELECT ON `fernportal`.`sheet_directory` TO `arm3_fernportal`@`localhost`;
+GRANT SELECT (`BorderStyle`, `guildid`, `BorderColor`, `BackgroundColor`, `EmblemStyle`, `EmblemColor`) ON @CHARACTERS@.`guild` TO `arm3_fernportal`@`localhost`;
+GRANT SELECT (`RequiredSkillRank`, `entry`, `bonding`, `RequiredSkill`) ON @WORLD@.`item_template` TO `arm3_fernportal`@`localhost`;
+GRANT SELECT (`guid`, `slot`, `item`, `bag`, `item_template`) ON @CHARACTERS@.`character_inventory` TO `arm3_fernportal`@`localhost`;
+GRANT SELECT (`knownTitles`, `guid`, `totalKills`, `account`) ON @CHARACTERS@.`characters` TO `arm3_fernportal`@`localhost`;
+GRANT SELECT (`account`, `online`, `level`, `class`, `totaltime`, `deleteDate`, `zone`, `name`, `guid`, `gender`, `race`) ON @CHARACTERS@.`characters` TO `fernweb_gate`@`localhost`;
+GRANT SELECT (`ip`, `unbandate`, `bandate`) ON @AUTH@.`ip_banned` TO `fernweb_gate`@`localhost`;
+GRANT SELECT ON `fernportal`.`portal_characters` TO `fernweb_gate`@`localhost`;
+GRANT SELECT (`s`, `expansion`, `playerBot`, `sha_pass_hash`, `id`, `locked`, `joindate`, `username`, `v`, `last_ip`) ON @AUTH@.`account` TO `fernweb_gate`@`localhost`;
+GRANT SELECT ON `fernportal`.`sheet_guild` TO `fernweb_gate`@`localhost`;
+GRANT SELECT (`unbandate`, `active`, `bandate`, `id`) ON @AUTH@.`account_banned` TO `fernweb_gate`@`localhost`;
+GRANT EXECUTE ON PROCEDURE `fernportal`.`gate_account` TO `fernweb_gate`@`localhost`;
+GRANT EXECUTE ON PROCEDURE `fernportal`.`gate_roster` TO `fernweb_gate`@`localhost`;
+GRANT SELECT ON `fernportal`.`portal_gear` TO `fernweb`@`localhost`;
+GRANT SELECT ON `fernportal`.`sheet_reputation` TO `fernweb`@`localhost`;
+GRANT SELECT, INSERT, UPDATE ON `fernportal`.`forum_threads` TO `fernweb`@`localhost`;
+GRANT SELECT, INSERT (`owner_id`), UPDATE (`last_report`, `preferred`, `last_write`) ON `fernportal`.`forum_members` TO `fernweb`@`localhost`;
+GRANT SELECT, INSERT, UPDATE ON `fernportal`.`forum_boards` TO `fernweb`@`localhost`;
+GRANT SELECT ON `fernportal`.`sheet_guild` TO `fernweb`@`localhost`;
+GRANT SELECT ON `fernportal`.`portal_gear_i5` TO `fernweb`@`localhost`;
+GRANT SELECT, INSERT, UPDATE ON `fernportal`.`forum_reports` TO `fernweb`@`localhost`;
+GRANT SELECT ON `fernportal`.`portal_status` TO `fernweb`@`localhost`;
+GRANT SELECT, INSERT, UPDATE ON `fernportal`.`forum_sections` TO `fernweb`@`localhost`;
+GRANT SELECT ON `fernportal`.`sheet_spell` TO `fernweb`@`localhost`;
+GRANT SELECT ON `fernportal`.`sheet_skills` TO `fernweb`@`localhost`;
+GRANT SELECT, INSERT, UPDATE ON `fernportal`.`forum_cases` TO `fernweb`@`localhost`;
+GRANT SELECT, INSERT, UPDATE ON `fernportal`.`forum_penalties` TO `fernweb`@`localhost`;
+GRANT SELECT ON `fernportal`.`asc_awards` TO `fernweb`@`localhost`;
+GRANT SELECT ON `fernportal`.`portrait_features` TO `fernweb`@`localhost`;
+GRANT SELECT, INSERT, UPDATE, DELETE ON `fernportal`.`forum_events` TO `fernweb`@`localhost`;
+GRANT SELECT, INSERT, UPDATE ON `fernportal`.`forum_boxes` TO `fernweb`@`localhost`;
+GRANT SELECT, INSERT, UPDATE ON `fernportal`.`forum_config` TO `fernweb`@`localhost`;
+GRANT SELECT ON `fernportal`.`asc_guild` TO `fernweb`@`localhost`;
+GRANT SELECT, INSERT, UPDATE ON `fernportal`.`forum_profiles` TO `fernweb`@`localhost`;
+GRANT SELECT, INSERT, UPDATE ON `fernportal`.`forum_dialogs` TO `fernweb`@`localhost`;
+GRANT SELECT ON `fernportal`.`asc_arena_team` TO `fernweb`@`localhost`;
+GRANT SELECT ON `fernportal`.`sheet_arena` TO `fernweb`@`localhost`;
+GRANT SELECT, INSERT, UPDATE, DELETE ON `fernportal`.`forum_marks` TO `fernweb`@`localhost`;
+GRANT SELECT ON `fernportal`.`sheet_competition` TO `fernweb`@`localhost`;
+GRANT SELECT, INSERT ON `fernportal`.`forum_log` TO `fernweb`@`localhost`;
+GRANT SELECT ON `fernportal`.`sheet_snapshot` TO `fernweb`@`localhost`;
+GRANT SELECT ON `fernportal`.`forum_roster` TO `fernweb`@`localhost`;
+GRANT SELECT ON `fernportal`.`sheet_directory` TO `fernweb`@`localhost`;
+GRANT SELECT ON `fernportal`.`portal_gems_i5` TO `fernweb`@`localhost`;
+GRANT SELECT, INSERT, UPDATE ON `fernportal`.`forum_posts` TO `fernweb`@`localhost`;
+GRANT SELECT ON `fernportal`.`sheet_talent` TO `fernweb`@`localhost`;
+GRANT SELECT ON `fernportal`.`sheet_identity` TO `fernweb`@`localhost`;
+GRANT SELECT ON `fernportal`.`asc_gear` TO `fernweb`@`localhost`;
+GRANT SELECT ON `fernportal`.`portal_characters` TO `fernweb`@`localhost`;
+GRANT SELECT, INSERT, UPDATE ON `fernportal`.`forum_people` TO `fernweb`@`localhost`;
+GRANT SELECT, INSERT, UPDATE ON `fernportal`.`forum_letters` TO `fernweb`@`localhost`;
+GRANT SELECT, INSERT, UPDATE, DELETE ON `fernportal`.`forum_mutes` TO `fernweb`@`localhost`;
+GRANT SELECT ON `fernportal`.`asc_identity` TO `fernweb`@`localhost`;
+GRANT EXECUTE ON PROCEDURE `fernportal`.`recovery_state` TO `fernweb`@`localhost`;
+GRANT EXECUTE ON PROCEDURE `fernportal`.`security_recent` TO `fernweb`@`localhost`;
+GRANT EXECUTE ON PROCEDURE `fernportal`.`security_event` TO `fernweb`@`localhost`;
+GRANT EXECUTE ON PROCEDURE `fernportal`.`recovery_list` TO `fernweb`@`localhost`;
+GRANT EXECUTE ON PROCEDURE `fernportal`.`security_change` TO `fernweb`@`localhost`;
+GRANT EXECUTE ON PROCEDURE `fernportal`.`recovery_log` TO `fernweb`@`localhost`;
+GRANT EXECUTE ON PROCEDURE `fernportal`.`gate_account` TO `fernweb`@`localhost`;
+GRANT EXECUTE ON PROCEDURE `fernportal`.`portal_register_public` TO `fernweb`@`localhost`;
+GRANT EXECUTE ON PROCEDURE `fernportal`.`security_trim` TO `fernweb`@`localhost`;
+GRANT EXECUTE ON PROCEDURE `fernportal`.`gate_roster` TO `fernweb`@`localhost`;
+GRANT SELECT (`guid`) ON @CHARACTERS@.`character_battleground_data` TO `fernweb_review`@`localhost`;
+GRANT SELECT (`position_z`, `guid`, `zone`, `map`, `position_x`, `position_y`) ON @CHARACTERS@.`character_homebind` TO `fernweb_review`@`localhost`;
+GRANT SELECT (`id`, `expansion`, `username`) ON @AUTH@.`account` TO `fernweb_review`@`localhost`;
+GRANT SELECT, INSERT ON `fernportal`.`recovery_history` TO `fernweb_review`@`localhost`;
+GRANT SELECT (`guid`, `spell`, `time`) ON @CHARACTERS@.`character_spell_cooldown` TO `fernweb_review`@`localhost`;
+GRANT SELECT (`player`, `corpse_type`) ON @CHARACTERS@.`corpse` TO `fernweb_review`@`localhost`;
+GRANT SELECT (`taxi_path`, `name`, `account`, `guid`, `playerFlags`, `health`, `zone`, `deleteDate`, `logout_time`, `transguid`, `map`, `online`, `at_login`) ON @CHARACTERS@.`characters` TO `fernweb_review`@`localhost`;
+GRANT EXECUTE ON PROCEDURE `fernportal`.`recovery_list` TO `fernweb_review`@`localhost`;
+GRANT EXECUTE ON PROCEDURE `fernportal`.`recovery_state` TO `fernweb_review`@`localhost`;
+GRANT EXECUTE ON PROCEDURE `fernportal`.`recovery_log` TO `fernweb_review`@`localhost`;
+GRANT SELECT (`unbandate`, `active`, `bandate`, `id`) ON @AUTH@.`account_banned` TO `fernweb_security`@`localhost`;
+GRANT SELECT (`ip`, `unbandate`, `bandate`) ON @AUTH@.`ip_banned` TO `fernweb_security`@`localhost`;
+GRANT SELECT, INSERT, UPDATE (`kind`), DELETE ON `fernportal`.`security_events` TO `fernweb_security`@`localhost`;
+GRANT SELECT (`last_ip`, `id`, `playerBot`, `sha_pass_hash`, `v`, `locked`, `s`, `username`), UPDATE (`v`, `s`, `sha_pass_hash`, `sessionkey`) ON @AUTH@.`account` TO `fernweb_security`@`localhost`;
+GRANT EXECUTE ON PROCEDURE `fernportal`.`security_change` TO `fernweb_security`@`localhost`;
+GRANT EXECUTE ON PROCEDURE `fernportal`.`security_trim` TO `fernweb_security`@`localhost`;
+GRANT EXECUTE ON PROCEDURE `fernportal`.`security_event` TO `fernweb_security`@`localhost`;
+GRANT EXECUTE ON PROCEDURE `fernportal`.`security_recent` TO `fernweb_security`@`localhost`;
+GRANT SELECT (`guid`, `guildid`, `rank`) ON @CHARACTERS@.`guild_member` TO `fernweb_views`@`localhost`;
+GRANT SELECT (`wons_week`, `guid`, `wons_season`, `arenateamid`, `played_week`, `personal_rating`, `played_season`) ON @CHARACTERS@.`arena_team_member` TO `fernweb_views`@`localhost`;
+GRANT SELECT (`guid`, `bag`, `item`, `item_template`, `slot`) ON @CHARACTERS@.`character_inventory` TO `fernweb_views`@`localhost`;
+GRANT SELECT (`spell`, `disabled`, `guid`) ON @CHARACTERS@.`character_spell` TO `fernweb_views`@`localhost`;
+GRANT SELECT (`stat_value10`, `InventoryType`, `subclass`, `dmg_min4`, `itemset`, `dmg_max1`, `stat_value8`, `AllowableClass`, `socketColor_3`, `Quality`, `stat_type9`, `MaxDurability`, `stat_value7`, `dmg_max5`, `dmg_type2`, `dmg_max2`, `stat_value9`, `dmg_max4`, `stat_type5`, `displayid`, `spellid_1`, `frost_res`, `stat_type7`, `ItemLevel`, `spelltrigger_2`, `GemProperties`, `stat_value4`, `delay`, `socketColor_1`, `dmg_min3`, `stat_type3`, `stat_type1`, `stat_value1`, `arcane_res`, `dmg_min5`, `nature_res`, `dmg_type1`, `entry`, `dmg_min2`, `block`, `stat_value5`, `class`, `fire_res`, `dmg_type4`, `spellid_5`, `dmg_min1`, `spellid_2`, `armor`, `stat_type6`, `holy_res`, `spellid_4`, `socketBonus`, `stat_type8`, `shadow_res`, `stat_value2`, `spelltrigger_1`, `stat_type2`, `socketColor_2`, `stat_type10`, `spelltrigger_5`, `stat_type4`, `spellid_3`, `stat_value6`, `RequiredLevel`, `dmg_type3`, `dmg_type5`, `name`, `spelltrigger_4`, `stat_value3`, `dmg_max3`, `spelltrigger_3`) ON @WORLD@.`item_template` TO `fernweb_views`@`localhost`;
+GRANT SELECT (`guid`, `flags`, `standing`, `faction`) ON @CHARACTERS@.`character_reputation` TO `fernweb_views`@`localhost`;
+GRANT SELECT (`rname`, `guildid`, `rid`) ON @CHARACTERS@.`guild_rank` TO `fernweb_views`@`localhost`;
+GRANT SELECT (`starttime`, `realmid`, `uptime`) ON @AUTH@.`uptime` TO `fernweb_views`@`localhost`;
+GRANT SELECT (`s`, `expansion`, `gmlevel`, `locked`, `id`, `username`, `last_ip`), INSERT (`sha_pass_hash`, `s`, `expansion`, `joindate`, `gmlevel`, `locked`, `username`, `v`, `last_ip`), UPDATE (`locked`, `last_ip`) ON @AUTH@.`account` TO `fernweb_views`@`localhost`;
+GRANT SELECT (`spellPower`, `armor`, `rangedCritPct`, `agility`, `resFrost`, `maxpower1`, `strength`, `dodgePct`, `stamina`, `maxpower4`, `rangedAttackPower`, `guid`, `spirit`, `resFire`, `critPct`, `parryPct`, `maxhealth`, `resArcane`, `intellect`, `blockPct`, `resNature`, `resShadow`, `attackPower`) ON @CHARACTERS@.`character_stats` TO `fernweb_views`@`localhost`;
+GRANT SELECT ON `fernportal`.`portal_characters` TO `fernweb_views`@`localhost`;
+GRANT SELECT, UPDATE ON `fernportal`.`invitations` TO `fernweb_views`@`localhost`;
+GRANT SELECT (`account`, `health`, `power2`, `chosenTitle`, `class`, `gender`, `race`, `guid`, `logout_time`, `deleteDate`, `power4`, `power1`, `level`, `name`, `online`) ON @CHARACTERS@.`characters` TO `fernweb_views`@`localhost`;
+GRANT SELECT (`acctid`, `realmid`), INSERT (`acctid`, `numchars`, `realmid`) ON @AUTH@.`realmcharacters` TO `fernweb_views`@`localhost`;
+GRANT SELECT (`id`, `allowedSecurityLevel`, `realmflags`) ON @AUTH@.`realmlist` TO `fernweb_views`@`localhost`;
+GRANT SELECT (`sta`, `agi`, `str`, `inte`, `spi`, `class`, `race`, `level`) ON @WORLD@.`player_levelstats` TO `fernweb_views`@`localhost`;
+GRANT SELECT (`value`, `guid`, `max`, `skill`) ON @CHARACTERS@.`character_skills` TO `fernweb_views`@`localhost`;
+GRANT SELECT (`leaderguid`, `createdate`, `name`, `guildid`) ON @CHARACTERS@.`guild` TO `fernweb_views`@`localhost`;
+GRANT SELECT (`captainguid`, `arenateamid`, `type`, `name`) ON @CHARACTERS@.`arena_team` TO `fernweb_views`@`localhost`;
+GRANT SELECT (`wins_week`, `arenateamid`, `wins_season`, `games_week`, `rank`, `games_season`, `rating`) ON @CHARACTERS@.`arena_team_stats` TO `fernweb_views`@`localhost`;
+GRANT EXECUTE ON PROCEDURE `fernportal`.`portal_register` TO `fernweb_views`@`localhost`;
+GRANT EXECUTE ON PROCEDURE `fernportal`.`portal_public_finish` TO `fernweb_views`@`localhost`;
+GRANT EXECUTE ON PROCEDURE `fernportal`.`portal_register_public` TO `fernweb_views`@`localhost`;
+GRANT EXECUTE ON PROCEDURE `fernportal`.`portal_finish` TO `fernweb_views`@`localhost`;
+GRANT SELECT (`playerBytes2`, `guid`, `gender`, `playerBytes`) ON @CHARACTERS@.`characters` TO `portrait_fernportal`@`localhost`;
+GRANT SELECT ON `fernportal`.`portal_characters` TO `portrait_fernportal`@`localhost`;
+/*!50001 DROP VIEW IF EXISTS `asc_arena_team`*/;
+/*!50001 SET @saved_cs_client          = @@character_set_client */;
+/*!50001 SET @saved_cs_results         = @@character_set_results */;
+/*!50001 SET @saved_col_connection     = @@collation_connection */;
+/*!50001 SET character_set_client      = utf8mb3 */;
+/*!50001 SET character_set_results     = utf8mb3 */;
+/*!50001 SET collation_connection      = utf8mb3_general_ci */;
+/*!50001 CREATE ALGORITHM=UNDEFINED */
+/*!50013 DEFINER=`arm3_fernportal`@`localhost` SQL SECURITY DEFINER */
+/*!50001 VIEW `asc_arena_team` AS select `g`.`arenateamid` AS `arenateamid`,`g`.`BackgroundColor` AS `BackgroundColor`,`g`.`EmblemStyle` AS `EmblemStyle`,`g`.`EmblemColor` AS `EmblemColor`,`g`.`BorderStyle` AS `BorderStyle`,`g`.`BorderColor` AS `BorderColor` from @CHARACTERS@.`arena_team` `g` where exists(select 1 from `fernportal`.`sheet_competition` `m` where `m`.`arenateamid` = `g`.`arenateamid` limit 1) */;
+/*!50001 SET character_set_client      = @saved_cs_client */;
+/*!50001 SET character_set_results     = @saved_cs_results */;
+/*!50001 SET collation_connection      = @saved_col_connection */;
+/*!50001 DROP VIEW IF EXISTS `asc_awards`*/;
+/*!50001 SET @saved_cs_client          = @@character_set_client */;
+/*!50001 SET @saved_cs_results         = @@character_set_results */;
+/*!50001 SET @saved_col_connection     = @@collation_connection */;
+/*!50001 SET character_set_client      = utf8mb3 */;
+/*!50001 SET character_set_results     = utf8mb3 */;
+/*!50001 SET collation_connection      = utf8mb3_general_ci */;
+/*!50001 CREATE ALGORITHM=UNDEFINED */
+/*!50013 DEFINER=`arm3_fernportal`@`localhost` SQL SECURITY DEFINER */
+/*!50001 VIEW asc_awards AS SELECT 0 guid,0 ID,"" title,"" description,"" category,0 Points,0 IconID,0 earned WHERE FALSE */;
+/*!50001 SET character_set_client      = @saved_cs_client */;
+/*!50001 SET character_set_results     = @saved_cs_results */;
+/*!50001 SET collation_connection      = @saved_col_connection */;
+/*!50001 DROP VIEW IF EXISTS `asc_gear`*/;
+/*!50001 SET @saved_cs_client          = @@character_set_client */;
+/*!50001 SET @saved_cs_results         = @@character_set_results */;
+/*!50001 SET @saved_col_connection     = @@collation_connection */;
+/*!50001 SET character_set_client      = utf8mb3 */;
+/*!50001 SET character_set_results     = utf8mb3 */;
+/*!50001 SET collation_connection      = utf8mb3_general_ci */;
+/*!50001 CREATE ALGORITHM=UNDEFINED */
+/*!50013 DEFINER=`arm3_fernportal`@`localhost` SQL SECURITY DEFINER */
+/*!50001 VIEW `asc_gear` AS select `p`.`guid` AS `guid`,`p`.`slot` AS `slot`,`p`.`entry` AS `entry`,`p`.`name` AS `name`,`p`.`ItemLevel` AS `ItemLevel`,`p`.`displayid` AS `displayid`,`p`.`Quality` AS `Quality`,`p`.`class` AS `class`,`p`.`subclass` AS `subclass`,`p`.`InventoryType` AS `InventoryType`,`p`.`AllowableClass` AS `AllowableClass`,`p`.`RequiredLevel` AS `RequiredLevel`,`p`.`armor` AS `armor`,`p`.`block` AS `block`,`p`.`delay` AS `delay`,`p`.`holy_res` AS `holy_res`,`p`.`fire_res` AS `fire_res`,`p`.`nature_res` AS `nature_res`,`p`.`frost_res` AS `frost_res`,`p`.`shadow_res` AS `shadow_res`,`p`.`arcane_res` AS `arcane_res`,`p`.`itemset` AS `itemset`,`p`.`MaxDurability` AS `MaxDurability`,`p`.`socketBonus` AS `socketBonus`,`p`.`GemProperties` AS `GemProperties`,`p`.`stat_type1` AS `stat_type1`,`p`.`stat_type2` AS `stat_type2`,`p`.`stat_type3` AS `stat_type3`,`p`.`stat_type4` AS `stat_type4`,`p`.`stat_type5` AS `stat_type5`,`p`.`stat_type6` AS `stat_type6`,`p`.`stat_type7` AS `stat_type7`,`p`.`stat_type8` AS `stat_type8`,`p`.`stat_type9` AS `stat_type9`,`p`.`stat_type10` AS `stat_type10`,`p`.`stat_value1` AS `stat_value1`,`p`.`stat_value2` AS `stat_value2`,`p`.`stat_value3` AS `stat_value3`,`p`.`stat_value4` AS `stat_value4`,`p`.`stat_value5` AS `stat_value5`,`p`.`stat_value6` AS `stat_value6`,`p`.`stat_value7` AS `stat_value7`,`p`.`stat_value8` AS `stat_value8`,`p`.`stat_value9` AS `stat_value9`,`p`.`stat_value10` AS `stat_value10`,`p`.`dmg_min1` AS `dmg_min1`,`p`.`dmg_min2` AS `dmg_min2`,`p`.`dmg_min3` AS `dmg_min3`,`p`.`dmg_min4` AS `dmg_min4`,`p`.`dmg_min5` AS `dmg_min5`,`p`.`dmg_max1` AS `dmg_max1`,`p`.`dmg_max2` AS `dmg_max2`,`p`.`dmg_max3` AS `dmg_max3`,`p`.`dmg_max4` AS `dmg_max4`,`p`.`dmg_max5` AS `dmg_max5`,`p`.`dmg_type1` AS `dmg_type1`,`p`.`dmg_type2` AS `dmg_type2`,`p`.`dmg_type3` AS `dmg_type3`,`p`.`dmg_type4` AS `dmg_type4`,`p`.`dmg_type5` AS `dmg_type5`,`p`.`socketColor_1` AS `socketColor_1`,`p`.`socketColor_2` AS `socketColor_2`,`p`.`socketColor_3` AS `socketColor_3`,`p`.`spellid_1` AS `spellid_1`,`p`.`spellid_2` AS `spellid_2`,`p`.`spellid_3` AS `spellid_3`,`p`.`spellid_4` AS `spellid_4`,`p`.`spellid_5` AS `spellid_5`,`p`.`spelltrigger_1` AS `spelltrigger_1`,`p`.`spelltrigger_2` AS `spelltrigger_2`,`p`.`spelltrigger_3` AS `spelltrigger_3`,`p`.`spelltrigger_4` AS `spelltrigger_4`,`p`.`spelltrigger_5` AS `spelltrigger_5`,`p`.`durability` AS `durability`,`p`.`enchantments` AS `enchantments`,`t`.`bonding` AS `bonding`,`t`.`RequiredSkill` AS `RequiredSkill`,`t`.`RequiredSkillRank` AS `RequiredSkillRank`,`x`.`randomPropertyId` AS `randomPropertyId` from (((`fernportal`.`portal_gear_i5` `p` join @CHARACTERS@.`character_inventory` `i` on(`i`.`guid` = `p`.`guid` and `i`.`bag` = 0 and `i`.`slot` = `p`.`slot`)) left join @WORLD@.`item_template` `t` on(`t`.`entry` = `i`.`item_template`)) left join `fernportal`.`native_items` `x` on(`x`.`guid` = `i`.`item` and `x`.`owner_guid` = `i`.`guid` and `x`.`itemEntry` = `i`.`item_template`)) where `p`.`slot` between 0 and 18 */;
+/*!50001 SET character_set_client      = @saved_cs_client */;
+/*!50001 SET character_set_results     = @saved_cs_results */;
+/*!50001 SET collation_connection      = @saved_col_connection */;
+/*!50001 DROP VIEW IF EXISTS `asc_guild`*/;
+/*!50001 SET @saved_cs_client          = @@character_set_client */;
+/*!50001 SET @saved_cs_results         = @@character_set_results */;
+/*!50001 SET @saved_col_connection     = @@collation_connection */;
+/*!50001 SET character_set_client      = utf8mb3 */;
+/*!50001 SET character_set_results     = utf8mb3 */;
+/*!50001 SET collation_connection      = utf8mb3_general_ci */;
+/*!50001 CREATE ALGORITHM=UNDEFINED */
+/*!50013 DEFINER=`arm3_fernportal`@`localhost` SQL SECURITY DEFINER */
+/*!50001 VIEW `asc_guild` AS select `g`.`guildid` AS `guildid`,`g`.`BackgroundColor` AS `BackgroundColor`,`g`.`EmblemStyle` AS `EmblemStyle`,`g`.`EmblemColor` AS `EmblemColor`,`g`.`BorderStyle` AS `BorderStyle`,`g`.`BorderColor` AS `BorderColor` from @CHARACTERS@.`guild` `g` where exists(select 1 from `fernportal`.`sheet_directory` `m` where `m`.`guildid` = `g`.`guildid` limit 1) */;
+/*!50001 SET character_set_client      = @saved_cs_client */;
+/*!50001 SET character_set_results     = @saved_cs_results */;
+/*!50001 SET collation_connection      = @saved_col_connection */;
+/*!50001 DROP VIEW IF EXISTS `asc_identity`*/;
+/*!50001 SET @saved_cs_client          = @@character_set_client */;
+/*!50001 SET @saved_cs_results         = @@character_set_results */;
+/*!50001 SET @saved_col_connection     = @@collation_connection */;
+/*!50001 SET character_set_client      = utf8mb3 */;
+/*!50001 SET character_set_results     = utf8mb3 */;
+/*!50001 SET collation_connection      = utf8mb3_general_ci */;
+/*!50001 CREATE ALGORITHM=UNDEFINED */
+/*!50013 DEFINER=`arm3_fernportal`@`localhost` SQL SECURITY DEFINER */
+/*!50001 VIEW `asc_identity` AS select `p`.`guid` AS `guid`,`c`.`totalKills` AS `totalKills`,`c`.`knownTitles` AS `knownTitles`,`s`.`spellCritPct` AS `spellCritPct`,0 AS `registered_bot`,`a`.`gmlevel` = 0 AS `eligible` from (((`fernportal`.`portal_characters` `p` join @CHARACTERS@.`characters` `c` on(`c`.`guid` = `p`.`guid`)) join @AUTH@.`account` `a` on(`a`.`id` = `c`.`account`)) left join @CHARACTERS@.`character_stats` `s` on(`s`.`guid` = `c`.`guid`)) */;
+/*!50001 SET character_set_client      = @saved_cs_client */;
+/*!50001 SET character_set_results     = @saved_cs_results */;
+/*!50001 SET collation_connection      = @saved_col_connection */;
+/*!50001 DROP VIEW IF EXISTS `forum_roster`*/;
+/*!50001 SET @saved_cs_client          = @@character_set_client */;
+/*!50001 SET @saved_cs_results         = @@character_set_results */;
+/*!50001 SET @saved_col_connection     = @@collation_connection */;
+/*!50001 SET character_set_client      = utf8mb3 */;
+/*!50001 SET character_set_results     = utf8mb3 */;
+/*!50001 SET collation_connection      = utf8mb3_general_ci */;
+/*!50001 CREATE ALGORITHM=UNDEFINED */
+/*!50013 DEFINER=`fernweb_views`@`localhost` SQL SECURITY DEFINER */
+/*!50001 VIEW `forum_roster` AS select `p`.`guid` AS `guid`,`p`.`name` AS `name`,`p`.`race` AS `race`,`p`.`class` AS `class`,`p`.`level` AS `level`,`c`.`account` AS `owner_id`,`c`.`gender` AS `gender`,`g`.`name` AS `guild` from (((`fernportal`.`portal_characters` `p` join @CHARACTERS@.`characters` `c` on(`c`.`guid` = `p`.`guid`)) left join @CHARACTERS@.`guild_member` `m` on(`m`.`guid` = `c`.`guid`)) left join @CHARACTERS@.`guild` `g` on(`g`.`guildid` = `m`.`guildid`)) */;
+/*!50001 SET character_set_client      = @saved_cs_client */;
+/*!50001 SET character_set_results     = @saved_cs_results */;
+/*!50001 SET collation_connection      = @saved_col_connection */;
+/*!50001 DROP VIEW IF EXISTS `portal_characters`*/;
+/*!50001 SET @saved_cs_client          = @@character_set_client */;
+/*!50001 SET @saved_cs_results         = @@character_set_results */;
+/*!50001 SET @saved_col_connection     = @@collation_connection */;
+/*!50001 SET character_set_client      = utf8mb3 */;
+/*!50001 SET character_set_results     = utf8mb3 */;
+/*!50001 SET collation_connection      = utf8mb3_general_ci */;
+/*!50001 CREATE ALGORITHM=UNDEFINED */
+/*!50013 DEFINER=`fernweb_views`@`localhost` SQL SECURITY DEFINER */
+/*!50001 VIEW `portal_characters` AS select `c`.`guid` AS `guid`,`c`.`name` AS `name`,`c`.`race` AS `race`,`c`.`class` AS `class`,`c`.`level` AS `level` from (@CHARACTERS@.`characters` `c` join @AUTH@.`account` `a` on(`c`.`account` = `a`.`id`)) where `c`.`deleteDate` is null and `c`.`name` <> '' and `a`.`username`  not like 'FWBOT%' */;
+/*!50001 SET character_set_client      = @saved_cs_client */;
+/*!50001 SET character_set_results     = @saved_cs_results */;
+/*!50001 SET collation_connection      = @saved_col_connection */;
+/*!50001 DROP VIEW IF EXISTS `portal_gear`*/;
+/*!50001 SET @saved_cs_client          = @@character_set_client */;
+/*!50001 SET @saved_cs_results         = @@character_set_results */;
+/*!50001 SET @saved_col_connection     = @@collation_connection */;
+/*!50001 SET character_set_client      = utf8mb3 */;
+/*!50001 SET character_set_results     = utf8mb3 */;
+/*!50001 SET collation_connection      = utf8mb3_general_ci */;
+/*!50001 CREATE ALGORITHM=UNDEFINED */
+/*!50013 DEFINER=`fernweb_views`@`localhost` SQL SECURITY DEFINER */
+/*!50001 VIEW `portal_gear` AS select `i`.`guid` AS `guid`,`i`.`slot` AS `slot`,`t`.`name` AS `name`,`t`.`ItemLevel` AS `ItemLevel` from ((@CHARACTERS@.`character_inventory` `i` join `fernportal`.`portal_characters` `c` on(`c`.`guid` = `i`.`guid`)) left join @WORLD@.`item_template` `t` on(`t`.`entry` = `i`.`item_template`)) where `i`.`bag` = 0 and `i`.`slot` between 0 and 18 */;
+/*!50001 SET character_set_client      = @saved_cs_client */;
+/*!50001 SET character_set_results     = @saved_cs_results */;
+/*!50001 SET collation_connection      = @saved_col_connection */;
+/*!50001 DROP VIEW IF EXISTS `portal_gear_i5`*/;
+/*!50001 SET @saved_cs_client          = @@character_set_client */;
+/*!50001 SET @saved_cs_results         = @@character_set_results */;
+/*!50001 SET @saved_col_connection     = @@collation_connection */;
+/*!50001 SET character_set_client      = utf8mb3 */;
+/*!50001 SET character_set_results     = utf8mb3 */;
+/*!50001 SET collation_connection      = utf8mb3_general_ci */;
+/*!50001 CREATE ALGORITHM=UNDEFINED */
+/*!50013 DEFINER=`fernweb_views`@`localhost` SQL SECURITY DEFINER */
+/*!50001 VIEW `portal_gear_i5` AS select `i`.`guid` AS `guid`,`i`.`slot` AS `slot`,`t`.`entry` AS `entry`,`t`.`name` AS `name`,`t`.`ItemLevel` AS `ItemLevel`,`t`.`displayid` AS `displayid`,`t`.`Quality` AS `Quality`,`t`.`class` AS `class`,`t`.`subclass` AS `subclass`,`t`.`InventoryType` AS `InventoryType`,`t`.`AllowableClass` AS `AllowableClass`,`t`.`RequiredLevel` AS `RequiredLevel`,`t`.`armor` AS `armor`,`t`.`block` AS `block`,`t`.`delay` AS `delay`,`t`.`holy_res` AS `holy_res`,`t`.`fire_res` AS `fire_res`,`t`.`nature_res` AS `nature_res`,`t`.`frost_res` AS `frost_res`,`t`.`shadow_res` AS `shadow_res`,`t`.`arcane_res` AS `arcane_res`,`t`.`itemset` AS `itemset`,`t`.`MaxDurability` AS `MaxDurability`,`t`.`socketBonus` AS `socketBonus`,`t`.`GemProperties` AS `GemProperties`,`t`.`stat_type1` AS `stat_type1`,`t`.`stat_type2` AS `stat_type2`,`t`.`stat_type3` AS `stat_type3`,`t`.`stat_type4` AS `stat_type4`,`t`.`stat_type5` AS `stat_type5`,`t`.`stat_type6` AS `stat_type6`,`t`.`stat_type7` AS `stat_type7`,`t`.`stat_type8` AS `stat_type8`,`t`.`stat_type9` AS `stat_type9`,`t`.`stat_type10` AS `stat_type10`,`t`.`stat_value1` AS `stat_value1`,`t`.`stat_value2` AS `stat_value2`,`t`.`stat_value3` AS `stat_value3`,`t`.`stat_value4` AS `stat_value4`,`t`.`stat_value5` AS `stat_value5`,`t`.`stat_value6` AS `stat_value6`,`t`.`stat_value7` AS `stat_value7`,`t`.`stat_value8` AS `stat_value8`,`t`.`stat_value9` AS `stat_value9`,`t`.`stat_value10` AS `stat_value10`,`t`.`dmg_min1` AS `dmg_min1`,`t`.`dmg_min2` AS `dmg_min2`,`t`.`dmg_min3` AS `dmg_min3`,`t`.`dmg_min4` AS `dmg_min4`,`t`.`dmg_min5` AS `dmg_min5`,`t`.`dmg_max1` AS `dmg_max1`,`t`.`dmg_max2` AS `dmg_max2`,`t`.`dmg_max3` AS `dmg_max3`,`t`.`dmg_max4` AS `dmg_max4`,`t`.`dmg_max5` AS `dmg_max5`,`t`.`dmg_type1` AS `dmg_type1`,`t`.`dmg_type2` AS `dmg_type2`,`t`.`dmg_type3` AS `dmg_type3`,`t`.`dmg_type4` AS `dmg_type4`,`t`.`dmg_type5` AS `dmg_type5`,`t`.`socketColor_1` AS `socketColor_1`,`t`.`socketColor_2` AS `socketColor_2`,`t`.`socketColor_3` AS `socketColor_3`,`t`.`spellid_1` AS `spellid_1`,`t`.`spellid_2` AS `spellid_2`,`t`.`spellid_3` AS `spellid_3`,`t`.`spellid_4` AS `spellid_4`,`t`.`spellid_5` AS `spellid_5`,`t`.`spelltrigger_1` AS `spelltrigger_1`,`t`.`spelltrigger_2` AS `spelltrigger_2`,`t`.`spelltrigger_3` AS `spelltrigger_3`,`t`.`spelltrigger_4` AS `spelltrigger_4`,`t`.`spelltrigger_5` AS `spelltrigger_5`,`x`.`durability` AS `durability`,`x`.`enchantments` AS `enchantments` from (((@CHARACTERS@.`character_inventory` `i` join `fernportal`.`portal_characters` `c` on(`c`.`guid` = `i`.`guid`)) left join @WORLD@.`item_template` `t` on(`t`.`entry` = `i`.`item_template`)) left join `fernportal`.`native_items` `x` on(`x`.`guid` = `i`.`item` and `x`.`owner_guid` = `i`.`guid` and `x`.`itemEntry` = `i`.`item_template`)) where `i`.`bag` = 0 and `i`.`slot` between 0 and 18 */;
+/*!50001 SET character_set_client      = @saved_cs_client */;
+/*!50001 SET character_set_results     = @saved_cs_results */;
+/*!50001 SET collation_connection      = @saved_col_connection */;
+/*!50001 DROP VIEW IF EXISTS `portal_gems_i5`*/;
+/*!50001 SET @saved_cs_client          = @@character_set_client */;
+/*!50001 SET @saved_cs_results         = @@character_set_results */;
+/*!50001 SET @saved_col_connection     = @@collation_connection */;
+/*!50001 SET character_set_client      = utf8mb3 */;
+/*!50001 SET character_set_results     = utf8mb3 */;
+/*!50001 SET collation_connection      = utf8mb3_general_ci */;
+/*!50001 CREATE ALGORITHM=UNDEFINED */
+/*!50013 DEFINER=`fernweb_views`@`localhost` SQL SECURITY DEFINER */
+/*!50001 VIEW `portal_gems_i5` AS select @WORLD@.`item_template`.`entry` AS `entry`,@WORLD@.`item_template`.`name` AS `name` from @WORLD@.`item_template` where @WORLD@.`item_template`.`GemProperties` > 0 */;
+/*!50001 SET character_set_client      = @saved_cs_client */;
+/*!50001 SET character_set_results     = @saved_cs_results */;
+/*!50001 SET collation_connection      = @saved_col_connection */;
+/*!50001 DROP VIEW IF EXISTS `portal_status`*/;
+/*!50001 SET @saved_cs_client          = @@character_set_client */;
+/*!50001 SET @saved_cs_results         = @@character_set_results */;
+/*!50001 SET @saved_col_connection     = @@collation_connection */;
+/*!50001 SET character_set_client      = utf8mb3 */;
+/*!50001 SET character_set_results     = utf8mb3 */;
+/*!50001 SET collation_connection      = utf8mb3_general_ci */;
+/*!50001 CREATE ALGORITHM=UNDEFINED */
+/*!50013 DEFINER=`fernweb_views`@`localhost` SQL SECURITY DEFINER */
+/*!50001 VIEW `portal_status` AS select `r`.`realmflags` AS `realmflags`,`r`.`allowedSecurityLevel` AS `allowedSecurityLevel`,cast(unix_timestamp() as signed) - cast(`u`.`starttime` as signed) AS `seconds_up`,`u`.`uptime` AS `heartbeat`,(select count(0) from (@CHARACTERS@.`characters` `c` join @AUTH@.`account` `a` on(`c`.`account` = `a`.`id`)) where `c`.`online` = 1 and `c`.`deleteDate` is null and `a`.`username`  not like 'FWBOT%') AS `population`,(select count(0) from (@CHARACTERS@.`characters` `c` join @AUTH@.`account` `a` on(`c`.`account` = `a`.`id`)) where `c`.`online` = 1 and `c`.`deleteDate` is null and `a`.`username` like 'FWBOT%') AS `bots` from (@AUTH@.`realmlist` `r` left join @AUTH@.`uptime` `u` on(`u`.`realmid` = `r`.`id` and `u`.`starttime` = (select max(`z`.`starttime`) from @AUTH@.`uptime` `z` where `z`.`realmid` = `r`.`id`))) where `r`.`id` = 1 */;
+/*!50001 SET character_set_client      = @saved_cs_client */;
+/*!50001 SET character_set_results     = @saved_cs_results */;
+/*!50001 SET collation_connection      = @saved_col_connection */;
+/*!50001 DROP VIEW IF EXISTS `portrait_features`*/;
+/*!50001 SET @saved_cs_client          = @@character_set_client */;
+/*!50001 SET @saved_cs_results         = @@character_set_results */;
+/*!50001 SET @saved_col_connection     = @@collation_connection */;
+/*!50001 SET character_set_client      = utf8mb3 */;
+/*!50001 SET character_set_results     = utf8mb3 */;
+/*!50001 SET collation_connection      = utf8mb3_general_ci */;
+/*!50001 CREATE ALGORITHM=UNDEFINED */
+/*!50013 DEFINER=`portrait_fernportal`@`localhost` SQL SECURITY DEFINER */
+/*!50001 VIEW `portrait_features` AS select `p`.`guid` AS `guid`,`p`.`race` AS `race`,`p`.`class` AS `class`,`p`.`level` AS `level`,`c`.`gender` AS `gender`,`c`.`playerBytes` & 255 AS `skin`,`c`.`playerBytes` >> 8 & 255 AS `face`,`c`.`playerBytes` >> 16 & 255 AS `hairstyle`,`c`.`playerBytes` >> 24 & 255 AS `hair_color`,`c`.`playerBytes2` & 255 AS `facial_hair` from (`fernportal`.`portal_characters` `p` join @CHARACTERS@.`characters` `c` on(`c`.`guid` = `p`.`guid`)) */;
+/*!50001 SET character_set_client      = @saved_cs_client */;
+/*!50001 SET character_set_results     = @saved_cs_results */;
+/*!50001 SET collation_connection      = @saved_col_connection */;
+/*!50001 DROP VIEW IF EXISTS `sheet_arena`*/;
+/*!50001 SET @saved_cs_client          = @@character_set_client */;
+/*!50001 SET @saved_cs_results         = @@character_set_results */;
+/*!50001 SET @saved_col_connection     = @@collation_connection */;
+/*!50001 SET character_set_client      = utf8mb3 */;
+/*!50001 SET character_set_results     = utf8mb3 */;
+/*!50001 SET collation_connection      = utf8mb3_general_ci */;
+/*!50001 CREATE ALGORITHM=UNDEFINED */
+/*!50013 DEFINER=`fernweb_views`@`localhost` SQL SECURITY DEFINER */
+/*!50001 VIEW `sheet_arena` AS select `c`.`guid` AS `guid`,`t`.`name` AS `name`,`t`.`type` AS `type`,`m`.`personal_rating` AS `personal_rating`,`m`.`played_season` AS `played_season`,`m`.`wons_season` AS `wons_season`,`s`.`rating` AS `rating` from (((`fernportal`.`portal_characters` `c` join @CHARACTERS@.`arena_team_member` `m` on(`c`.`guid` = `m`.`guid`)) join @CHARACTERS@.`arena_team` `t` on(`t`.`arenateamid` = `m`.`arenateamid`)) left join @CHARACTERS@.`arena_team_stats` `s` on(`s`.`arenateamid` = `t`.`arenateamid`)) */;
+/*!50001 SET character_set_client      = @saved_cs_client */;
+/*!50001 SET character_set_results     = @saved_cs_results */;
+/*!50001 SET collation_connection      = @saved_col_connection */;
+/*!50001 DROP VIEW IF EXISTS `sheet_competition`*/;
+/*!50001 SET @saved_cs_client          = @@character_set_client */;
+/*!50001 SET @saved_cs_results         = @@character_set_results */;
+/*!50001 SET @saved_col_connection     = @@collation_connection */;
+/*!50001 SET character_set_client      = utf8mb3 */;
+/*!50001 SET character_set_results     = utf8mb3 */;
+/*!50001 SET collation_connection      = utf8mb3_general_ci */;
+/*!50001 CREATE ALGORITHM=UNDEFINED */
+/*!50013 DEFINER=`fernweb_views`@`localhost` SQL SECURITY DEFINER */
+/*!50001 VIEW `sheet_competition` AS select `c`.`guid` AS `guid`,`c`.`name` AS `name`,`c`.`class` AS `class`,`c`.`race` AS `race`,`c`.`level` AS `level`,`p`.`gender` AS `gender`,`t`.`arenateamid` AS `arenateamid`,`t`.`name` AS `team`,`t`.`type` AS `type`,`t`.`captainguid` = `c`.`guid` AS `captain`,`s`.`rating` AS `rating`,`s`.`rank` AS `placing`,`s`.`games_week` AS `games_week`,`s`.`wins_week` AS `wins_week`,`s`.`games_season` AS `games_season`,`s`.`wins_season` AS `wins_season`,`m`.`personal_rating` AS `personal_rating`,`m`.`played_week` AS `played_week`,`m`.`wons_week` AS `wons_week`,`m`.`played_season` AS `played_season`,`m`.`wons_season` AS `wons_season` from ((((`fernportal`.`portal_characters` `c` join @CHARACTERS@.`characters` `p` on(`c`.`guid` = `p`.`guid`)) join @CHARACTERS@.`arena_team_member` `m` on(`c`.`guid` = `m`.`guid`)) join @CHARACTERS@.`arena_team` `t` on(`t`.`arenateamid` = `m`.`arenateamid`)) left join @CHARACTERS@.`arena_team_stats` `s` on(`s`.`arenateamid` = `t`.`arenateamid`)) where `t`.`type` in (2,3,5) */;
+/*!50001 SET character_set_client      = @saved_cs_client */;
+/*!50001 SET character_set_results     = @saved_cs_results */;
+/*!50001 SET collation_connection      = @saved_col_connection */;
+/*!50001 DROP VIEW IF EXISTS `sheet_directory`*/;
+/*!50001 SET @saved_cs_client          = @@character_set_client */;
+/*!50001 SET @saved_cs_results         = @@character_set_results */;
+/*!50001 SET @saved_col_connection     = @@collation_connection */;
+/*!50001 SET character_set_client      = utf8mb3 */;
+/*!50001 SET character_set_results     = utf8mb3 */;
+/*!50001 SET collation_connection      = utf8mb3_general_ci */;
+/*!50001 CREATE ALGORITHM=UNDEFINED */
+/*!50013 DEFINER=`fernweb_views`@`localhost` SQL SECURITY DEFINER */
+/*!50001 VIEW `sheet_directory` AS select `c`.`guid` AS `guid`,`c`.`name` AS `name`,`c`.`class` AS `class`,`c`.`level` AS `level`,`c`.`race` AS `race`,`p`.`gender` AS `gender`,`g`.`guildid` AS `guildid`,`g`.`name` AS `guild`,`m`.`rank` AS `rank`,`r`.`rname` AS `rname`,`g`.`createdate` AS `createdate`,`g`.`leaderguid` = `m`.`guid` AS `master` from ((((`fernportal`.`portal_characters` `c` join @CHARACTERS@.`characters` `p` on(`c`.`guid` = `p`.`guid`)) join @CHARACTERS@.`guild_member` `m` on(`c`.`guid` = `m`.`guid`)) join @CHARACTERS@.`guild` `g` on(`g`.`guildid` = `m`.`guildid`)) left join @CHARACTERS@.`guild_rank` `r` on(`r`.`guildid` = `m`.`guildid` and `r`.`rid` = `m`.`rank`)) */;
+/*!50001 SET character_set_client      = @saved_cs_client */;
+/*!50001 SET character_set_results     = @saved_cs_results */;
+/*!50001 SET collation_connection      = @saved_col_connection */;
+/*!50001 DROP VIEW IF EXISTS `sheet_guild`*/;
+/*!50001 SET @saved_cs_client          = @@character_set_client */;
+/*!50001 SET @saved_cs_results         = @@character_set_results */;
+/*!50001 SET @saved_col_connection     = @@collation_connection */;
+/*!50001 SET character_set_client      = utf8mb3 */;
+/*!50001 SET character_set_results     = utf8mb3 */;
+/*!50001 SET collation_connection      = utf8mb3_general_ci */;
+/*!50001 CREATE ALGORITHM=UNDEFINED */
+/*!50013 DEFINER=`fernweb_views`@`localhost` SQL SECURITY DEFINER */
+/*!50001 VIEW `sheet_guild` AS select `c`.`guid` AS `guid`,`c`.`name` AS `name`,`c`.`level` AS `level`,`c`.`class` AS `class`,`m`.`guildid` AS `guildid`,`g`.`name` AS `guild`,`r`.`rname` AS `rname` from (((`fernportal`.`portal_characters` `c` join @CHARACTERS@.`guild_member` `m` on(`m`.`guid` = `c`.`guid`)) join @CHARACTERS@.`guild` `g` on(`g`.`guildid` = `m`.`guildid`)) left join @CHARACTERS@.`guild_rank` `r` on(`r`.`guildid` = `m`.`guildid` and `r`.`rid` = `m`.`rank`)) */;
+/*!50001 SET character_set_client      = @saved_cs_client */;
+/*!50001 SET character_set_results     = @saved_cs_results */;
+/*!50001 SET collation_connection      = @saved_col_connection */;
+/*!50001 DROP VIEW IF EXISTS `sheet_identity`*/;
+/*!50001 SET @saved_cs_client          = @@character_set_client */;
+/*!50001 SET @saved_cs_results         = @@character_set_results */;
+/*!50001 SET @saved_col_connection     = @@collation_connection */;
+/*!50001 SET character_set_client      = utf8mb3 */;
+/*!50001 SET character_set_results     = utf8mb3 */;
+/*!50001 SET collation_connection      = utf8mb3_general_ci */;
+/*!50001 CREATE ALGORITHM=UNDEFINED */
+/*!50013 DEFINER=`fernweb_views`@`localhost` SQL SECURITY DEFINER */
+/*!50001 VIEW `sheet_identity` AS select `c`.`guid` AS `guid`,`p`.`gender` AS `gender`,`p`.`chosenTitle` AS `chosenTitle`,`p`.`logout_time` AS `logout_time`,`p`.`health` AS `health`,`p`.`power1` AS `power1`,`p`.`power2` AS `power2`,`p`.`power4` AS `power4`,`b`.`str` AS `str`,`b`.`agi` AS `agi`,`b`.`sta` AS `sta`,`b`.`inte` AS `inte`,`b`.`spi` AS `spi`,1 AS `spec_count`,0 AS `active_spec` from ((`fernportal`.`portal_characters` `c` join @CHARACTERS@.`characters` `p` on(`c`.`guid` = `p`.`guid`)) left join @WORLD@.`player_levelstats` `b` on(`b`.`race` = `c`.`race` and `b`.`class` = `c`.`class` and `b`.`level` = `c`.`level`)) */;
+/*!50001 SET character_set_client      = @saved_cs_client */;
+/*!50001 SET character_set_results     = @saved_cs_results */;
+/*!50001 SET collation_connection      = @saved_col_connection */;
+/*!50001 DROP VIEW IF EXISTS `sheet_reputation`*/;
+/*!50001 SET @saved_cs_client          = @@character_set_client */;
+/*!50001 SET @saved_cs_results         = @@character_set_results */;
+/*!50001 SET @saved_col_connection     = @@collation_connection */;
+/*!50001 SET character_set_client      = utf8mb3 */;
+/*!50001 SET character_set_results     = utf8mb3 */;
+/*!50001 SET collation_connection      = utf8mb3_general_ci */;
+/*!50001 CREATE ALGORITHM=UNDEFINED */
+/*!50013 DEFINER=`fernweb_views`@`localhost` SQL SECURITY DEFINER */
+/*!50001 VIEW `sheet_reputation` AS select `c`.`guid` AS `guid`,`x`.`faction` AS `faction`,`x`.`standing` AS `standing`,`x`.`flags` AS `flags` from (`fernportal`.`portal_characters` `c` join @CHARACTERS@.`character_reputation` `x` on(`c`.`guid` = `x`.`guid`)) */;
+/*!50001 SET character_set_client      = @saved_cs_client */;
+/*!50001 SET character_set_results     = @saved_cs_results */;
+/*!50001 SET collation_connection      = @saved_col_connection */;
+/*!50001 DROP VIEW IF EXISTS `sheet_skills`*/;
+/*!50001 SET @saved_cs_client          = @@character_set_client */;
+/*!50001 SET @saved_cs_results         = @@character_set_results */;
+/*!50001 SET @saved_col_connection     = @@collation_connection */;
+/*!50001 SET character_set_client      = utf8mb3 */;
+/*!50001 SET character_set_results     = utf8mb3 */;
+/*!50001 SET collation_connection      = utf8mb3_general_ci */;
+/*!50001 CREATE ALGORITHM=UNDEFINED */
+/*!50013 DEFINER=`fernweb_views`@`localhost` SQL SECURITY DEFINER */
+/*!50001 VIEW `sheet_skills` AS select `c`.`guid` AS `guid`,`x`.`skill` AS `skill`,`x`.`value` AS `value`,`x`.`max` AS `max` from (`fernportal`.`portal_characters` `c` join @CHARACTERS@.`character_skills` `x` on(`c`.`guid` = `x`.`guid`)) */;
+/*!50001 SET character_set_client      = @saved_cs_client */;
+/*!50001 SET character_set_results     = @saved_cs_results */;
+/*!50001 SET collation_connection      = @saved_col_connection */;
+/*!50001 DROP VIEW IF EXISTS `sheet_snapshot`*/;
+/*!50001 SET @saved_cs_client          = @@character_set_client */;
+/*!50001 SET @saved_cs_results         = @@character_set_results */;
+/*!50001 SET @saved_col_connection     = @@collation_connection */;
+/*!50001 SET character_set_client      = utf8mb3 */;
+/*!50001 SET character_set_results     = utf8mb3 */;
+/*!50001 SET collation_connection      = utf8mb3_general_ci */;
+/*!50001 CREATE ALGORITHM=UNDEFINED */
+/*!50013 DEFINER=`fernweb_views`@`localhost` SQL SECURITY DEFINER */
+/*!50001 VIEW `sheet_snapshot` AS select `c`.`guid` AS `guid`,`s`.`maxhealth` AS `maxhealth`,`s`.`maxpower1` AS `maxpower1`,`s`.`maxpower4` AS `maxpower4`,`s`.`strength` AS `strength`,`s`.`agility` AS `agility`,`s`.`stamina` AS `stamina`,`s`.`intellect` AS `intellect`,`s`.`spirit` AS `spirit`,`s`.`armor` AS `armor`,`s`.`resFire` AS `resFire`,`s`.`resFrost` AS `resFrost`,`s`.`resNature` AS `resNature`,`s`.`resShadow` AS `resShadow`,`s`.`resArcane` AS `resArcane`,`s`.`blockPct` AS `blockPct`,`s`.`dodgePct` AS `dodgePct`,`s`.`parryPct` AS `parryPct`,`s`.`critPct` AS `critPct`,`s`.`rangedCritPct` AS `rangedCritPct`,`s`.`attackPower` AS `attackPower`,`s`.`rangedAttackPower` AS `rangedAttackPower`,`s`.`spellPower` AS `spellPower` from (`fernportal`.`portal_characters` `c` join @CHARACTERS@.`character_stats` `s` on(`s`.`guid` = `c`.`guid`)) */;
+/*!50001 SET character_set_client      = @saved_cs_client */;
+/*!50001 SET character_set_results     = @saved_cs_results */;
+/*!50001 SET collation_connection      = @saved_col_connection */;
+/*!50001 DROP VIEW IF EXISTS `sheet_spell`*/;
+/*!50001 SET @saved_cs_client          = @@character_set_client */;
+/*!50001 SET @saved_cs_results         = @@character_set_results */;
+/*!50001 SET @saved_col_connection     = @@collation_connection */;
+/*!50001 SET character_set_client      = utf8mb3 */;
+/*!50001 SET character_set_results     = utf8mb3 */;
+/*!50001 SET collation_connection      = utf8mb3_general_ci */;
+/*!50001 CREATE ALGORITHM=UNDEFINED */
+/*!50013 DEFINER=`fernweb_views`@`localhost` SQL SECURITY DEFINER */
+/*!50001 VIEW `sheet_spell` AS select `c`.`guid` AS `guid`,`x`.`spell` AS `spell`,`x`.`disabled` AS `disabled` from (`fernportal`.`portal_characters` `c` join @CHARACTERS@.`character_spell` `x` on(`c`.`guid` = `x`.`guid`)) where `x`.`disabled` = 0 */;
+/*!50001 SET character_set_client      = @saved_cs_client */;
+/*!50001 SET character_set_results     = @saved_cs_results */;
+/*!50001 SET collation_connection      = @saved_col_connection */;
+/*!50001 DROP VIEW IF EXISTS `sheet_talent`*/;
+/*!50001 SET @saved_cs_client          = @@character_set_client */;
+/*!50001 SET @saved_cs_results         = @@character_set_results */;
+/*!50001 SET @saved_col_connection     = @@collation_connection */;
+/*!50001 SET character_set_client      = utf8mb3 */;
+/*!50001 SET character_set_results     = utf8mb3 */;
+/*!50001 SET collation_connection      = utf8mb3_general_ci */;
+/*!50001 CREATE ALGORITHM=UNDEFINED */
+/*!50013 DEFINER=`fernweb_views`@`localhost` SQL SECURITY DEFINER */
+/*!50001 VIEW sheet_talent AS SELECT guid,spell,0 spec FROM fernportal.sheet_spell */;
+/*!50001 SET character_set_client      = @saved_cs_client */;
+/*!50001 SET character_set_results     = @saved_cs_results */;
+/*!50001 SET collation_connection      = @saved_col_connection */;
+/*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
+
+/*!40101 SET SQL_MODE=@OLD_SQL_MODE */;
+/*!40014 SET FOREIGN_KEY_CHECKS=@OLD_FOREIGN_KEY_CHECKS */;
+/*!40014 SET UNIQUE_CHECKS=@OLD_UNIQUE_CHECKS */;
+/*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
+/*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
+/*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
+/*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
+
+USE fernportal;
+/*M!999999\- enable the sandbox mode */ 
+
+/*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
+/*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
+/*!40101 SET @OLD_COLLATION_CONNECTION=@@COLLATION_CONNECTION */;
+/*!40101 SET NAMES utf8mb4 */;
+/*!40103 SET @OLD_TIME_ZONE=@@TIME_ZONE */;
+/*!40103 SET TIME_ZONE='+00:00' */;
+/*!40014 SET @OLD_FOREIGN_KEY_CHECKS=@@FOREIGN_KEY_CHECKS, FOREIGN_KEY_CHECKS=0 */;
+/*!40101 SET @OLD_SQL_MODE=@@SQL_MODE, SQL_MODE='NO_AUTO_VALUE_ON_ZERO' */;
+/*!40111 SET @OLD_SQL_NOTES=@@SQL_NOTES, SQL_NOTES=0 */;
+
+LOCK TABLES `forum_sections` WRITE;
+/*!40000 ALTER TABLE `forum_sections` DISABLE KEYS */;
+INSERT INTO `forum_sections` VALUES
+(1,'Royal Announcements',10,0,0),
+(2,'Community',20,0,0),
+(3,'Gameplay',30,0,0),
+(4,'Class Discussion',40,0,0),
+(5,'Player versus Environment',50,0,0),
+(6,'Player versus Player',60,0,0),
+(7,'Guilds',70,0,0),
+(8,'Marketplace',80,0,0),
+(9,'Support',90,0,0),
+(10,'The Tavern',100,0,0),
+(11,'Royal Chambers',110,1,0);
+/*!40000 ALTER TABLE `forum_sections` ENABLE KEYS */;
+UNLOCK TABLES;
+
+LOCK TABLES `forum_boards` WRITE;
+/*!40000 ALTER TABLE `forum_boards` DISABLE KEYS */;
+INSERT INTO `forum_boards` VALUES
+(1,1,NULL,'Official Announcements',10,1,0,0,'',NULL,1,0),
+(2,1,NULL,'Patch Notes',20,1,0,0,'',NULL,1,0),
+(3,1,NULL,'Maintenance Notices',30,1,0,0,'',NULL,1,0),
+(4,2,NULL,'General Discussion',40,0,0,0,'',NULL,1,0),
+(5,2,NULL,'Introductions',50,0,0,0,'',NULL,1,0),
+(6,2,NULL,'Suggestions and Feedback',60,0,0,0,'',NULL,1,0),
+(7,3,NULL,'General Gameplay',70,0,0,0,'',NULL,1,0),
+(8,3,NULL,'Professions',80,0,0,0,'',NULL,1,0),
+(9,3,NULL,'Quests and Exploration',90,0,0,0,'',NULL,1,0),
+(10,4,NULL,'Druid',100,0,0,0,'',NULL,1,0),
+(11,4,NULL,'Hunter',110,0,0,0,'',NULL,1,0),
+(12,4,NULL,'Mage',120,0,0,0,'',NULL,1,0),
+(13,4,NULL,'Paladin',130,0,0,0,'',NULL,1,0),
+(14,4,NULL,'Priest',140,0,0,0,'',NULL,1,0),
+(15,4,NULL,'Rogue',150,0,0,0,'',NULL,1,0),
+(16,4,NULL,'Shaman',160,0,0,0,'',NULL,1,0),
+(17,4,NULL,'Warlock',170,0,0,0,'',NULL,1,0),
+(18,4,NULL,'Warrior',180,0,0,0,'',NULL,1,0),
+(19,5,NULL,'Dungeons',190,0,0,0,'',NULL,1,0),
+(20,5,NULL,'Raids',200,0,0,0,'',NULL,1,0),
+(21,5,20,'Raid Recruitment',210,0,0,0,'',NULL,1,0),
+(22,6,NULL,'Battlegrounds',220,0,0,0,'',NULL,1,0),
+(23,6,NULL,'Arenas',230,0,0,0,'',NULL,1,0),
+(24,6,NULL,'World PvP',240,0,0,0,'',NULL,1,0),
+(25,7,NULL,'Guild Recruitment',250,0,0,0,'',NULL,1,0),
+(26,7,NULL,'Looking for Guild',260,0,0,0,'',NULL,1,0),
+(27,8,NULL,'Trading',270,0,0,0,'',NULL,1,0),
+(28,8,NULL,'Crafting Services',280,0,0,0,'',NULL,1,0),
+(29,9,NULL,'Technical Support',290,0,0,0,'',NULL,1,0),
+(30,9,NULL,'Bug Reports',300,0,0,0,'',NULL,1,0),
+(31,10,NULL,'Off Topic',310,0,0,0,'',NULL,1,0),
+(32,10,NULL,'Screenshots',320,0,0,0,'',NULL,1,0),
+(33,10,NULL,'Community Creations',330,0,0,0,'',NULL,1,0),
+(34,11,NULL,'Staff Discussion',340,0,0,0,'',NULL,1,0),
+(35,11,NULL,'Administrative Discussion',350,0,0,0,'',NULL,1,0);
+/*!40000 ALTER TABLE `forum_boards` ENABLE KEYS */;
+UNLOCK TABLES;
+/*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
+
+/*!40101 SET SQL_MODE=@OLD_SQL_MODE */;
+/*!40014 SET FOREIGN_KEY_CHECKS=@OLD_FOREIGN_KEY_CHECKS */;
+/*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
+/*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
+/*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
+/*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
+
+INSERT INTO fernportal.forum_config (id,prefs) VALUES (1,'{}');
+GRANT SELECT ON fernportal.sheet_spell TO fernweb_views@localhost;
+USE fernportal;
+-- The portal login may request saved rows only through the account-scoped routine.
+GRANT SELECT ON fernportal.native_items TO fernweb_gate@localhost;
+GRANT SELECT (guid,bag,slot,item,item_template) ON @CHARACTERS@.character_inventory TO fernweb_gate@localhost;
+GRANT SELECT (entry,name,displayid,Quality,MaxDurability) ON @WORLD@.item_template TO fernweb_gate@localhost;
+GRANT SELECT (guid,quest,status,rewarded) ON @CHARACTERS@.character_queststatus TO fernweb_gate@localhost;
+GRANT SELECT (entry,Title) ON @WORLD@.quest_template TO fernweb_gate@localhost;
+DELIMITER ;;
+CREATE OR REPLACE DEFINER=fernweb_gate@localhost PROCEDURE saved_inventory(IN uid INT UNSIGNED, IN who VARCHAR(32))
+READS SQL DATA SQL SECURITY DEFINER
+BEGIN
+ SELECT c.name hero,i.slot,IF(i.bag=0,NULL,b.slot) container_slot,
+        i.item_template entry,t.name,t.displayid,t.Quality,t.MaxDurability,x.stackCount,x.durability,x.randomPropertyId
+ FROM @CHARACTERS@.characters c
+ JOIN @AUTH@.account a ON a.id=c.account
+ JOIN @CHARACTERS@.character_inventory i ON i.guid=c.guid
+ LEFT JOIN @CHARACTERS@.character_inventory b ON b.item=i.bag AND b.guid=c.guid AND b.bag=0
+ JOIN native_items x ON x.guid=i.item AND x.owner_guid=c.guid AND x.itemEntry=i.item_template
+ JOIN @WORLD@.item_template t ON t.entry=i.item_template
+ WHERE c.account=uid AND BINARY UPPER(a.username)=BINARY who AND c.deleteDate IS NULL
+ AND a.playerBot=0 AND a.username NOT LIKE 'FWBOT%'
+ AND ((i.bag=0 AND (i.slot<74 OR i.slot BETWEEN 86 AND 117))
+ OR (i.bag<>0 AND (b.slot BETWEEN 19 AND 22 OR b.slot BETWEEN 67 AND 73)))
+ ORDER BY c.guid,container_slot,i.slot LIMIT 6000;
+END ;;
+CREATE OR REPLACE DEFINER=fernweb_gate@localhost PROCEDURE saved_quests(IN uid INT UNSIGNED, IN who VARCHAR(32))
+READS SQL DATA SQL SECURITY DEFINER
+BEGIN
+ SELECT c.name hero,q.quest,t.Title,q.status
+ FROM @CHARACTERS@.characters c JOIN @AUTH@.account a ON a.id=c.account
+ JOIN @CHARACTERS@.character_queststatus q ON q.guid=c.guid
+ JOIN @WORLD@.quest_template t ON t.entry=q.quest
+ WHERE c.account=uid AND BINARY UPPER(a.username)=BINARY who AND c.deleteDate IS NULL
+ AND a.playerBot=0 AND a.username NOT LIKE 'FWBOT%' AND q.rewarded=0 AND q.status IN (1,3,5)
+ ORDER BY c.guid,t.Title LIMIT 300;
+END ;;
+DELIMITER ;
+GRANT EXECUTE ON PROCEDURE fernportal.saved_inventory TO fernweb@localhost;
+GRANT EXECUTE ON PROCEDURE fernportal.saved_quests TO fernweb@localhost;
+GRANT EXECUTE ON PROCEDURE fernportal.saved_inventory TO fernweb_gate@localhost;
+GRANT EXECUTE ON PROCEDURE fernportal.saved_quests TO fernweb_gate@localhost;

@@ -1,38 +1,9 @@
-# Using the Fernweh identity
+# An independent identity
 
-## Preserve the original edition
+Set your site, realm, organization, headline, support URL, public description and footer through the installation settings or Foundry. Review every generated handbook, declaration and privacy notice before hosting. Original editorial copy contains project history and examples. Replace outdated references with your own verified information and retain attribution.
 
-Use the default build to reproduce the historical portal for private use or to preserve an unaltered release. Keep the original notices and label an independent archive with its date, version and operator. Follow the [limited identity permission](TRADEMARKS.md).
+The generated site uses the original Lantern and Rosette vectors in the crest and medal slots unless you supply artwork. Gate uses Warden with a gold-framed enamel cartouche and the selected emblem. No official identity files are included. Supply a root-controlled directory via --art containing crest.webp and medal.webp. Use square, plain lossy VP8 WebP files, 24–1024 pixels per side, at most 1 MiB each, without extra chunks. Review rights and image safety independently. Keep originals, author and modification records. Never put credentials, metadata with personal details, or private artwork in static/.
 
-For the original repository, use the [1800 × 600 banner](docs/images/fernweh-banner.jpg) uncropped and the [transparent crest](docs/images/fernweh-crest.png) sparingly. The [1280 × 640 social image](docs/images/fernweh-social.jpg) is a separate repository preview. Keep the proportions and do not attach badges or slogans to the artwork. The compass star recalls the north star. The bridge and observatory represent a journey across generations.
+Foundry selects approved slots from community/heraldry.json. Local crest and medal IDs are excluded from presentation exports. The installed images themselves are public. Shared illustrations support forum medallions, category art and administrative decoration. Portraits fall back to the hooded Sentinel. For a custom pack place a reviewed manifest.json and its files under config/packs/portraits. See Collection.load in portraits.py for the versioned variant, race, frame and fallback rules. Use validated local raster files only. Keep pack paths free of links.
 
-| Color | Value | Use |
-| --- | --- | --- |
-| Midnight | `#072331` | Background |
-| Ivory | `#F6E9CC` | Text on midnight |
-| Emerald | `#159B79` | Decorative accents |
-| Antique gold | `#D6A552` | Compass and border details |
-
-Use alternative text that communicates the image’s role. Label screenshots as captures of the website. Keep promotional artwork distinct from screenshots.
-
-## Build an independent edition
-
-Choose a distinct name and supply two WebP files you have the right to use. Place them next to a UTF-8 file called `brand.toml` in a separate folder. A transparent logo and a square icon work best. Use simple filenames without directory components. Each file may be up to 2,000,000 bytes.
-
-```toml
-name = "Lantern Vale"
-logo = "lantern.webp"
-icon = "star.webp"
-```
-
-Run from the repository root, adjusting the path to your configuration.
-
-```sh
-python3 -IB tools/public_build.py --origin https://realm.example --brand ../identity/brand.toml
-```
-
-The builder checks the original media first. It then replaces the masthead crest and medal in the output archive, changes the site name, identifies the adaptation and adds credits at `/legal/` and `/licenses.txt`. Historical stories, project references and original illustration credits remain intact. The build does not edit the original files. The example names are illustrative. No replacement art is bundled.
-
-Before publishing your fork, review the title, favicon, navigation, achievements, policies and editorial text. Replace official GitHub images in your README, social preview and account identity. Capture new screenshots. Document the rights for your replacement images and any additional edits. Supply a working source link for your revision and review the privacy statements against your host’s practices. A custom origin alone does not change the branding.
-
-Use the [self-hosting guide](docs/self-hosting.md) with the actual output directory printed for your build. The historical checksum applies only to the original edition.
+Other reviewed, trusted local inputs under config/packs may include zones.json, recovery.json, catalog.json, sheet.json, inspect7.json, [talent_chains.json](documentation/ARMORY.md), trades.json, asc.json and matching talents.json and races.json, with icons under icons/. These are privileged content inputs, never uploads. The detailed guides expect a matching English TBC pack. Without it detailed guide pages and calculator are unavailable. No client extracts are supplied. The optional armory_catalog.py reads an operator-selected, permitted data directory and emits JSON to standard output. Review privately before installing as asc.json. Never redistribute that output without separate permission. Consult [notices](THIRD_PARTY_NOTICES.md).

@@ -1,0 +1,3 @@
+GRANT SELECT (entry,schedule_type,occurence,length,holiday,description,linkedTo,EventGroup) ON @WORLD@.game_event TO 'fernobserve'@'localhost';
+GRANT SELECT (entry,start_time,end_time) ON @WORLD@.game_event_time TO 'fernobserve'@'localhost';
+GRANT SELECT (Id,SpellName) ON @WORLD@.spell_template TO 'fernobserve'@'localhost';

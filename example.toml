@@ -1,0 +1,8 @@
+implementation = "one" # or "cmangos"
+socket = "/run/mysqld/mysqld.sock"
+auth = "realmd"
+characters = "characters"
+world = "mangos"
+auth_port = 3724
+world_port = 8085
+address = "game.example.org"

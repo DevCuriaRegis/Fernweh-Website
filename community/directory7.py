@@ -1,8 +1,9 @@
+import portraits
 from collections import defaultdict
 from datetime import datetime,timezone
 from html import escape as e
 from urllib.parse import quote,urlencode,parse_qsl
-from sheet import D,RACE,heading,row
+from sheet import D,RACE,heading,row,ALIASES,talent_ranks
 
 def parameters(env):
     return dict(parse_qsl(env.get('QUERY_STRING',''),max_num_fields=12))
@@ -18,8 +19,8 @@ def crest(text):
 
 def person(m,classes,races):
     cl=m['class']
-    face=RACE[m['race']]+16*m['gender']
-    return f'<div class="person7 class{cl}"><i class="face pos{face}" aria-hidden="true"></i><div>{link(m)}<br><i class="cicon7"></i>{m["level"]} {e(races[m["race"]])} {e(classes[cl])}</div></div>'
+    face=portraits.face(m,'roster')
+    return f'<div class="person7 class{cl}">{face}<div>{link(m)}<br><i class="cicon7"></i>{m["level"]} {e(races.get(m["race"],"Unknown race"))} {e(classes.get(cl,"Adventurer"))}</div></div>'
 
 def pager(url,params,key,page,more):
     def go(n,label):
@@ -29,31 +30,30 @@ def pager(url,params,key,page,more):
 
 def sidebar(query,guild,c,path,env,classes):
     page=max(1,number(parameters(env).get('roster')))
-    members=query('SELECT name,class,level FROM sheet_directory WHERE guildid=%s ORDER BY name LIMIT 9 OFFSET %s',(guild['guildid'],8*(page-1)))
+    members=query('SELECT guid,name,race,gender,class,level FROM sheet_directory WHERE guildid=%s ORDER BY name LIMIT 9 OFFSET %s',(guild['guildid'],8*(page-1)))
     url=f'/armory/guild/{guild["guildid"]}/'
     out=f'<section class="mini7"><a href="{url}">{e(guild["guild"])}</a>'
     for m in members[:8]:
         current=' selected7' if m['name']==c['name'] else ''
-        out+=f'<div class="class{m["class"]}{current}">{link(m)} <span>{m["level"]} <i class="cicon7" role="img" aria-label="{classes[m["class"]]}"></i></span></div>'
+        out+=f'<div class="class{m["class"]}{current}">{portraits.face(m,"mini")}{link(m)} <span>{m["level"]} <i class="cicon7" role="img" aria-label="{classes.get(m["class"],"Adventurer")}"></i></span></div>'
     return out+pager(path,{},'roster',page,len(members)>8)+f'<a href="{url}">Full guild roster</a></section>'
 
 def expertise(query,members):
     if not members:return {}
-    if not D["talents"] and not D["skills"]:return {m["guid"]:"" for m in members}
     ids=tuple(m['guid'] for m in members)
     profs=defaultdict(list)
     for r in query('SELECT guid,skill FROM sheet_skills WHERE guid IN %s AND skill IN (164,165,171,182,186,197,202,333,393,755) ORDER BY skill',(ids,)):
-        profs[r['guid']].append(D['skills'].get(str(r['skill']),['Skill '+str(r['skill'])])[0])
-    ranks=defaultdict(dict)
-    for r in query('SELECT guid,spell FROM sheet_spell WHERE guid IN %s AND spell IN %s',(ids,tuple(map(int,D['talents'])) or (0,))):
-        v=D['talents'][str(r['spell'])]
-        known=ranks[r['guid']]
-        if v[2]>known.get(v[0],(0,0,0))[2]:known[v[0]]=v
+        profs[r['guid']].append(D['skills'][str(r['skill'])][0])
+    learned=defaultdict(list)
+    relevant=tuple(sorted(map(int, D['talents'].keys() | ALIASES.keys())))
+    if relevant:
+        for r in query('SELECT guid,spell FROM sheet_spell WHERE guid IN %s AND spell IN %s',(ids,relevant)):
+            learned[r['guid']].append(r)
     out={}
     for m in members:
         guid=m['guid']
         pts=defaultdict(int)
-        for v in ranks[guid].values():
+        for v in talent_ranks(learned[guid]).values():
             if D['trees'][str(v[1])][1] & (1<<(m['class']-1)):pts[v[1]]+=v[2]
         leader=''
         if pts and list(pts.values()).count(max(pts.values()))==1:
@@ -73,6 +73,9 @@ def guild_page(query,gid,env,classes,races,selected=''):
     leader=next((link({'name':r['leader']}) for r in ranks if r['leader']),'')
     name=e(g['guild'])
     out=f'<header class="hero6 frame banner7">{crest("⚜")}<div><h1><a href="{url}">{name}</a></h1>Fernweh · {faction} · {count} public member{"s" if count!=1 else ""}</div></header>'
+    import ascension
+    out=out.replace(crest("⚜"),ascension.herald(query,'guild',gid) or crest("⚜")).replace('Fernweh ·',ascension.realm()+' ·')
+    out+=ascension.guild_summary(query,gid,classes,races)
     if leader:out+=row('Guild master',leader)
     if founded:out+=row('Founded',founded)
     if selected:out+=f'<p><a href="{url}">Open guild profile ›</a></p>'
@@ -82,7 +85,7 @@ def guild_page(query,gid,env,classes,races,selected=''):
     where=' WHERE guildid=%s'
     values=[gid]
     if search:
-        where+=' AND LOCATE(%s,name)>0'
+        where+=' AND LOCATE(LOWER(%s),LOWER(name))>0'
         values.append(search)
     out+=f'<form class="filters7" method="get" action="{url}"><label>Member<input type="search" maxlength="12" name="member" value="{e(search)}"></label>'
     orders={'rank':'`rank`,name','name':'name','level':'level DESC,name','ascending':'level,name'}
@@ -136,6 +139,8 @@ def arena_page(query,tid,classes,races):
     m=members[0]
     n=m['type']
     out=f'<header class="hero6 frame banner7">{crest(f"{n}v{n}")}<div><h1>{e(m["team"])}</h1>Fernweh · {n}v{n} Arena</div></header>'
+    import ascension
+    out=out.replace(crest(f'{n}v{n}'),ascension.herald(query,'arena_team',tid) or crest(f'{n}v{n}')).replace('Fernweh ·',ascension.realm()+' ·')
     if m['captain']:out+=row('Captain',link(m))
     out+=team_stats(m)+heading('Public roster · personal records')
     for r in members:

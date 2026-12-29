@@ -1,0 +1,892 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "schema",
+    "values"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "realm-presentation/1"
+    },
+    "values": {
+      "type": "object",
+      "additionalProperties": false,
+      "minProperties": 1,
+      "properties": {
+        "organization": {
+          "title": "Organization",
+          "description": "identity",
+          "type": "string",
+          "maxLength": 72,
+          "minLength": 1
+        },
+        "organization_url": {
+          "title": "Organization destination",
+          "description": "identity",
+          "type": "string",
+          "maxLength": 200,
+          "pattern": "^(?:https://[a-zA-Z0-9.-]+(?:/[A-Za-z0-9/_-]*)?|/(?!/)[A-Za-z0-9/_-]*)$"
+        },
+        "website": {
+          "title": "Website name",
+          "description": "identity",
+          "type": "string",
+          "maxLength": 72,
+          "minLength": 1
+        },
+        "title": {
+          "title": "Browser title suffix · blank follows website",
+          "description": "identity",
+          "type": "string",
+          "maxLength": 72
+        },
+        "realm": {
+          "title": "Realm display name",
+          "description": "identity",
+          "type": "string",
+          "maxLength": 72,
+          "minLength": 1
+        },
+        "headline": {
+          "title": "Homepage headline",
+          "description": "identity",
+          "type": "string",
+          "maxLength": 95,
+          "minLength": 1
+        },
+        "subtitle": {
+          "title": "Homepage introduction",
+          "description": "identity",
+          "type": "string",
+          "maxLength": 180,
+          "minLength": 1
+        },
+        "description": {
+          "title": "Realm description · blank follows the observation",
+          "description": "identity",
+          "type": "string",
+          "maxLength": 480
+        },
+        "footer": {
+          "title": "Footer inscription",
+          "description": "identity",
+          "type": "string",
+          "maxLength": 120,
+          "minLength": 1
+        },
+        "credit": {
+          "title": "Additional copyright or attribution",
+          "description": "identity",
+          "type": "string",
+          "maxLength": 180
+        },
+        "motto": {
+          "title": "Correspondence motto",
+          "description": "identity",
+          "type": "string",
+          "maxLength": 120,
+          "minLength": 1
+        },
+        "type": {
+          "title": "Realm type",
+          "description": "connection",
+          "type": "string",
+          "maxLength": 72,
+          "enum": [
+            "Observed",
+            "Normal",
+            "PvP",
+            "Roleplay",
+            "Roleplay PvP"
+          ]
+        },
+        "cap": {
+          "title": "Level cap · blank follows the observation",
+          "description": "connection",
+          "anyOf": [
+            {
+              "const": ""
+            },
+            {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 70
+            }
+          ]
+        },
+        "support": {
+          "title": "Support destination",
+          "description": "community",
+          "type": "string",
+          "maxLength": 200,
+          "pattern": "^(?:https://[a-zA-Z0-9.-]+(?:/[A-Za-z0-9/_-]*)?|/(?!/)[A-Za-z0-9/_-]*)$"
+        },
+        "community": {
+          "title": "Community destination",
+          "description": "community",
+          "type": "string",
+          "maxLength": 200,
+          "pattern": "^(?:https://[a-zA-Z0-9.-]+(?:/[A-Za-z0-9/_-]*)?|/(?!/)[A-Za-z0-9/_-]*)$"
+        },
+        "introduction": {
+          "title": "Welcome on the community index",
+          "description": "community",
+          "type": "string",
+          "maxLength": 300
+        },
+        "guidance": {
+          "title": "Supplement to community guidelines",
+          "description": "community",
+          "type": "string",
+          "maxLength": 500
+        },
+        "registration": {
+          "title": "Accept registrations",
+          "description": "registration",
+          "type": "boolean"
+        },
+        "closure": {
+          "title": "Message while closed",
+          "description": "registration",
+          "type": "string",
+          "maxLength": 320,
+          "minLength": 1
+        },
+        "letter": {
+          "title": "Public name on correspondence · blank follows website",
+          "description": "post",
+          "type": "string",
+          "maxLength": 72
+        },
+        "language": {
+          "title": "Installed language",
+          "description": "localization",
+          "type": "string",
+          "maxLength": 72,
+          "enum": [
+            "English"
+          ]
+        },
+        "zone": {
+          "title": "Realm time zone",
+          "description": "Installed IANA zone identifier",
+          "type": "string",
+          "maxLength": 72
+        },
+        "date": {
+          "title": "Date format",
+          "description": "localization",
+          "type": "string",
+          "maxLength": 72,
+          "enum": [
+            "Day Month Year",
+            "Year-Month-Day",
+            "Month Day, Year"
+          ]
+        },
+        "clock": {
+          "title": "Clock",
+          "description": "localization",
+          "type": "string",
+          "maxLength": 72,
+          "enum": [
+            "24 hour",
+            "12 hour"
+          ]
+        },
+        "number": {
+          "title": "Population grouping",
+          "description": "localization",
+          "type": "string",
+          "maxLength": 72,
+          "enum": [
+            "Plain",
+            "Comma",
+            "Thin space",
+            "Period"
+          ]
+        },
+        "local": {
+          "title": "Public clock basis",
+          "description": "localization",
+          "type": "string",
+          "maxLength": 72,
+          "enum": [
+            "Realm time",
+            "UTC",
+            "Realm time and UTC"
+          ]
+        },
+        "accent": {
+          "title": "Metalwork",
+          "description": "art",
+          "type": "string",
+          "maxLength": 72,
+          "enum": [
+            "Antique gold",
+            "Silver",
+            "Copper"
+          ]
+        },
+        "art.organization": {
+          "title": "Organization insignia",
+          "description": "art",
+          "type": "string",
+          "maxLength": 72,
+          "enum": [
+            "crown"
+          ]
+        },
+        "art.emblem": false,
+        "art.hero": false,
+        "art.sky": false,
+        "art.environment": false,
+        "art.account": false,
+        "art.gate": false,
+        "art.ornament": false,
+        "art.favicon": false,
+        "module.forums": {
+          "title": "Community Forums",
+          "description": "modules",
+          "type": "boolean"
+        },
+        "module.armory": {
+          "title": "Living Armory",
+          "description": "modules",
+          "type": "boolean"
+        },
+        "module.library": {
+          "title": "Living Encyclopedia",
+          "description": "modules",
+          "type": "boolean"
+        },
+        "module.talents": {
+          "title": "Talent Calculator",
+          "description": "modules",
+          "type": "boolean"
+        },
+        "module.classes": {
+          "title": "Class Guides",
+          "description": "modules",
+          "type": "boolean"
+        },
+        "module.races": {
+          "title": "Race Guides",
+          "description": "modules",
+          "type": "boolean"
+        },
+        "module.professions": {
+          "title": "Profession Guides",
+          "description": "modules",
+          "type": "boolean"
+        },
+        "module.ledger": {
+          "title": "Artisan’s Ledger",
+          "description": "modules",
+          "type": "boolean"
+        },
+        "module.observatory": {
+          "title": "Living Realm Observatory",
+          "description": "modules",
+          "type": "boolean"
+        },
+        "module.census": {
+          "title": "Realm Census",
+          "description": "modules",
+          "type": "boolean"
+        },
+        "module.history": {
+          "title": "Realm History",
+          "description": "modules",
+          "type": "boolean"
+        },
+        "module.calendar": {
+          "title": "Realm Calendar",
+          "description": "modules",
+          "type": "boolean"
+        },
+        "module.achievements": {
+          "title": "Achievements",
+          "description": "modules",
+          "type": "boolean"
+        },
+        "module.bots": {
+          "title": "PlayerBots",
+          "description": "modules",
+          "type": "boolean"
+        },
+        "module.transmog": {
+          "title": "Transmogrification",
+          "description": "modules",
+          "type": "boolean"
+        },
+        "module.guilds": {
+          "title": "Guild Directory",
+          "description": "modules",
+          "type": "boolean"
+        },
+        "module.pvp": {
+          "title": "Arena & PvP",
+          "description": "modules",
+          "type": "boolean"
+        },
+        "module.post": {
+          "title": "Royal Post · community mail",
+          "description": "modules",
+          "type": "boolean"
+        },
+        "module.news": {
+          "title": "Royal Scriptorium",
+          "description": "modules",
+          "type": "boolean"
+        },
+        "module.media": {
+          "title": "Media Gallery",
+          "description": "modules",
+          "type": "boolean"
+        },
+        "module.ascension": {
+          "title": "Ascension",
+          "description": "modules",
+          "type": "boolean"
+        },
+        "module.auction-house": {
+          "title": "Auction house",
+          "description": "modules",
+          "type": "boolean"
+        },
+        "module.barber": {
+          "title": "Barber services",
+          "description": "modules",
+          "type": "boolean"
+        },
+        "module.dual-spec": {
+          "title": "Dual specialization",
+          "description": "modules",
+          "type": "boolean"
+        },
+        "module.dummies": {
+          "title": "Training dummies",
+          "description": "modules",
+          "type": "boolean"
+        },
+        "rate.Rate.XP.Kill.Vanilla": {
+          "title": "Original maps · Kill",
+          "description": "rates",
+          "anyOf": [
+            {
+              "const": ""
+            },
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100000,
+              "multipleOf": 1e-06
+            }
+          ]
+        },
+        "rate.Rate.XP.Quest.Vanilla": {
+          "title": "Original maps · Quest",
+          "description": "rates",
+          "anyOf": [
+            {
+              "const": ""
+            },
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100000,
+              "multipleOf": 1e-06
+            }
+          ]
+        },
+        "rate.Rate.XP.Explore.Vanilla": {
+          "title": "Original maps · Exploration",
+          "description": "rates",
+          "anyOf": [
+            {
+              "const": ""
+            },
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100000,
+              "multipleOf": 1e-06
+            }
+          ]
+        },
+        "rate.Rate.Pet.XP.Kill.Vanilla": {
+          "title": "Original maps · Hunter pet kill",
+          "description": "rates",
+          "anyOf": [
+            {
+              "const": ""
+            },
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100000,
+              "multipleOf": 1e-06
+            }
+          ]
+        },
+        "rate.Rate.XP.Kill.BC": {
+          "title": "Outland maps · Kill",
+          "description": "rates",
+          "anyOf": [
+            {
+              "const": ""
+            },
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100000,
+              "multipleOf": 1e-06
+            }
+          ]
+        },
+        "rate.Rate.XP.Quest.BC": {
+          "title": "Outland maps · Quest",
+          "description": "rates",
+          "anyOf": [
+            {
+              "const": ""
+            },
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100000,
+              "multipleOf": 1e-06
+            }
+          ]
+        },
+        "rate.Rate.XP.Explore.BC": {
+          "title": "Outland maps · Exploration",
+          "description": "rates",
+          "anyOf": [
+            {
+              "const": ""
+            },
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100000,
+              "multipleOf": 1e-06
+            }
+          ]
+        },
+        "rate.Rate.Pet.XP.Kill.BC": {
+          "title": "Outland maps · Hunter pet kill",
+          "description": "rates",
+          "anyOf": [
+            {
+              "const": ""
+            },
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100000,
+              "multipleOf": 1e-06
+            }
+          ]
+        },
+        "rate.StartPlayerLevel": {
+          "title": "Starting level",
+          "description": "rates",
+          "anyOf": [
+            {
+              "const": ""
+            },
+            {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 70
+            }
+          ]
+        },
+        "rate.StartPlayerMoney": {
+          "title": "Starting copper",
+          "description": "rates",
+          "anyOf": [
+            {
+              "const": ""
+            },
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 2147483647
+            }
+          ]
+        },
+        "rate.CharactersPerRealm": {
+          "title": "Character slots",
+          "description": "rates",
+          "anyOf": [
+            {
+              "const": ""
+            },
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 255
+            }
+          ]
+        },
+        "rate.AllowTwoSide.Accounts": {
+          "title": "Cross-faction accounts · 0 or 1",
+          "description": "rates",
+          "anyOf": [
+            {
+              "const": ""
+            },
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1
+            }
+          ]
+        },
+        "rate.MailDeliveryDelay": {
+          "title": "Mail delay in seconds",
+          "description": "rates",
+          "anyOf": [
+            {
+              "const": ""
+            },
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 31536000
+            }
+          ]
+        },
+        "rate.MinPetitionSigns": {
+          "title": "Guild charter signatures",
+          "description": "rates",
+          "anyOf": [
+            {
+              "const": ""
+            },
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 255
+            }
+          ]
+        },
+        "rate.MaxPrimaryTradeSkill": {
+          "title": "Primary professions",
+          "description": "rates",
+          "anyOf": [
+            {
+              "const": ""
+            },
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 255
+            }
+          ]
+        },
+        "rate.SkillGain.Crafting": {
+          "title": "Crafting skill points",
+          "description": "rates",
+          "anyOf": [
+            {
+              "const": ""
+            },
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 65535
+            }
+          ]
+        },
+        "rate.SkillGain.Gathering": {
+          "title": "Gathering skill points",
+          "description": "rates",
+          "anyOf": [
+            {
+              "const": ""
+            },
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 65535
+            }
+          ]
+        },
+        "rate.SkillGain.Weapon": {
+          "title": "Weapon skill points",
+          "description": "rates",
+          "anyOf": [
+            {
+              "const": ""
+            },
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 65535
+            }
+          ]
+        },
+        "rate.SkillGain.Defense": {
+          "title": "Defense skill points",
+          "description": "rates",
+          "anyOf": [
+            {
+              "const": ""
+            },
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 65535
+            }
+          ]
+        },
+        "rate.Rate.Rest.InGame": {
+          "title": "Rest while playing",
+          "description": "rates",
+          "anyOf": [
+            {
+              "const": ""
+            },
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100000,
+              "multipleOf": 1e-06
+            }
+          ]
+        },
+        "rate.Rate.Rest.Offline.InTavernOrCity": {
+          "title": "Rest in town or inn",
+          "description": "rates",
+          "anyOf": [
+            {
+              "const": ""
+            },
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100000,
+              "multipleOf": 1e-06
+            }
+          ]
+        },
+        "rate.Rate.Rest.Offline.InWilderness": {
+          "title": "Rest in the wilderness",
+          "description": "rates",
+          "anyOf": [
+            {
+              "const": ""
+            },
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100000,
+              "multipleOf": 1e-06
+            }
+          ]
+        },
+        "rate.Rate.Reputation.Gain": {
+          "title": "Reputation",
+          "description": "rates",
+          "anyOf": [
+            {
+              "const": ""
+            },
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100000,
+              "multipleOf": 1e-06
+            }
+          ]
+        },
+        "rate.Rate.Reputation.LowLevel.Kill": {
+          "title": "Low level kills",
+          "description": "rates",
+          "anyOf": [
+            {
+              "const": ""
+            },
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100000,
+              "multipleOf": 1e-06
+            }
+          ]
+        },
+        "rate.Rate.Reputation.LowLevel.Quest": {
+          "title": "Low level quests",
+          "description": "rates",
+          "anyOf": [
+            {
+              "const": ""
+            },
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100000,
+              "multipleOf": 1e-06
+            }
+          ]
+        },
+        "rate.Rate.Drop.Money": {
+          "title": "Money dropped",
+          "description": "rates",
+          "anyOf": [
+            {
+              "const": ""
+            },
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100000,
+              "multipleOf": 1e-06
+            }
+          ]
+        },
+        "rate.Rate.Drop.Item.Poor": {
+          "title": "Poor drops",
+          "description": "rates",
+          "anyOf": [
+            {
+              "const": ""
+            },
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100000,
+              "multipleOf": 1e-06
+            }
+          ]
+        },
+        "rate.Rate.Drop.Item.Normal": {
+          "title": "Normal drops",
+          "description": "rates",
+          "anyOf": [
+            {
+              "const": ""
+            },
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100000,
+              "multipleOf": 1e-06
+            }
+          ]
+        },
+        "rate.Rate.Drop.Item.Uncommon": {
+          "title": "Uncommon drops",
+          "description": "rates",
+          "anyOf": [
+            {
+              "const": ""
+            },
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100000,
+              "multipleOf": 1e-06
+            }
+          ]
+        },
+        "rate.Rate.Drop.Item.Rare": {
+          "title": "Rare drops",
+          "description": "rates",
+          "anyOf": [
+            {
+              "const": ""
+            },
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100000,
+              "multipleOf": 1e-06
+            }
+          ]
+        },
+        "rate.Rate.Drop.Item.Epic": {
+          "title": "Epic drops",
+          "description": "rates",
+          "anyOf": [
+            {
+              "const": ""
+            },
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100000,
+              "multipleOf": 1e-06
+            }
+          ]
+        },
+        "rate.Rate.Drop.Item.Legendary": {
+          "title": "Legendary drops",
+          "description": "rates",
+          "anyOf": [
+            {
+              "const": ""
+            },
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100000,
+              "multipleOf": 1e-06
+            }
+          ]
+        },
+        "rate.Rate.Drop.Item.Artifact": {
+          "title": "Artifact drops",
+          "description": "rates",
+          "anyOf": [
+            {
+              "const": ""
+            },
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100000,
+              "multipleOf": 1e-06
+            }
+          ]
+        },
+        "rate.Rate.Drop.Item.Referenced": {
+          "title": "Referenced drops",
+          "description": "rates",
+          "anyOf": [
+            {
+              "const": ""
+            },
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100000,
+              "multipleOf": 1e-06
+            }
+          ]
+        },
+        "rate.Rate.Drop.Item.Quest": {
+          "title": "Quest drops",
+          "description": "rates",
+          "anyOf": [
+            {
+              "const": ""
+            },
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100000,
+              "multipleOf": 1e-06
+            }
+          ]
+        }
+      }
+    }
+  }
+}

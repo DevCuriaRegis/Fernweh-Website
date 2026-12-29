@@ -1,0 +1,325 @@
+.forum-shell{background:#08171d;border:4px ridge #a27b42;box-shadow:0 4px 16px #000,inset 0 0 35px #000;min-width:0;overflow-wrap:anywhere}
+.forum-shell .section{font:700 clamp(1.65rem,4vw,2.45rem)/1.15 Cormorant,Georgia,serif;background:linear-gradient(#05121a80,#020c15ed),url(/media/spire.webp) center 41%/cover;color:#ffe6a1;text-shadow:0 2px 4px black;margin:0;padding:1.5rem .65rem;border-bottom:3px ridge #bb9054}
+.forums{padding:clamp(.45rem,1.4vw,1rem);color:#efe5cb;font:1rem/1.55 "DM Sans",sans-serif;min-height:26rem}
+.forums a,.forums summary{color:#ffd586;text-decoration:none;cursor:pointer}
+.forums a:hover,.forums summary:hover{text-decoration:underline;color:#fff5c1}
+.forums :focus-visible{outline:3px solid #fff091;outline-offset:3px}
+.forums nav,.forums .tools,.forums form{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;margin:0}
+.forums nav,.forums .tools{padding:.6rem 0}
+.forums nav>form[method=get]{margin-left:auto}
+.forums nav>a{font-weight:bold}
+.forums nav a+a{border-left:1px solid #98794a;padding-left:.65rem}
+.forums h2{font:700 1.48rem/1.2 Cormorant,Georgia,serif;color:#ffe9a9;text-shadow:1px 2px 3px black}
+.forums .banner{margin:1.15rem 0 0;padding:.87rem 1rem;letter-spacing:.045em;font-variant:small-caps;background:linear-gradient(90deg,#0c221ff5,#0d372cc7 48%,#06111642),var(--scene) center 43%/cover;border:3px ridge #b48a50;box-shadow:inset 0 0 13px #020908}
+.art0{--scene:url(/media/crossing.webp)}.art1{--scene:url(/media/spire.webp)}.art2{--scene:url(/media/grove.webp)}.art3{--scene:url(/media/warden.webp)}
+.forums .frow,.forums article{background:linear-gradient(100deg,#132e41,#091b29);padding:.95rem;border:1px solid #675032;box-shadow:inset 0 1px #ffffff0c}
+.forums .frow:nth-child(even),.forums article:nth-child(even){background:linear-gradient(110deg,#102b2b,#0c2022)}
+.forums .frow{display:grid;grid-template-columns:2.8rem minmax(0,1.5fr) minmax(0,1fr);align-items:center;gap:.85rem}
+.forums .frow:hover{background:#1a3b43}
+.forums .seal{display:grid;place-items:center;aspect-ratio:1;font:1.6rem Georgia,serif;color:#ffe2a0;text-shadow:1px 2px 1px #000;background:radial-gradient(#2a6158,#0a2529 65%,#160f08 66%);border:4px ridge #a67840;transform:rotate(-4deg)}
+.forums .frow strong{font:700 1.28rem Georgia,serif}
+.forums small,.forums .crumb{display:block;font-size:.88rem;line-height:1.55;color:#c0d2cf}
+.forums .crumb{margin:.45rem 0}
+.forums .message{display:grid;grid-template-columns:9rem minmax(0,1fr);gap:1rem;margin:.45rem 0}
+.forums .message>div:first-child,.forums .roster article{text-align:center}
+.forums .message>div+div{padding-left:1rem;border-left:1px solid #726040}
+.forums .message:target{outline:2px solid #e6b55e}
+.forums .message.blue{background:linear-gradient(115deg,#0f3154,#071a33);color:#82d0ff;border-color:#5896c6}
+.forums .badge{color:#80cfff;font:700 1.1rem Georgia,serif}
+.forums .words{white-space:pre-wrap;overflow-wrap:anywhere;padding:1rem 0;min-height:6rem}
+.forums article.words{padding:1rem}
+.forums pre,.forums blockquote{white-space:pre-wrap;background:#020b14a8;border-left:3px solid #ba985e;margin:.45rem 0;padding:.5rem .75rem;overflow:auto}
+.forums .words a{text-decoration:underline}
+.forums .hero{margin:0;display:grid;justify-items:center;gap:.35rem}
+.forums .hero img{object-fit:cover;object-position:50% 25%;border:4px ridge #bc945a;background:#092819}
+.forums .hero strong,.forums .hero a{color:var(--class,#ffe6a6);font:700 1.28rem Georgia,serif}
+.cls1{--class:#c79c6e}.cls2{--class:#f58cba}.cls3{--class:#abd473}.cls4{--class:#fff569}.cls5{--class:white}.cls7{--class:#369eff}.cls8{--class:#69ccf0}.cls9{--class:#9482c9}.cls11{--class:#ff7d0a}
+.forums .roster{display:grid;grid-template-columns:repeat(auto-fit,minmax(10rem,1fr));gap:.5rem}
+.forums .roster form{justify-content:center;margin-top:.75rem}
+.forums input,.forums textarea{min-width:0;max-width:100%;color:#fff0cd;background:#06131e;padding:.55rem;border:2px inset #966f42;box-sizing:border-box;font:inherit}
+.forums input::placeholder{color:#bed0d2}
+.forums label,.forums textarea,.forums input[name=title]{display:block;width:100%}
+.forums textarea{resize:vertical}
+.forums button:not(.slot){padding:.45rem .82rem;font:700 1rem/1.35 Georgia,serif;border:3px ridge #b18549;background:linear-gradient(#205647,#082b28);color:#ffe5a1;cursor:pointer;min-height:2.2rem}
+.forums .tools{gap:.25rem}
+.forums .tools button:not(.slot){padding:.3rem .5rem}
+@media(max-width:44rem){
+.forums .frow{grid-template-columns:2rem minmax(0,1fr);padding:.72rem;gap:.3rem .75rem}
+.forums .frow>small{grid-column:2}.forums .seal{font-size:1.1rem}
+.forums .message{grid-template-columns:minmax(0,1fr);padding:.7rem}
+.forums .message>div+div{border:0;border-top:1px solid #765a32;padding:.5rem 0}
+.forums .hero{grid-template-columns:4rem minmax(0,1fr);text-align:left;justify-items:start}
+.forums .hero img{grid-row:span 2;width:3.7rem;height:3.7rem}
+.forums nav>form[method=get]{margin-left:0}.forums input[type=search]{width:11rem}
+}
+.forums .hallnav{display:flex;gap:0;background:linear-gradient(#174034,#091d22);border:3px ridge #b68e55;margin:.5rem 0;padding:.22rem}
+.forums .hallnav a{padding:.45rem .7rem;font:700 1.05rem Georgia,serif}
+.forums fieldset{border:2px ridge #9b7947;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:.65rem;width:100%;min-width:0;margin:.6rem 0;padding:.85rem;background:#0c2628}
+.forums legend{color:#ffdc8e;font:bold 1.18rem Georgia,serif}
+.forums form:has(textarea),.forums form:has(select){background:#0b2130;padding:1rem;border:2px ridge #907044;align-items:end}
+.forums select{padding:.55rem;max-width:100%;min-width:0;color:#ffeac6;background:#081923;border:1px solid #a6824e;font:inherit}
+.forums label:has(select),.forums label:has(input[type=checkbox]),.forums fieldset label{width:auto;min-width:0;display:flex;flex-wrap:wrap;align-items:center;gap:.35rem}
+.forums input[type=checkbox]{accent-color:#b18549;width:1.15rem;height:1.15rem}
+.forums .signature{display:block;background:none;border-top:1px solid #98754e;padding:.7rem 0;color:#c0d3bf;text-align:left;font:italic 1rem Georgia,serif;white-space:pre-wrap}
+.forums>article{margin:.5rem 0}.forums>article>form{margin:.75rem 0}.forums>article.blue{border:2px ridge #508bc6;color:#9fd7ff}
+.forums article:has(.words):not(.message){background:linear-gradient(110deg,#0b1f2bfa,#102d2bed),url(/media/grove.webp) center/cover}
+.forums article:not(.message) .hero{max-width:20rem;margin:auto}
+.forums details>summary{padding:.48rem}
+.forums>form:has(textarea) textarea{min-height:7rem}
+@media(max-width:44rem){.forums form:has(select),.forums form:has(textarea){padding:.55rem}.forums .hallnav a{font-size:1rem}.forums fieldset{padding:.4rem}.forums .hallnav a+a{border:0}}
+
+/* The Grand Assembly. The portal's folding navigation takes over at 58rem. */
+.assembly-mark,.forums .wide-only,.forums .board .seal svg,.forums .commands .council{display:none}
+.forums .posting a{font-weight:bold}
+.forums .branches{display:block}
+.forums .command-strip{display:contents}
+@media(min-width:44.01rem){
+  .assembly.columns{grid-template-columns:minmax(0,1fr)}
+  .assembly>aside{display:none}
+  .assembly #main{min-width:0}
+}
+@media(min-width:58.01rem){
+  .assembly{position:relative}
+  .assembly .desktop,.assembly .seer,.forums .narrow-only{display:none}
+  .assembly>.rail{position:absolute;top:1.6rem;right:1.3rem;z-index:4;padding:0}
+  .assembly .mobile{display:block}
+  .assembly .mobile>summary{width:12rem;margin-left:auto;font-size:1.12rem;box-shadow:var(--edge)}
+  .assembly .mobile nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:min(51rem,86vw);align-items:start;gap:.85rem;margin-top:.55rem;padding:1rem;background:#041313;box-shadow:var(--edge)}
+  .assembly .mobile .navbox{margin:0}
+  .assembly .forum-shell{border:1px solid #d0a366;box-shadow:var(--edge),inset 0 0 0 4px #040b0b,inset 0 0 0 5px #795932,inset 0 0 3rem #000;background:#081616}
+  .assembly .section{min-height:5.5rem;padding:.65rem 14rem;font-size:clamp(1.8rem,3vw,2.35rem);line-height:1.05;text-wrap:balance;gap:.75rem;letter-spacing:.01em;
+    background:linear-gradient(90deg,#03151499,#051714e6 42% 58%,#03151488),url(/media/spire.webp) center 39%/cover;
+    box-shadow:inset 0 0 1.25rem #030c0c,inset 0 -4px #0c0b07,inset 0 -5px #ae8750}
+  .assembly-mark,.forums .board .seal svg{display:grid}
+  .assembly-mark{flex:none;place-items:center;color:#ffda8a;filter:drop-shadow(0 2px 3px black)}
+  .assembly-mark img{width:2.8rem}
+  .assembly-mark svg{width:2.5rem;height:2.5rem}
+  .forums{font-family:DM,Arial,sans-serif;padding:.35rem 1.15rem 1.15rem;--line:#806339;--muted:#acbfba}
+  .forums .wide-only{display:inline}
+  .forums .wayfinder{font:700 1.04rem Georgia,serif;color:#9a7744;padding:.4rem .25rem}
+  .forums .wayfinder form{gap:.25rem}
+  .forums .wayfinder input{font:normal .9rem DM,sans-serif;width:clamp(10rem,17vw,14rem);padding:.38rem .55rem}
+  .forums .wayfinder button:not(.slot){padding:.22rem .75rem}
+  .forums .hallnav{margin:.25rem 0 .85rem;border:1px solid #a48454;background:var(--metal);box-shadow:var(--edge);padding:.14rem .35rem}
+  .forums .hallnav a{font-size:.93rem;padding:.38rem .62rem}
+  .forums .hallnav a:hover,.forums .hallnav a:focus-visible{background:#bf8a3626}
+  .forums .crumb:not(:empty){margin:.65rem .2rem;border-bottom:1px solid #80633994;padding-bottom:.55rem}
+  .forums .crumb:empty,.forums p:empty,.forums nav:empty,.forums small:empty{display:none}
+  .forums>p{margin:.6rem .25rem;color:#d5d9c9}
+  .forums>article.decree{display:flex;align-items:baseline;gap:.65rem;margin:.3rem 0;padding:.42rem .85rem;background:linear-gradient(100deg,#143952,#081e2b);border:1px solid #587d90}
+  .forums .decree b,.forums .flags,.forums .register{font:700 .76rem/1.4 DM,sans-serif;text-transform:uppercase;letter-spacing:.085em}
+/* The crest is a black-backed WebP. Screen needs black behind the gilt
+   lettering and lower compass, including where the frame crosses it. */
+.assembly{isolation:isolate}
+.assembly-mast{overflow:visible}
+.assembly-mast .logo{z-index:6;mix-blend-mode:screen}
+.assembly-mast:before,.assembly-mast:after{
+  content:"";position:absolute;pointer-events:none;z-index:5;
+  width:13.4rem;aspect-ratio:626/504;top:.28rem;left:.1rem
+}
+.assembly-mast:before{
+  background:radial-gradient(ellipse 58% 26% at 50% 57%,#000 70%,transparent),
+             radial-gradient(ellipse 30% 46% at 50% 54%,#000 60%,transparent);
+  filter:blur(3px)
+}
+.assembly-mast:after{
+  background:#000;
+  clip-path:polygon(7% 48%,23% 43%,30% 25%,50% 14%,70% 25%,77% 43%,93% 48%,
+    96% 61%,92% 67%,98% 77%,83% 73%,77% 80%,75% 74%,68% 76%,68% 84%,63% 81%,
+    55% 88%,50% 100%,45% 88%,37% 81%,32% 84%,32% 76%,25% 74%,23% 80%,17% 73%,2% 77%,8% 67%,4% 61%)
+}
+.assembly .section{background-image:linear-gradient(90deg,#010808 1%,#040e0eeb 15%,#051714dc 42% 58%,#03151488),url(/media/spire.webp)}
+.assembly-mark img{mix-blend-mode:screen}
+.assembly .forum-shell{border-color:#b99051}
+body:has(.assembly){
+  background:linear-gradient(transparent 0,#04080766 38%,#020b09e8 100%) center bottom/100% 48rem no-repeat,
+    linear-gradient(#040807,#061610bb 48%,#04100dd6) center bottom/100% 48rem no-repeat,
+    url(/media/grove.webp) center bottom/100% 48rem no-repeat,#040807
+}
+
+/* The first tier holds the character and search, the second the community tools. */
+.forums .wayfinder{flex-wrap:nowrap;gap:clamp(.36rem,.8vw,.75rem);font-size:clamp(.93rem,1.47vw,1.04rem)}
+.forums .wayfinder .posting{display:inline-flex;align-items:center;gap:.32rem;font-weight:bold}
+.forums .posting .iv-face{margin:0}
+.forums .wayfinder form{flex:0 1 19rem;flex-wrap:nowrap;min-width:12rem}
+.forums .wayfinder input{width:100%}
+.forums .wayfinder button:not(.slot){flex:none}
+.forums nav.commands{display:flex;flex-wrap:nowrap;align-items:center;gap:0;padding:.19rem .32rem}
+.forums .commands>a,.forums .commands .council>summary{
+  font:700 clamp(.87rem,1.25vw,.96rem)/1.28 Georgia,serif;
+  padding:.4rem clamp(.42rem,.82vw,.8rem);text-align:center;text-wrap:balance
+}
+.forums .commands>a+a,.forums .commands .council{border-left:1px solid #866a43}
+.forums .command-strip{display:flex;align-items:center;justify-content:space-between;gap:.36rem;
+  margin:.25rem 0 .85rem;border:1px solid #a48454;background:var(--metal);box-shadow:var(--edge);padding:.19rem .32rem}
+.forums .command-strip nav.commands{margin:0;padding:0;box-shadow:none;border:0;background:none}
+.forums .command-strip nav:has(form){flex:none;padding:0;white-space:nowrap}
+.forums .command-strip button:not(.slot){
+  font-size:.88rem;line-height:1.2;min-height:1.88rem;padding:.24rem .62rem;
+  border:1px solid #bc965b;box-shadow:0 0 0 1px #0b0905,inset 0 1px #ffffff24;
+  background:linear-gradient(#31554a,#153830 52%,#102f2d)
+}
+.forums .command-strip button:not(.slot):hover{color:#fff5d8;background:#255344}
+.forums .commands .council{display:block;position:relative}
+.forums .commands .council summary{list-style:none;white-space:nowrap}
+.forums .council summary:after{content:"";display:inline-block;vertical-align:middle;margin-left:.42rem;border:.28rem solid transparent;border-top-color:currentColor;transform:translateY(.1rem)}
+.forums .council[open] summary,.forums .council:has([aria-current]) summary{color:#fff5c5;background:#6f512544}
+.forums .council>div{position:absolute;top:calc(100% + .38rem);right:0;z-index:3;width:12rem;padding:.25rem;background:#0c231f;border:1px solid #ae884f;box-shadow:var(--edge)}
+.forums .council a{display:block;padding:.6rem .72rem}
+.forums .council a+a{border:0;border-top:1px solid #80633988}
+
+/* Each pair shares the same outer track. Auto tracks distribute spare
+   room after sizing to summaries, child links and genuine last posts. */
+.forums .directory{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin-top:1rem;align-items:stretch}
+.forums .province{min-width:0;display:grid;grid-template-rows:auto 1fr;background:#071615;border:1px solid #bc9150;box-shadow:var(--edge)}
+.forums .boards{display:grid;grid-template-columns:minmax(0,1fr);align-content:stretch;grid-auto-rows:auto}
+.forums .province.broad{grid-column:1/-1}
+.forums .broad:not(.orders) .boards{grid-template-columns:repeat(2,minmax(0,1fr))}
+.forums .broad:not(.orders) .board:nth-child(even){border-left:1px solid #82643a}
+.forums .broad:not(.orders) .board:last-child:nth-child(odd){grid-column:1/-1}
+.forums .board{align-content:center}
+.forums .boards .board:last-child{border-bottom-color:transparent}
+.forums .board .branches{
+  display:flex;align-items:baseline;gap:.44rem;flex-wrap:wrap;
+  margin-top:.26rem;font:normal .86rem/1.35 DM,sans-serif;color:#b49462
+}
+.forums .branches:before{content:"";width:.68rem;height:.52rem;border-left:1px solid #b79458;border-bottom:1px solid #b79458;align-self:flex-start;margin:.13rem 0 0 .18rem}
+.forums .branches a{color:#d5d9bc}
+.forums .branches a:hover{color:#fff3bb}
+.forums .board .silence{display:inline-block;position:relative;z-index:1;color:#9ea99a;font:normal 1rem Georgia,serif;padding:.15rem .32rem;cursor:help}
+.forums .board .seal{background:radial-gradient(ellipse at 46% 15%,#386453,#102f30 54%,#041217 77%);box-shadow:0 0 0 1px #120e07,0 2px 4px #000b,inset 0 0 0 2px #061316,inset 0 0 0 3px #c79f5d88}
+.forums .board .seal svg{width:1.45rem;height:1.45rem;stroke-width:1.55;filter:drop-shadow(0 1px 1px #000)}
+.forums .board:is(:hover,:focus-within) .seal{border-color:#e7bc74}
+.forums .board:focus-within{outline:2px solid #ffd978;outline-offset:-3px}
+.forums .board strong a:focus-visible{outline-offset:1px}
+.forums .orders .board{align-content:center}
+.forums .orders .board strong{font-size:clamp(.98rem,1.38vw,1.09rem)}
+.forums .board.active>small a{font-weight:600}
+.forums .board.active>small .iv-face{margin:0 .36rem .18rem 0}
+
+/* Each vignette keeps its own focal point on the right of the title. */
+.forums .banner.tower{--scene:url(/media/spire.webp);--crop:26%}
+.forums .banner.scribe{--scene:url(/guide/professions/art/journal-300/);--crop:54%}
+.forums .banner.forest{--scene:url(/media/grove.webp);--crop:48%}
+.forums .banner.warden{--scene:url(/media/warden.webp);--crop:64%}
+.forums .banner.crossing{--scene:url(/media/crossing.webp);--crop:38%}
+.forums .banner.watch{--scene:url(/realm/art/watch/);--crop:20%}
+.forums .banner.standards{--scene:url(/realm/art/guilds/);--crop:32%}
+.forums .banner.merchant{--scene:url(/guide/professions/art/merchant-300/);--crop:58%}
+.forums .banner.clockwork{--scene:url(/guide/professions/art/202-300/);--crop:65%}
+.forums .banner.hearth{--scene:url(/guide/professions/art/185-300/);--crop:69%}
+.forums .banner.council{--scene:url(/realm/art/chronicle/);--crop:82%}
+.forums .province .banner{
+  padding:.54rem .85rem;border-bottom:1px solid #b08a50;
+  background:linear-gradient(90deg,#091b18 0%,#0e2b24 35%,#0b241fde 47%,#05151624 77%,#05120f91),
+    var(--scene) right var(--crop,43%)/65% auto no-repeat,#081a18;
+  box-shadow:inset 0 1px #ffe6a23b,inset 0 -2px #040907,inset 0 0 12px #020a09;
+  text-shadow:1px 2px 3px #000,0 0 8px #051310
+}
+.forums .broad .banner{background-size:auto,43% auto,auto;background-image:linear-gradient(90deg,#091b18,#0e2b24 57%,#0b241fbb 66%,#04131140 88%,#05120f99),var(--scene),none}
+
+/* The Ledger and Observatory append these paragraphs after the shell. */
+.assembly #main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
+.assembly .forum-shell{grid-column:1/-1}
+.assembly #main>p.lib{
+  display:flex;justify-content:center;align-items:center;gap:.52rem;flex-wrap:wrap;
+  padding:.8rem .5rem;margin:.95rem 0 0;background:var(--metal);
+  border:1px solid #957547;box-shadow:inset 0 0 0 2px #081414,0 3px 8px #0008;
+  color:#b59d74;font:700 clamp(.86rem,1.29vw,.98rem)/1.4 Georgia,serif
+}
+.assembly #main>p.lib:only-of-type,.assembly #main>p.lib:not(:has(a)){grid-column:1/-1}
+.assembly #main>p.lib:not(:has(a)){font:normal .91rem DM,sans-serif;color:#d2d3bd}
+.assembly #main>p.lib:not(:has(a))+p.lib{grid-column:1/-1}
+.assembly #main>p.lib:has(a)+p.lib{border-left:0}
+.assembly #main>p.lib a,.assembly #main>p.lib a:visited{color:#e6c48b;text-decoration:none}
+.assembly #main>p.lib a:is(:hover,:focus-visible){color:#fff1bd;text-decoration:underline}
+  .forums .banner{display:flex;align-items:center;gap:.7rem;margin:0;border:0;font-size:1.42rem}
+  .forums .banner:before,.forums .banner:after{content:"";width:.55rem;height:.55rem;flex:none;transform:rotate(45deg);background:linear-gradient(135deg,#ffecad,#aa7535 55%,#483118);border:1px solid #341e08;box-shadow:0 0 0 1px #c49e62,0 0 6px #000}
+  .forums .banner:after{margin-left:auto}
+  .forums .frow{position:relative;gap:.72rem;padding:.55rem .8rem;border:0;border-bottom:1px solid #5f5038;background:linear-gradient(105deg,#183543,#0c202b 65%,#0b1a22)}
+  .forums .frow:nth-child(even){background:linear-gradient(105deg,#143332,#0b2224 65%,#0a1a1b)}
+  .forums .board{grid-template-columns:2.65rem minmax(0,1.28fr) minmax(0,1fr);min-height:4.35rem}
+  .forums .board.empty,.forums .board.restricted{grid-template-columns:2.65rem minmax(0,1fr) auto}
+  .forums .board:not(.active) .totals{display:none}
+  .forums .board>small{padding-left:.65rem;border-left:1px solid #ac905644}
+  .forums .board:not(.active)>small{font:italic .83rem Georgia,serif;border:0}
+  .forums .frow small{font-size:.8rem;line-height:1.42;color:var(--muted);margin-top:.15rem}
+  .forums .frow strong{font-size:1.09rem;line-height:1.25}
+  .forums .frow>div{font-size:.85rem;line-height:1.45}
+  .forums .frow .seal{width:100%;border-radius:50%;transform:none;border:3px ridge #c69c5d}
+  .forums .topic .seal{box-shadow:0 0 0 1px #170f05,0 2px 5px #0009,inset 0 0 0 2px #050a09,inset 0 0 0 3px #ae844e99;
+    color:var(--class,#ffe0a0);background:radial-gradient(ellipse at 45% 20%,#41706a,#0a2226 65%,#041111)}
+
+  .forums .board strong a:after{content:"";position:absolute;inset:0}
+  .forums .board a:not(strong a){position:relative;z-index:1}
+  .forums .board strong{filter:none}
+  .forums .orders .boards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+  .forums .orders .board{grid-template-columns:2.5rem minmax(0,1fr);gap:.2rem .5rem;padding:.55rem;border-right:1px solid #80633980}
+  .forums .orders .board strong a{color:var(--class)}
+  .forums .orders .board.cls7{--class:#72baff}
+  .forums .orders .board.cls9{--class:#c1a5f8}
+  .forums .orders .board.cls11{--class:#ff9d46}
+  .forums .orders .board>small{grid-column:1/-1;border:0;padding:0}
+  .forums .orders .empty>small{display:none}
+  .forums .orders .seal{background:radial-gradient(circle at 50% 30%,color-mix(in srgb,var(--class) 28%,#121919),#071118 72%)}
+  .forums .unseen,.forums .fresh>div>a{color:#8af7dc;font-weight:bold}
+  .forums .board:has(.unseen) .seal,.forums .fresh .seal{box-shadow:0 0 8px #57f9dc}
+  .forums .frow:is(:hover,:focus-within){background:linear-gradient(100deg,#23504c,#13313b);box-shadow:inset 3px 0 #e9be71}
+  .forums .start,.forums>nav:has(form):not(.wayfinder,.commands){display:inline-flex;margin-right:.85rem}
+  .forums .start a:first-child,.forums a[href^="/forums/reply/"]{padding:.38rem 1rem;background:linear-gradient(#944328,#561f13);border:3px ridge #bc8c49;font:700 1rem Georgia,serif;color:#ffeab4;box-shadow:0 2px 4px #000}
+  .forums .register,.forums .topic{display:grid;grid-template-columns:2.3rem minmax(0,1fr) 6rem 14rem;align-items:center;gap:.72rem;padding:.55rem .8rem}
+  .forums .register{background:var(--metal);color:#e7ce98;border-block:1px solid var(--line);margin-top:.5rem}
+  .forums .register span:first-child{grid-column:2}
+  .forums .replies,.forums .register span:nth-child(2){text-align:center;font-variant-numeric:tabular-nums}
+  .forums .topic .seal{font-size:1.1rem}
+  .forums .topic.pinned{background:linear-gradient(100deg,#453521,#162328);border-color:#957747}
+  .forums .topic.official{background:linear-gradient(100deg,#153956,#0e2135)}
+  .forums .topic.official strong a,.forums .topic.official .flags{color:#a7dfff}
+  .forums .flags{color:#edbb72}
+  .forums nav[aria-label="Pages"]{justify-content:flex-end;font-size:.9rem;gap:.3rem}
+  .forums nav[aria-label="Pages"] :is(a,strong){padding:.15rem .55rem;border:1px solid var(--line);background:var(--metal)}
+  .forums nav[aria-label="Pages"] strong{background:#674324;color:#fff1c4}
+  .forums article.message{grid-template-columns:12.65rem minmax(0,1fr);padding:0;gap:0;margin:.8rem 0;border:1px solid #977646;box-shadow:0 2px 6px #0009}
+  .forums .message>div:first-child{background:linear-gradient(#081818bc,#081718f7 72%),url(/media/grove.webp) center/cover;box-shadow:inset 0 0 16px #0008;padding:1rem .6rem;font-size:.84rem}
+  .forums .message .hero{margin:0 0 .45rem}
+  .forums .message .hero strong{margin-top:.32rem}
+  .forums .message .badge{display:block;margin:.5rem auto}
+  .forums .message>div+div{display:flex;flex-direction:column;padding:0 1.4rem;min-width:0}
+  .forums .message>div+div>small{padding:.55rem 0;border-bottom:1px solid #98754e77}
+  .forums .message .words{flex:1;max-width:82ch;line-height:1.68;padding:1.2rem 0}
+  .forums .message blockquote{padding:.75rem 1.1rem;background:#030f17ab;box-shadow:inset 0 0 9px #0007}
+  .forums .message .signature{margin-top:1.5rem}
+  .forums .message nav{justify-content:flex-end;border-top:1px solid #98754e66;font-size:.9rem}
+  .forums .message.blue{border-color:#79b4e4;box-shadow:inset 0 0 18px #1b74b338}
+  .forums .message.blue>div:first-child{background:linear-gradient(#0a2232b0,#051626f7),url(/media/spire.webp) center/cover}
+}
+@media(min-width:58.01rem) and (max-width:68rem){
+  .assembly-mast:before,.assembly-mast:after{width:11.8rem;left:0;top:.35rem}
+  .assembly .section{padding-inline:13.5rem;font-size:1.75rem}
+  .forums .orders .board{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;padding:.4rem}
+  .forums .orders .seal{width:2.1rem}
+  .forums .orders .seal svg{width:1.16rem;height:1.16rem}
+  .forums .board.active:not(.orders .board){grid-template-columns:2.65rem minmax(0,1fr)}
+  .forums .board.active:not(.orders .board)>small{grid-column:2;border:0;padding:0}
+}
+@media(min-width:58.01rem){
+  .forums .board.cls7 strong{filter:none}
+  .forums .board strong a:focus-visible:after{display:none}
+  .forums .wayfinder [aria-current],.forums .hallnav [aria-current]{color:#fff4c9;text-decoration:underline;text-decoration-color:#cf9847;text-underline-offset:.28rem}
+  .forums .wayfinder form{max-width:100%}
+  .forums .orders .board.active .totals{font-size:.74rem}
+  .forums .message .hero img{border:0;background:transparent}
+}
+
+@media(min-width:58.01rem) and (max-width:71rem){
+  .forums .commands>a,.forums .commands .council>summary{padding-inline:.38rem;font-size:.86rem}
+  .forums .commands a[href="/forums/unread/"] .wide-only,.forums .commands a[href="/forums/rules/"] .wide-only{display:none}
+  .forums .commands a[href="/forums/unread/"] .narrow-only,.forums .commands a[href="/forums/rules/"] .narrow-only{display:inline}
+  .forums .command-strip button:not(.slot){padding-inline:.4rem;font-size:.83rem}
+  .forums .wayfinder form{flex-basis:15rem}
+  .assembly #main>p.lib{gap:.32rem}
+}
+@media(max-width:58rem){
+  .assembly #main>p.lib{color:#b59d74}
+  .assembly #main>p.lib a{color:#e6c48b}
+}

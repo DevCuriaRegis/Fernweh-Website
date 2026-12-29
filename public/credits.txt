@@ -1,0 +1,14 @@
+Fernweh Website v0.4.0-ONE-preview.1
+Adapted from Fernweh Website by Curia Regis and contributors.
+https://github.com/DevCuriaRegis/Fernweh-Website
+
+Changes include native realm adapters, local catalog builders, private
+inventory, deployment configuration and alternative decorative artwork.
+Original and adapted prose and eligible decorative illustrations
+are licensed under CC BY-SA 4.0.
+https://creativecommons.org/licenses/by-sa/4.0/
+Source distribution with modifications supplied under MPL 2.0.
+https://mozilla.org/MPL/2.0/
+Cormorant Garamond and DM Sans are distributed under SIL OFL 1.1.
+See /cormorant-garamond-OFL.txt and /dm-sans-OFL.txt.
+Game marks belong to their owners. Independent developer preview.

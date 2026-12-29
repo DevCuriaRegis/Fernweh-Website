@@ -77,7 +77,7 @@ def update(a,env,data,query,headers,verifier):
         event(query,a['id'],'denied',env)
         return 403,'The current password could not be verified.'
     try:
-        rows=query('CALL security_change(%s,%s,%s,%s,%s,%s,%s)',(a['id'],user,ip,fresh['version_tag'],salt,proof,device(env)))
+        rows=gate.adapter.change(query,fresh,user,ip,new,salt,proof,device(env))
     except Exception:
         # A lost reply after the database write is not evidence of a failed change.
         clear(a['id'])
@@ -86,6 +86,8 @@ def update(a,env,data,query,headers,verifier):
     if not rows or rows[0]['changed']!=1:return 409,'The account changed during this request. Please sign in again.'
     clear(a['id'])
     gate.set_cookie(headers,gate.COOKIE)
+    import mailqueue
+    mailqueue.notify(a,"password")
     gate.set_cookie(headers,NOTICE,gate.mac('changed'),120)
     return gate.redirect(headers,'/login/')
 

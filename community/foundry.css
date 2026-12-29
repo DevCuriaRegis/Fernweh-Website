@@ -1,0 +1,52 @@
+/* Royal workshops. The anvil, bronze rules and illustrated lintel share the council frame. */
+.ra .rf {min-width:0;overflow-wrap:anywhere;--bronze:#ac8244;--vellum:#f2dfb2}
+.rf-mast {display:flex;align-items:center;gap:1.3rem;padding:1.15rem 3%;border:4px ridge var(--bronze);
+ background:linear-gradient(90deg,#041815ff,#092220ed 29%,#09222075 64%,#0a11119e),
+ url(/guide/professions/art/164-300/) 85% 48%/23rem auto no-repeat,
+ url(/realm/art/watch/) center 46%/cover;
+ box-shadow:inset 0 0 1.2rem #010806,0 3px 8px #0008;text-shadow:0 2px 4px #020403}
+.rf-mast h3,.rf h4,.rf-places strong {font:var(--head);color:#ffe3a4;line-height:1.12}
+.rf-mast h3 {font-size:clamp(1.8rem,3.6vw,2.8rem);margin:0}
+.rf-mast small {letter-spacing:.11em;color:#e8c986;font:small-caps bold 1rem Georgia,serif}
+.rf-die {flex:none;width:clamp(3.6rem,8vw,6rem);color:#f8d080;filter:drop-shadow(0 3px 3px #000)}
+.ra .rf nav {margin:.9rem 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(10.3rem,100%),1fr));border:0;background:none;box-shadow:none;gap:2px}
+.ra .rf nav a {font-size:.95rem;background-color:#102d26;border:1px solid #896938;color:#f2d193;padding:.62rem .25rem}
+.ra .rf nav a:is(:hover,:focus-visible) {color:#ffecba;background-color:#25513d}
+.rf-bench {padding:.9rem 1.25rem 1.15rem;background:linear-gradient(110deg,#0d2b26f7,#071c19fa),url(/media/warden.webp) center/cover;
+ border:1px solid var(--bronze);box-shadow:inset 0 0 14px #020a08}
+.ra .rf-bench p {color:#e2e7d7;font:1rem/1.58 Georgia,serif;margin:.4rem 0 .85rem}
+.ra .rf-bench [role=alert] {color:#ffc1a2}
+.rf h4 {font-size:1.5rem;margin:.9rem 0 .45rem}
+.rf-places,.rf-ledger {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem 1.35rem}
+.ra .rf-places a {display:flex;gap:1rem;align-items:center;background:linear-gradient(90deg,#22524775,#07161518);
+ padding:.92rem .78rem;color:#caddcf;font: .92rem/1.4 Georgia,serif;border-block:1px solid #93754280}
+.rf-places strong {display:block;font-size:1.35rem;margin-bottom:.23rem}
+.rf-places .icon {flex:none;border:3px double var(--bronze);border-radius:50%;width:3.3rem;height:3.3rem;padding:.58rem;
+ background:radial-gradient(#2c594c,#041a16);box-shadow:0 2px 4px #0008;color:#f1cd81}
+.ra .rf-places a:is(:hover,:focus-visible) {background-color:#1c463c;text-decoration:none;border-color:#dbb16a}
+.ra .rf-form {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(16.6rem,100%),1fr));align-items:stretch;
+ gap:.8rem 1.2rem;padding:1rem 1.25rem;margin:1rem 0 0;background-color:var(--vellum)}
+.ra .rf-form label {min-width:0;display:flex;flex-direction:column;gap:.35rem;color:#35200d;line-height:1.3;
+ padding-bottom:.65rem;border-bottom:1px solid #9068306e}
+.rf-form label small {font: .86rem/1.4 Georgia,serif;color:#503718}
+.ra .rf-form :is(input,select,textarea) {margin:auto 0 0;width:100%;min-width:0;max-width:100%;font:1rem/1.3 Georgia,serif;
+ border:2px inset #a67f46;padding:.52rem .5rem;color:#2c1b10;background:#fff3d7;border-radius:0;box-sizing:border-box}
+.ra .rf-form textarea {resize:vertical;min-height:6rem}
+.ra .rf-form :focus-visible {outline-color:#124838}
+.rf-form .rf-full,.rf-form .rf-end {grid-column:1/-1}
+.ra .rf-form .rf-check {flex-direction:row;align-items:center}
+.ra .rf-form input[type=checkbox] {width:1.25rem;height:1.25rem;margin:0;accent-color:#194a37}
+.rf-previews {display:flex;gap:.35rem;flex-wrap:wrap;align-items:center}
+.rf-previews span {font:.74rem/1.3 Georgia,serif;text-align:center}
+.rf-previews img {height:3.7rem;width:4.6rem;object-fit:contain;background:#091e18;border:2px ridge #ab854e}
+.rf details {border-block-end:1px solid #bd935656;padding:.75rem 0}
+.rf summary {color:#ffe4ac;font:bold 1rem/1.45 Georgia,serif}
+.rf-diff>div {display:grid;gap:.6rem;grid-template-columns:1fr 1fr 1fr;padding:.7rem;border-bottom:1px solid #a58750a1}
+.rf-diff del {color:#f4c2ab}.rf-diff ins {color:#b5f6c9;text-decoration:none}
+@media(max-width:48rem) {
+ .rf-places,.rf-ledger,.rf-diff>div {grid-template-columns:minmax(0,1fr)}
+ .rf-bench,.ra .rf-form {padding:.7rem}.rf-mast {gap:.6rem}
+ .ra .rf nav {grid-template-columns:repeat(2,minmax(0,1fr))}
+ .ra .rf nav a {font-size:.89rem;overflow-wrap:normal}
+ .rf-places .icon {width:2.8rem;height:2.8rem}.rf-form button {width:100%}
+}

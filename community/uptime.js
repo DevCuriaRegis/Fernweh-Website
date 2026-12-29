@@ -1,4 +1,20 @@
 (() => {
+  const panel = document.querySelector('.rw');
+  if (panel && panel.querySelector('time')) {
+    const b=document.createElement('button');
+    b.type='button';
+    b.textContent='Show my local time';
+    let local=false;
+    b.onclick=()=>{
+      local=!local;
+      for(const el of panel.querySelectorAll('time[datetime]')){
+        if(!el.dataset.utc)el.dataset.utc=el.textContent;
+        el.textContent=local?new Date(el.dateTime).toLocaleString(undefined,{dateStyle:'medium',timeStyle:'long'}):el.dataset.utc;
+      }
+      b.textContent=local?'Show UTC':'Show my local time';
+    };
+    panel.querySelector('nav')?.after(b);
+  }
   const clocks = document.querySelectorAll('[data-uptime]');
   if (!clocks.length) return;
   const pad = n => String(n).padStart(2, '0');
@@ -7,6 +23,12 @@
   let busy = false;
   function tick() {
     const delta = (performance.now() - sample) / 1000;
+    if (delta>30) {
+      for (const el of document.querySelectorAll('[data-realm]')) {
+        if(el.dataset.realm==='state') el.textContent='Stale';
+        else if(el.dataset.realm!=='checked')el.textContent='—';
+      }
+    }
     const s = Math.floor(age + delta);
     const value = age < 0 || delta > 30 ? 'Unavailable' :
       Math.floor(s / 86400) + 'd ' + pad(Math.floor(s / 3600) % 24) + ':' +

@@ -1,0 +1,31 @@
+.rw{font:16px/1.5 Georgia,serif;overflow-wrap:anywhere;display:flow-root}
+.rw .rwimage{width:min(39%,164px);height:auto;aspect-ratio:1;object-fit:cover;float:right;margin:4px 0 12px 14px;border:4px ridge #ba9149;box-shadow:0 2px 7px #3219}
+.rw h3,.rwgrid,.rwmonth,.rwscroll,.rwtabs,.rwform,.rwchart{clear:both}
+.rw .rwtabs,.rwform{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:10px 0 16px}
+.rw .rwtabs a,.rw .rwtabs a:visited{font:bold 14px Georgia;padding:5px 8px;background:#f7dda37a;border:1px solid #927342;text-decoration:none;color:#493016}
+.rw .rwtabs a:hover,.rw .rwtabs a:focus{background:#194335;color:#fff1c4}
+.rwgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(128px,100%),1fr));gap:6px}
+.rwgrid div,.rwchart,.rwmonth b{background:radial-gradient(ellipse at top,#235042,#071f1a 90%);box-shadow:inset 0 0 8px #011c16;border:3px ridge #b68a44;color:#ffdf97;text-align:center;padding:9px 3px}
+.rwgrid small,.rwgrid strong{display:block}
+.rw .rwgrid>div>small{color:#E8C984;font-weight:700;line-height:1.25;margin-bottom:2px;text-align:center;text-wrap:balance;text-shadow:0 1px 1px #061912}
+.rwgrid strong{font-size:20px;color:#fff2cd}
+.rwscroll{overflow:auto;max-height:520px}.rw table{border-collapse:collapse;width:100%;font-size:15px}
+.rw td,.rw th{border:1px solid #98723888;padding:6px 7px;text-align:left}
+.rw th{color:#ffe8b4;background:#1a382f;position:sticky;top:0}
+.rw tr:nth-child(even),.rwentry{background:#fcf2d650}
+.rwentry{border-left:4px double #866325;margin:10px 0;padding:9px 12px}
+.rwentry p{margin:5px 0}
+.rwbar{display:grid;grid-template-columns:1fr 1.2fr auto;gap:6px;align-items:center;font-size:14px;margin:6px 0}
+.rw progress{accent-color:#347256;height:17px;width:100%;min-width:0}
+.rw .rwAlliance,.rw .rwShaman{accent-color:#2461ae}.rw .rwHorde{accent-color:#952b25}.rw .rwWarrior{accent-color:#c79c6e}.rw .rwRogue{accent-color:#fff569}.rw .rwDruid{accent-color:#ff7d0a}.rw .rwMage{accent-color:#69ccf0}.rw .rwPriest{accent-color:#fff}.rw .rwPaladin{accent-color:#f58cba}.rw .rwWarlock{accent-color:#9482c9}.rw .rwHunter{accent-color:#abd473}
+.rw .rwc1,.rw .rwc2,.rw .rwc3,.rw .rwc4,.rw .rwc5,.rw .rwc7,.rw .rwc8,.rw .rwc9,.rw .rwc11{background:#15231a;padding:3px 5px;color:#c79c6e}
+.rw .rwc2{color:#f58cba}.rw .rwc3{color:#abd473}.rw .rwc4{color:#fff569}.rw .rwc5{color:white}.rw .rwc7{color:#629efa}.rw .rwc8{color:#69ccf0}.rw .rwc9{color:#ba9be0}.rw .rwc11{color:#ff9637}
+.rw .rwchart{width:100%;height:150px;display:block;box-sizing:border-box;margin:12px 0;fill:#dfb767}
+.rwchart rect:hover{fill:white}
+.rwmonth{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;text-align:center;font-size:14px}
+.rwmonth div{background:#ffefc466;min-height:44px;border:1px solid #966e3988}
+.rwmonth a{display:inline-block;padding:1px 3px;color:#894520}
+.rwform{background:#c795401a;border:1px solid #ad8546;padding:9px;align-items:flex-end}
+.rwform label{display:grid;flex:1 1 135px;min-width:0;font-size:14px;font-weight:bold}
+.rwform input,.rwform select,.rwform textarea{box-sizing:border-box;min-width:0;max-width:100%;width:100%;color:#302111;background:#fff0cb;border:2px inset #96713c;font:15px Georgia;padding:6px}
+.rwform label:has(textarea){flex-basis:100%}.rw summary{cursor:pointer;font-weight:bold}
